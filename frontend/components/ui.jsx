@@ -70,7 +70,7 @@ export function UsageRing({ used, total, label }) {
     <div className="usage-ring" role="img" aria-label={`ใช้ไป ${used} จาก ${total} นาที`}>
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
         <circle cx="42" cy="42" r={r} stroke="rgba(255,255,255,0.12)" strokeWidth="8" fill="none" />
-        <circle cx="42" cy="42" r={r} stroke="#AE2951" strokeWidth="8" fill="none" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
+        <circle cx="42" cy="42" r={r} stroke="#B8913F" strokeWidth="8" fill="none" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
       </svg>
       <span>{label ?? `${Math.round(pct * 100)}%`}</span>
     </div>

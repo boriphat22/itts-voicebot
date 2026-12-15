@@ -5,14 +5,15 @@ import { useId } from 'react';
 export function BrandMark({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" role="img">
-      <rect x="1" y="1" width="38" height="38" rx="12" fill="#E8637F" />
-            <g fill="#FFFFFF">
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="#25231F" />
+      <g fill="#D7B66D">
         <rect x="9" y="17" width="3" height="6" rx="1.5" />
         <rect x="14.5" y="12" width="3" height="16" rx="1.5" />
         <rect x="20" y="9" width="3" height="22" rx="1.5" />
         <rect x="25.5" y="13" width="3" height="14" rx="1.5" />
         <rect x="31" y="17.5" width="3" height="5" rx="1.5" />
       </g>
+      <rect x="1.5" y="1.5" width="37" height="37" rx="11.5" fill="none" stroke="#D7C6A0" strokeOpacity="0.7" />
     </svg>
   );
 }

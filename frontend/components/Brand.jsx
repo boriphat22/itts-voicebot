@@ -5,8 +5,8 @@ import { useId } from 'react';
 export function BrandMark({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" role="img">
-      <rect x="1" y="1" width="38" height="38" rx="12" fill="#14B8A6" />
-            <g fill="#0F1B3D">
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="#E8637F" />
+            <g fill="#FFFFFF">
         <rect x="9" y="17" width="3" height="6" rx="1.5" />
         <rect x="14.5" y="12" width="3" height="16" rx="1.5" />
         <rect x="20" y="9" width="3" height="22" rx="1.5" />

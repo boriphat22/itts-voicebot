@@ -73,7 +73,7 @@ export default function Sidebar() {
   return (
     <nav className={'sidebar' + (isCollapsed ? ' collapsed' : '')} aria-label="เมนูหลัก">
       <style jsx global>{`
-        .sidebar { position: sticky; top: 0; align-self: flex-start; height: 100vh; flex: 0 0 260px; isolation: isolate; background: radial-gradient(ellipse at 0% 0%,rgba(21,193,181,.12),transparent 38%),linear-gradient(180deg,#121E47 0%,#101C42 100%); border-right: 1px solid rgba(207,215,232,.16); box-shadow: 8px 0 28px rgba(16,27,64,.06); }
+        .sidebar { position: sticky; top: 0; align-self: flex-start; height: 100vh; flex: 0 0 260px; isolation: isolate; background: radial-gradient(ellipse at 0% 0%,rgba(174,41,81,.12),transparent 38%),linear-gradient(180deg,#3A241A 0%,#362118 100%); border-right: 1px solid rgba(240,226,204,.16); box-shadow: 8px 0 28px rgba(52,32,24,.06); }
         .sidebar::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .12; background-image: linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom,black,transparent 76%); }
         .sidebar { transition: flex-basis .32s cubic-bezier(.2,.75,.25,1),width .32s cubic-bezier(.2,.75,.25,1),max-width .32s cubic-bezier(.2,.75,.25,1),min-width .32s cubic-bezier(.2,.75,.25,1),padding .28s ease,gap .28s ease; }
         .sidebar.collapsed .nav-label { height: 0; margin: 0; padding: 0; overflow: hidden; opacity: 0; transition: height .22s ease,opacity .16s ease,margin .22s ease; }
@@ -81,15 +81,15 @@ export default function Sidebar() {
         .sidebar.collapsed .nav-link { min-height: 48px; position: relative; }
         .sidebar.collapsed .nav-link:hover { transform: translateY(-1px); }
         .sidebar.collapsed .nav-link:focus-visible { outline-offset: 2px; }
-        .sidebar .brand-row { display: grid; grid-template-columns: minmax(0,1fr) 34px; align-items: center; gap: 8px; min-width: 0; padding-bottom: 22px; border-bottom: 1px solid rgba(207,215,232,.13); }
+        .sidebar .brand-row { display: grid; grid-template-columns: minmax(0,1fr) 34px; align-items: center; gap: 8px; min-width: 0; padding-bottom: 22px; border-bottom: 1px solid rgba(240,226,204,.13); }
         .sidebar .brand-text { flex: 1 1 auto; min-width: 0; max-width: 124px; overflow: hidden; transition: max-width .24s ease,opacity .18s ease; }
         .sidebar .brand-name,.sidebar .brand-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .sidebar .nav-link-label { display: inline-block; max-width: 170px; overflow: hidden; white-space: nowrap; opacity: 1; transition: max-width .24s ease,opacity .18s ease; }
         .sidebar .brand-link { min-width: 0; width: 100%; overflow: hidden; padding: 0; border: 0; }
         .sidebar .brand-link .brand { display: flex; width: 100%; min-width: 0; gap: 8px; white-space: nowrap; }
         .sidebar .brand-link .brand > svg { flex: 0 0 36px; width: 36px; height: 36px; }
-        .sidebar .collapse-toggle { width: 34px; height: 34px; flex: 0 0 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(207,215,232,.2); border-radius: 10px; color: #CFD7E8; background: rgba(255,255,255,.055); cursor: pointer; transition: background .2s ease,border-color .2s ease,transform .3s ease; }
-        .sidebar .collapse-toggle:hover { background: rgba(21,193,181,.16); border-color: rgba(207,215,232,.45); }
+        .sidebar .collapse-toggle { width: 34px; height: 34px; flex: 0 0 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(240,226,204,.2); border-radius: 10px; color: #F0E2CC; background: rgba(255,255,255,.055); cursor: pointer; transition: background .2s ease,border-color .2s ease,transform .3s ease; }
+        .sidebar .collapse-toggle:hover { background: rgba(174,41,81,.16); border-color: rgba(240,226,204,.45); }
         .sidebar .collapse-toggle svg { transition: transform .28s cubic-bezier(.2,.75,.25,1); }
         .sidebar.collapsed { flex: 0 0 78px; width: 78px; max-width: 78px; min-width: 78px; padding-left: 12px; padding-right: 12px; gap: 24px; }
         .sidebar.collapsed .brand-row { grid-template-columns: minmax(0,1fr); justify-items: center; gap: 12px; padding-bottom: 18px; }
@@ -103,7 +103,7 @@ export default function Sidebar() {
         .sidebar.collapsed .nav-link { justify-content: center; gap: 0; padding: 0; width: 52px; margin: 0 auto; }
         .sidebar.collapsed .nav-link-label { max-width: 0; opacity: 0; }
         .sidebar.collapsed .nav-link > svg { flex: 0 0 20px; }
-        .sidebar.collapsed .nav-link > span[aria-label] { position: absolute; top: 2px; right: 1px; min-width: 17px !important; height: 17px !important; padding: 0 4px !important; font-size: 9px !important; border: 1px solid #121E47; }
+        .sidebar.collapsed .nav-link > span[aria-label] { position: absolute; top: 2px; right: 1px; min-width: 17px !important; height: 17px !important; padding: 0 4px !important; font-size: 9px !important; border: 1px solid #3A241A; }
         .sidebar.collapsed .bot-card { width: 100%; min-width: 0; align-items: center; padding: 9px 4px; gap: 0; border-radius: 15px; }
         .sidebar.collapsed .bot-usage { display: none !important; }
         .sidebar.collapsed .bot-card-head { justify-content: center; }
@@ -135,29 +135,29 @@ export default function Sidebar() {
           .sidebar.collapsed .nav-link > span[aria-label] { position: static; min-width: 22px !important; height: 22px !important; padding: 0 6px !important; font-size: 11px !important; border: 0; margin-left: auto; }
           .sidebar.collapsed .bot-card { display: none; }
         }
-        .sidebar .nav-label { color: #97A3BA; letter-spacing: .12em; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+        .sidebar .nav-label { color: #BCA295; letter-spacing: .12em; font-size: 10px; font-weight: 700; text-transform: uppercase; }
         .sidebar .nav-list { gap: 7px; }
-        .sidebar .nav-link { position: relative; min-height: 46px; border: 1px solid transparent; border-radius: 12px; color: #B5BDCE; transition: color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease; }
+        .sidebar .nav-link { position: relative; min-height: 46px; border: 1px solid transparent; border-radius: 12px; color: #CFBDB4; transition: color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease; }
         .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.065); border-color: rgba(255,255,255,.07); transform: translateX(2px); }
-        .sidebar .nav-link.active { color: #CFD7E8; background: linear-gradient(100deg,rgba(21,193,181,.2),rgba(21,193,181,.07)); border-color: rgba(207,215,232,.25); box-shadow: inset 3px 0 #15C1B5,0 6px 18px rgba(15,26,61,.1); }
-        .sidebar .nav-link.active svg { color: #CFD7E8; }
-        .sidebar .bot-card { border: 1px solid rgba(207,215,232,.2); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035)); box-shadow: 0 14px 30px rgba(15,26,61,.16),inset 0 1px rgba(255,255,255,.06); }
-        .sidebar .bot-avatar { border: 1px solid rgba(207,215,232,.35); border-radius: 12px; box-shadow: 0 5px 14px rgba(15,26,61,.2); }
-        .sidebar .live { color: #CFD7E8; }
-        .sidebar .live::before { box-shadow: 0 0 0 3px rgba(133,147,174,.13),0 0 10px rgba(133,147,174,.35); }
-        .sidebar .demo-badge { border: 1px solid rgba(207,215,232,.2); border-radius: 8px; background: rgba(21,193,181,.12); color: #CFD7E8; }
-        .sidebar .user-box { display: block; border-top: 1px solid rgba(207,215,232,.14); }
-        .sidebar .avatar-dark { border: 1px solid rgba(207,215,232,.24); background: #152353; color: #CFD7E8; }
-        .sidebar .profile-trigger { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px; border-radius: 10px; cursor: pointer; list-style: none; color: #CFD7E8; }
+        .sidebar .nav-link.active { color: #F0E2CC; background: linear-gradient(100deg,rgba(174,41,81,.2),rgba(174,41,81,.07)); border-color: rgba(240,226,204,.25); box-shadow: inset 3px 0 #AE2951,0 6px 18px rgba(50,31,22,.1); }
+        .sidebar .nav-link.active svg { color: #F0E2CC; }
+        .sidebar .bot-card { border: 1px solid rgba(240,226,204,.2); border-radius: 18px; background: linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035)); box-shadow: 0 14px 30px rgba(50,31,22,.16),inset 0 1px rgba(255,255,255,.06); }
+        .sidebar .bot-avatar { border: 1px solid rgba(240,226,204,.35); border-radius: 12px; box-shadow: 0 5px 14px rgba(50,31,22,.2); }
+        .sidebar .live { color: #F0E2CC; }
+        .sidebar .live::before { box-shadow: 0 0 0 3px rgba(176,146,131,.13),0 0 10px rgba(176,146,131,.35); }
+        .sidebar .demo-badge { border: 1px solid rgba(240,226,204,.2); border-radius: 8px; background: rgba(174,41,81,.12); color: #F0E2CC; }
+        .sidebar .user-box { display: block; border-top: 1px solid rgba(240,226,204,.14); }
+        .sidebar .avatar-dark { border: 1px solid rgba(240,226,204,.24); background: #442A1F; color: #F0E2CC; }
+        .sidebar .profile-trigger { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px; border-radius: 10px; cursor: pointer; list-style: none; color: #F0E2CC; }
         .sidebar .profile-trigger::-webkit-details-marker { display: none; }
         .sidebar .profile-trigger:hover,.sidebar .user-box[open] .profile-trigger { background: rgba(255,255,255,.065); }
         .sidebar .profile-chevron { flex-shrink: 0; }
         .sidebar .user-box[open] .profile-chevron { transform: rotate(180deg); }
-        .sidebar .profile-actions { position: absolute; inset: auto 0 calc(100% + 4px); z-index: 2; padding: 4px; border: 1px solid rgba(207,215,232,.2); border-radius: 12px; background: #121F4A; box-shadow: 0 6px 20px rgba(15,26,61,.2); }
+        .sidebar .profile-actions { position: absolute; inset: auto 0 calc(100% + 4px); z-index: 2; padding: 4px; border: 1px solid rgba(240,226,204,.2); border-radius: 12px; background: #3C251B; box-shadow: 0 6px 20px rgba(50,31,22,.2); }
         .sidebar .user-box:not([open]) .profile-actions { display: none; }
         .sidebar .logout-btn { width: 100%; height: auto; min-height: 44px; justify-content: flex-start; gap: 8px; padding: 0 10px; border-radius: 8px; font-size: 13px; transition: background .18s ease,color .18s ease; }
-        .sidebar .logout-btn:hover { color: #CFD7E8; background: rgba(255,255,255,.08); }
-        .sidebar a:focus-visible,.sidebar button:focus-visible,.sidebar summary:focus-visible { outline: 2px solid #CFD7E8; outline-offset: 3px; }
+        .sidebar .logout-btn:hover { color: #F0E2CC; background: rgba(255,255,255,.08); }
+        .sidebar a:focus-visible,.sidebar button:focus-visible,.sidebar summary:focus-visible { outline: 2px solid #F0E2CC; outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
           .sidebar,.sidebar * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
           .sidebar .nav-link:hover { transform: none; }
@@ -201,7 +201,7 @@ export default function Sidebar() {
               >
                 <Icon />
                 <span className="nav-link-label">{label}</span>
-                {badge > 0 && <span aria-label={`${badge} รายการ`} style={{ marginLeft: 'auto', minWidth: 22, height: 22, padding: '0 6px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: alert ? '#9F382A' : 'rgba(255,255,255,.12)', color: alert ? '#F3F8F5' : '#E0E3E9', fontSize: 11, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{badge}</span>}
+                {badge > 0 && <span aria-label={`${badge} รายการ`} style={{ marginLeft: 'auto', minWidth: 22, height: 22, padding: '0 6px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: alert ? '#9F382A' : 'rgba(255,255,255,.12)', color: alert ? '#F3F8F5' : '#F4EADA', fontSize: 11, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{badge}</span>}
               </Link>
             );
           })}
@@ -218,14 +218,14 @@ export default function Sidebar() {
         </div>
         <span className="bot-card-sub">เสียงผู้หญิง · ไทย / English</span>
         <div className="bot-usage" style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, color: '#E0E3E9' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 12, color: '#F4EADA' }}>
             <span>นาทีคงเหลือ</span>
             <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{remainingMinutes.toLocaleString('th-TH')} / {minuteLimit.toLocaleString('th-TH')}</strong>
           </div>
           <div role="progressbar" aria-label="นาทีที่ใช้ไปจากโควตารายเดือน" aria-valuemin={0} aria-valuemax={minuteLimit} aria-valuenow={Math.min(minuteLimit, usedMinutes)} style={{ height: 6, borderRadius: 999, overflow: 'hidden', background: 'rgba(255,255,255,.12)' }}>
-            <span style={{ display: 'block', width: `${usagePercent}%`, height: '100%', borderRadius: 999, background: lowOnMinutes || usagePercent >= 90 ? '#15C1B5' : '#15C1B5', transition: 'width .2s ease' }} />
+            <span style={{ display: 'block', width: `${usagePercent}%`, height: '100%', borderRadius: 999, background: lowOnMinutes || usagePercent >= 90 ? '#AE2951' : '#AE2951', transition: 'width .2s ease' }} />
           </div>
-          <span style={{ fontSize: 10, color: lowOnMinutes ? '#CFD7E8' : '#A3A6AD' }}>{lowOnMinutes ? (remainingMinutes === 0 ? 'นาทีหมดแล้ว · ติดต่อทีมเพื่อเติมนาที' : 'นาทีใกล้หมด · ติดต่อทีมเพื่อเติมนาที') : `ใช้ไป ${usedMinutes.toLocaleString('th-TH')} นาทีในเดือนนี้`}</span>
+          <span style={{ fontSize: 10, color: lowOnMinutes ? '#F0E2CC' : '#BBA295' }}>{lowOnMinutes ? (remainingMinutes === 0 ? 'นาทีหมดแล้ว · ติดต่อทีมเพื่อเติมนาที' : 'นาทีใกล้หมด · ติดต่อทีมเพื่อเติมนาที') : `ใช้ไป ${usedMinutes.toLocaleString('th-TH')} นาทีในเดือนนี้`}</span>
         </div>
         {isDemoMode && <span className="demo-badge">โหมดข้อมูลตัวอย่าง</span>}
       </div>

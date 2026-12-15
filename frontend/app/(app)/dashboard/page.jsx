@@ -33,10 +33,10 @@ const STAGE_TEXT = {
 const toMin = (hhmm) => { const [h, m] = String(hhmm || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
 
 const BUCKETS = [
-  { key: 'office', label: 'ในเวลาทำการ', color: '#BAC2D1' },
-  { key: 'lunch', label: 'พักเที่ยง (12:00–13:00)', color: '#CFD7E8' },
-  { key: 'after', label: 'ก่อนเปิด / หลังเลิกงาน', color: '#15C1B5' },
-  { key: 'holiday', label: 'วันหยุด', color: '#16265A' },
+  { key: 'office', label: 'ในเวลาทำการ', color: '#D2C1B9' },
+  { key: 'lunch', label: 'พักเที่ยง (12:00–13:00)', color: '#F0E2CC' },
+  { key: 'after', label: 'ก่อนเปิด / หลังเลิกงาน', color: '#AE2951' },
+  { key: 'holiday', label: 'วันหยุด', color: '#492D21' },
 ];
 
 function bucketOf(iso, schedule) {
@@ -426,7 +426,7 @@ function CallDetail({ call, customer, onRetry, onClose }) {
     <div className={'modal-backdrop' + (closing ? ' closing' : '')} onClick={close}>
     <section className="modal card detail detail-modal" role="dialog" aria-modal="true" aria-labelledby="call-detail-title" onClick={(e) => e.stopPropagation()}>
       <header className="detail-hero">
-        <Veins color="#7A89A6" opacity={0.35} />
+        <Veins color="#A88878" opacity={0.35} />
         <div className="detail-title">
           <div className="detail-title-row">
             <h2 id="call-detail-title">{callerName(call, customer)}</h2>
@@ -535,7 +535,7 @@ function PriceGuardBadge() {
     <span
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 2, padding: '3px 10px', borderRadius: 999,
-        background: 'var(--gold-soft)', color: 'var(--gold-ink)', border: '1px solid #CFD7E8', fontSize: 12, fontWeight: 600,
+        background: 'var(--gold-soft)', color: 'var(--gold-ink)', border: '1px solid #F0E2CC', fontSize: 12, fontWeight: 600,
       }}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

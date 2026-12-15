@@ -26,7 +26,7 @@ export default function AppLayout({ children }) {
         <Sidebar />
         <div className="workspace-main">
           <nav className="workspace-topbar" aria-label="ตำแหน่งปัจจุบัน">
-            <Link href="/">Voicebot</Link>
+            <Link href="/">น้องไอติม</Link>
             {current && <><span aria-hidden="true">/</span><strong aria-current="page">{current.label}</strong></>}
           </nav>
           {children}

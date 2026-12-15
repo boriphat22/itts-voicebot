@@ -17,12 +17,12 @@ export function BrandMark({ size = 40 }) {
   );
 }
 
-export function Brand({ size = 40, sub = 'Voicebot รับสายเข้า', tone = 'light' }) {
+export function Brand({ size = 40, sub = 'AI รับสาย · ITTS', tone = 'light' }) {
   return (
     <span className={'brand brand-' + tone}>
       <BrandMark size={size} />
       <span className="brand-text">
-        <span className="brand-name">ITTS</span>
+        <span className="brand-name">น้องไอติม</span>
         {sub && <span className="brand-sub">{sub}</span>}
       </span>
     </span>

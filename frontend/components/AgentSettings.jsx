@@ -8,7 +8,7 @@ import { CheckIcon, XIcon } from '@/components/Icons.jsx';
 
 const DEMO_KEY = 'nong-hinon-demo-agent-profile';
 const EMPTY_PROFILE = { greeting: '', persona: '', instructions: '', tones: [] };
-const DEFAULT_GREETING = 'สวัสดีค่ะ ศูนย์บริการลูกค้ายินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ';
+const DEFAULT_GREETING = 'สวัสดีค่ะ ศูนย์บริการลูกค้า น้องไอติมยินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ';
 
 const TONES = [
   { id: 'formal', name: 'สุภาพ เป็นทางการ', example: 'เรียกลูกค้าว่า “คุณลูกค้า” ใช้คำลงท้าย “ค่ะ”', text: 'พูดสุภาพแบบพนักงานต้อนรับของบริษัท ใช้คำลงท้าย "ค่ะ" เรียกลูกค้าว่า "คุณลูกค้า" หรือตามชื่อที่ลูกค้าบอก ไม่ใช้ภาษาพูดเล่น' },
@@ -137,7 +137,7 @@ export default function AgentSettings() {
             <section className="card agent-section" aria-labelledby="greeting-title">
               <div className="agent-section-head">
                 <h2 id="greeting-title">ประโยคแรกเมื่อรับสาย</h2>
-                <p>สิ่งที่ลูกค้าได้ยินทันทีที่Voicebotรับสาย</p>
+                <p>สิ่งที่ลูกค้าได้ยินทันทีที่น้องไอติมรับสาย</p>
               </div>
               <textarea rows={2} maxLength={300} value={form.greeting} placeholder={DEFAULT_GREETING}
                 aria-label="ประโยคแรกเมื่อรับสาย" onChange={(e) => set('greeting', e.target.value)} />
@@ -184,7 +184,7 @@ export default function AgentSettings() {
                   <label className="input-group">ชื่อน้ำเสียง
                     <input autoFocus maxLength={40} value={toneDraft.name} placeholder="เช่น ช่างคุย เป็นกันเอง" onChange={(e) => setToneDraft({ ...toneDraft, name: e.target.value })} />
                   </label>
-                  <label className="input-group">อยากให้Voicebotพูดแบบไหน
+                  <label className="input-group">อยากให้น้องไอติมพูดแบบไหน
                     <textarea rows={3} maxLength={1200} value={toneDraft.text} placeholder="เช่น พูดเหมือนพนักงาน Call Centerที่รู้เรื่องหินดี ใจเย็น อธิบายง่าย เรียกลูกค้าว่าพี่"
                       onChange={(e) => setToneDraft({ ...toneDraft, text: e.target.value })} />
                   </label>
@@ -196,14 +196,14 @@ export default function AgentSettings() {
                   </div>
                 </div>
               ) : form.persona.trim() && (
-                <p className="tone-current"><span>Voicebotจะพูดว่า:</span> {form.persona}</p>
+                <p className="tone-current"><span>น้องไอติมจะพูดว่า:</span> {form.persona}</p>
               )}
             </section>
 
             <section className="card agent-section" aria-labelledby="notes-title">
               <div className="agent-section-head">
                 <h2 id="notes-title">คำตอบสำเร็จรูป</h2>
-                <p>ลูกค้ามักถามเรื่องไหน ให้Voicebotตอบอย่างไร ใส่ทีละเรื่อง</p>
+                <p>ลูกค้ามักถามเรื่องไหน ให้น้องไอติมตอบอย่างไร ใส่ทีละเรื่อง</p>
               </div>
               {answers.length > 0 && (
                 <ul className="answer-list">
@@ -251,10 +251,10 @@ export default function AgentSettings() {
                   </div>
                 </div>
               ))}
-              <p className="hint">น้ำเสียง: {activeTone ? activeTone.name : form.persona.trim() ? 'ตามที่เขียนเอง' : 'ค่าตั้งต้นของVoicebot'}</p>
+              <p className="hint">น้ำเสียง: {activeTone ? activeTone.name : form.persona.trim() ? 'ตามที่เขียนเอง' : 'ค่าตั้งต้นของน้องไอติม'}</p>
             </div>
             <div className="card agent-always">
-              <h2>Voicebotทำเสมอ</h2>
+              <h2>น้องไอติมทำเสมอ</h2>
               <ul>{ALWAYS.map((item) => <li key={item}><CheckIcon width={16} height={16} />{item}</li>)}</ul>
               <p className="hint">ข้อเหล่านี้ล็อกไว้ ข้อความในหน้านี้เปลี่ยนไม่ได้</p>
             </div>
@@ -262,7 +262,7 @@ export default function AgentSettings() {
 
           <div className="agent-savebar">
             <span className="hint" role="status">
-              {saved ? 'บันทึกแล้ว' : dirty ? 'มีการแก้ไขที่ยังไม่บันทึก' : 'ช่องที่เว้นว่าง Voicebotใช้ค่าตั้งต้น'}
+              {saved ? 'บันทึกแล้ว' : dirty ? 'มีการแก้ไขที่ยังไม่บันทึก' : 'ช่องที่เว้นว่าง น้องไอติมใช้ค่าตั้งต้น'}
             </span>
             <button type="submit" className="btn btn-dark" disabled={saving || !dirty}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</button>
           </div>

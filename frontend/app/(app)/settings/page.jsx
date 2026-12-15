@@ -33,7 +33,7 @@ function samplePreview({ lang, includePhone, includeDetails }) {
   return [block('th', 'both'), block('en', null)];
 }
 const SECTIONS = [
-  { id: 'agent', title: 'Voicebot', detail: 'ประโยคทักทาย น้ำเสียง และเรื่องที่บอทต้องรู้ตอนรับสาย', Icon: MicIcon },
+  { id: 'agent', title: 'น้องไอติม', detail: 'ประโยคทักทาย น้ำเสียง และเรื่องที่บอทต้องรู้ตอนรับสาย', Icon: MicIcon },
   { id: 'summary', title: 'รูปแบบสรุปการโทร', detail: 'เลือกภาษาและข้อมูลที่แสดงในข้อความสรุป', Icon: GlobeIcon },
   { id: 'hours', title: 'เวลาทำการและการแจ้งเตือน', detail: 'กำหนดเวลารายวันและระดับนาทีคงเหลือที่ให้เตือน', Icon: ClockIcon },
 ];
@@ -281,7 +281,7 @@ export default function SettingsPage() {
             </div>
           ) : (
             <p className="hint">
-              {lineReady || demo ? 'โควตาข้อความเป็นของบัญชี LINE OA และนับตามจำนวนคนในกลุ่ม แยกจากนาทีของVoicebot'
+              {lineReady || demo ? 'โควตาข้อความเป็นของบัญชี LINE OA และนับตามจำนวนคนในกลุ่ม แยกจากนาทีของน้องไอติม'
                 : 'ทีมงานจะช่วยเชื่อม LINE OA และทดสอบกับกลุ่มที่คุณเลือกก่อนเริ่มใช้งาน'}
             </p>
           )}
@@ -343,7 +343,7 @@ export default function SettingsPage() {
             <div className="line-preview line-window-body">
               {preview.map((text) => (
                 <div key={text} className="line-msg">
-                  <span className="line-msg-who">Voicebot</span>
+                  <span className="line-msg-who">น้องไอติม</span>
                   <div className="line-bubble">{text}</div>
                 </div>
               ))}

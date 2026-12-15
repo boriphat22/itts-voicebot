@@ -80,7 +80,7 @@ export default function LineGroupChat({ group, request }) {
         <div className="line-chat-history" aria-label="ข้อความล่าสุดในกลุ่ม LINE" tabIndex={0}>
           {messages?.length ? messages.map((message) => (
             <article key={message.id} className={`line-chat-entry ${message.direction}`}>
-              <span>{message.direction === 'outgoing' ? 'Voicebot' : 'สมาชิกกลุ่ม'}</span>
+              <span>{message.direction === 'outgoing' ? 'น้องไอติม' : 'สมาชิกกลุ่ม'}</span>
               <time dateTime={message.occurred_at}>{messageTime.format(new Date(message.occurred_at))}</time>
               <p>{message.body}</p>
             </article>

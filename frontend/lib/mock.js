@@ -34,7 +34,7 @@ export const mockCustomers = [
 
 const bot = (text) => ({ role: 'bot', text });
 const cus = (text) => ({ role: 'customer', text });
-const GREET = 'สวัสดีค่ะ ศูนย์บริการลูกค้ายินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ';
+const GREET = 'สวัสดีค่ะ ศูนย์บริการลูกค้า น้องไอติมยินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ';
 
 const t = {
   k7: minutesAgo(3),
@@ -165,7 +165,7 @@ export const mockCalls = [
   },
 ];
 
-// ข้อมูลที่Voicebotใช้ตอบ (ข้อมูลเดโม)
+// ข้อมูลที่น้องไอติมใช้ตอบ (ข้อมูลเดโม)
 export const mockProducts = [
   { id: 'p1', name: 'แก๊สโซฮอล์ 95', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 35.05 บาท', enabled: true },
   { id: 'p2', name: 'แก๊สโซฮอล์ 91', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 34.68 บาท', enabled: true },

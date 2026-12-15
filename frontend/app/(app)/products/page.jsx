@@ -213,7 +213,7 @@ export default function ProductsPage() {
       <header className="page-header">
         <div className="page-title">
           <h1>ข้อมูลที่บอทตอบ</h1>
-          <p className="muted">ราคาน้ำมัน แต้มสะสม และเอกสารที่Voicebotใช้ตอบลูกค้า รายการที่ปิดไว้ บอทจะไม่ใช้ตอบ</p>
+          <p className="muted">ราคาน้ำมัน แต้มสะสม และเอกสารที่น้องไอติมใช้ตอบลูกค้า รายการที่ปิดไว้ บอทจะไม่ใช้ตอบ</p>
         </div>
         <div className="catalog-actions">
           <button className="btn btn-outline" type="button" disabled={!products || Boolean(pending)} onClick={() => { setNotice(''); setError(''); setDraft({ kind: 'manage' }); }}>จัดการหมวดหมู่</button>

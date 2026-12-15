@@ -382,7 +382,7 @@ function CallModal({ call, customer, onClose, onCopy }) {
             {call.transcript?.length ? (
               <div className="transcript">
                 {call.transcript.map((line, index) => (
-                  <p key={`${call.id}-${index}`}><strong>{line.role === 'bot' ? 'Voicebot' : 'ลูกค้า'}:</strong> {line.text}</p>
+                  <p key={`${call.id}-${index}`}><strong>{line.role === 'bot' ? 'น้องไอติม' : 'ลูกค้า'}:</strong> {line.text}</p>
                 ))}
               </div>
             ) : <p className="muted small">ยังไม่มีบทสนทนาถอดเสียง</p>}

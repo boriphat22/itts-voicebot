@@ -2,7 +2,7 @@ import './globals.css';
 import Providers from './providers.jsx';
 
 export const metadata = {
-  title: 'ITTS Voicebot — รับสายเข้าอัตโนมัติ',
+  title: 'น้องไอติม — AI รับสายของ ITTS',
   description: 'Voicebot รับสายเข้าสำหรับ Call Center ของ ITTS',
 };
 

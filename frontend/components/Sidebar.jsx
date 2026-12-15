@@ -165,7 +165,7 @@ export default function Sidebar() {
       `}</style>
       <Veins opacity={0.07} />
       <div className="brand-row">
-        <Link href="/" className="brand-link" aria-label="หน้าแรก Voicebot" style={{ textDecoration: 'none' }}>
+        <Link href="/" className="brand-link" aria-label="หน้าแรก น้องไอติม" style={{ textDecoration: 'none' }}>
           <Brand tone="dark" />
         </Link>
         <button
@@ -212,7 +212,7 @@ export default function Sidebar() {
         <div className="bot-card-head">
           <span className="bot-avatar"><BrandMark size={36} /></span>
           <div>
-            <div className="bot-card-title">Voicebot</div>
+            <div className="bot-card-title">น้องไอติม</div>
             <span className="live">พร้อมรับสาย</span>
           </div>
         </div>

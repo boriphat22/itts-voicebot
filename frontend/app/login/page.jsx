@@ -141,7 +141,7 @@ export default function Login() {
       `}</style>
       <section className="login-hero">
         <div className="login-hero-content">
-          <Link href="/" style={{ textDecoration: 'none' }} aria-label="กลับหน้าแรก"><Brand tone="dark" sub="Voicebot รับสายเข้า" /></Link>
+          <Link href="/" style={{ textDecoration: 'none' }} aria-label="กลับหน้าแรก"><Brand tone="dark" sub="AI รับสาย · ITTS" /></Link>
           <div className="login-hero-text">
             <p className="login-kicker">AI รับสายภาษาไทย</p>
             <p className="login-headline" aria-label={LOGIN_SLOGANS[sloganIndex]}><em>{typedSlogan}</em><span className="login-typewriter-caret" aria-hidden="true" /></p>

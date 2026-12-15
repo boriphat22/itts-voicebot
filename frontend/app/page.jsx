@@ -17,7 +17,7 @@ const FEATURES = [
   { icon: <PhoneIcon width={22} height={22} />, title: 'รับหลายสายพร้อมกัน', subtitle: 'ไม่มีสายรอคิว ไม่มีสายหลุด', detail: 'Voicebot รับสายเข้าได้หลายคู่สายพร้อมกัน (Concurrent Call) ขยายตามปริมาณจริง ช่วงเร่งด่วนลูกค้าก็ไม่ต้องรอคิว และเปิดบริการได้ 24 ชม.' },
   { icon: <UsersIcon width={22} height={22} />, title: 'รู้จักสมาชิกจากเบอร์โทร', subtitle: 'ทักด้วยชื่อตั้งแต่ประโยคแรก', detail: 'เทียบเบอร์ที่โทรเข้ากับข้อมูลสมาชิก ถ้าเป็นเบอร์ในระบบทักด้วยชื่อได้ทันที ถ้าเป็นเบอร์ใหม่ก็ถามเลขสมาชิกแล้วยืนยันตัวตนให้' },
   { icon: <ListIcon width={22} height={22} />, title: 'ตอบคำถามจากข้อมูลจริง', subtitle: 'แต้มสะสม · ราคาน้ำมันวันนี้', detail: 'ดึงข้อมูลจากระบบหลังบ้านผ่าน API แล้วตอบเป็นเสียงภาษาไทยทันที เช่น แต้มคงเหลือ วันหมดอายุแต้ม และราคาน้ำมันแต่ละชนิด ไม่เดาข้อมูลเอง' },
-  { icon: <GlobeIcon width={22} height={22} />, title: 'ส่งข้อมูลทางอีเมล', subtitle: 'ทวนอีเมลทีละตัวก่อนส่ง', detail: 'ลูกค้าขอรายละเอียดเพิ่มเติมได้ในสาย Voicebot เก็บอีเมล ทวนให้ยืนยัน แล้วส่งเอกสารให้อัตโนมัติหลังวางสาย พร้อมบันทึกผลลง CRM' },
+  { icon: <GlobeIcon width={22} height={22} />, title: 'ส่งข้อมูลทางอีเมล', subtitle: 'ทวนอีเมลทีละตัวก่อนส่ง', detail: 'ลูกค้าขอรายละเอียดเพิ่มเติมได้ในสาย น้องไอติม เก็บอีเมล ทวนให้ยืนยัน แล้วส่งเอกสารให้อัตโนมัติหลังวางสาย พร้อมบันทึกผลลง CRM' },
 ];
 
 const DEMOS = [
@@ -25,7 +25,7 @@ const DEMOS = [
     label: 'เช็กพอยท์',
     status: 'สมาชิก',
     transcript: [
-      ['bot', 'สวัสดีค่ะ ศูนย์บริการลูกค้ายินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ'],
+      ['bot', 'สวัสดีค่ะ ศูนย์บริการลูกค้า น้องไอติมยินดีให้บริการค่ะ วันนี้ให้ช่วยเรื่องอะไรดีคะ'],
       ['customer', 'อยากเช็กแต้มสะสมครับ เลขสมาชิก 123456'],
       ['bot', 'คุณสมชายมีแต้มคงเหลือ 1,250 แต้ม หมดอายุ 31 มีนาคม 2570 ค่ะ ทุก 100 แต้มแลกส่วนลดน้ำมันได้ 10 บาทค่ะ'],
     ],
@@ -36,7 +36,7 @@ const DEMOS = [
     label: 'สอบถามราคาน้ำมัน',
     status: 'สอบถามทั่วไป',
     transcript: [
-      ['bot', 'สวัสดีค่ะ ศูนย์บริการลูกค้ายินดีให้บริการค่ะ'],
+      ['bot', 'สวัสดีค่ะ ศูนย์บริการลูกค้า น้องไอติมยินดีให้บริการค่ะ'],
       ['customer', 'วันนี้แก๊สโซฮอล์ 95 ลิตรละเท่าไหร่ แล้วดีเซลล่ะครับ'],
       ['bot', 'วันนี้แก๊สโซฮอล์ 95 ลิตรละ 35.05 บาท ดีเซล B7 ลิตรละ 31.94 บาทค่ะ'],
     ],
@@ -1781,7 +1781,7 @@ export default function Landing() {
         }
       `}</style>
       <header className="lp-nav">
-        <Brand tone="dark" sub="Voicebot รับสายเข้า" />
+        <Brand tone="dark" sub="AI รับสาย · ITTS" />
         <nav className="lp-nav-links" aria-label="เมนูหน้าเว็บไซต์">
           <a href="#CFD7E8tures-title">ความสามารถ</a>
           <a href="#how-title">การทำงาน</a>
@@ -1812,11 +1812,11 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="lp-mock" aria-label="ตัวอย่างการทำงานของ Voicebot">
+          <div className="lp-mock" aria-label="ตัวอย่างการทำงานของ น้องไอติม">
             <div className="lp-call">
               <div className="lp-call-head">
                 <span className="avatar" style={{ background: '#EBEEF4' }}><BrandMark size={30} /></span>
-                <span className="who"><span className="strong">Voicebot</span><span className="muted small">ตัวอย่างบทสนทนา · {demo.status}</span></span>
+                <span className="who"><span className="strong">น้องไอติม</span><span className="muted small">ตัวอย่างบทสนทนา · {demo.status}</span></span>
                 <span className="wave" aria-hidden="true"><i /><i /><i /><i /></span>
                 <span className="lp-call-time">LIVE DEMO</span>
               </div>
@@ -1850,7 +1850,7 @@ export default function Landing() {
             <span className="eyebrow">จากสายเรียกเข้า สู่คำตอบที่ถูกต้อง</span>
             <h2 id="features-title" className="lp-h2">หนึ่งสายสนทนา<br/><em>ลดภาระ Call Center ได้จริง</em></h2>
           </div>
-          <p>Voicebot รับคำถามซ้ำ ๆ แทนเจ้าหน้าที่ ทีมจึงมีเวลาดูแลเรื่องที่ต้องใช้คนจริง</p>
+          <p>น้องไอติม รับคำถามซ้ำ ๆ แทนเจ้าหน้าที่ ทีมจึงมีเวลาดูแลเรื่องที่ต้องใช้คนจริง</p>
         </div>
         <div className="lp-feature-chapters">
           {FEATURES.map((feature, index) => (
@@ -1867,7 +1867,7 @@ export default function Landing() {
                   <div className="lp-art-avatar">ก</div>
                   <strong>สายเรียกเข้า</strong><small>Call Center · 3 สายพร้อมกัน</small>
                   <div className="lp-art-wave">{Array.from({length:25},(_,i)=><i key={i} style={{"--bar":`${18+((i*17)%48)}px`}} />)}</div>
-                  <span className="lp-art-call-state"><i/> Voicebotกำลังรับสาย</span>
+                  <span className="lp-art-call-state"><i/> น้องไอติมกำลังรับสาย</span>
                 </div>}
                 {index === 1 && <div className="lp-art-customer">
                   <span className="lp-art-overline">CALLER IDENTIFIED</span>
@@ -1879,7 +1879,7 @@ export default function Landing() {
                 {index === 2 && <div className="lp-art-transcript">
                   <span className="lp-art-overline">LIVE CONVERSATION · 00:42</span>
                   <div className="lp-art-chat-row"><span>ลูกค้า</span><p>วันนี้ E20 ลิตรละเท่าไหร่ครับ</p></div>
-                  <div className="lp-art-chat-row is-ai"><span>Voicebot</span><p>วันนี้ E20 ลิตรละ 32.94 บาทค่ะ</p></div>
+                  <div className="lp-art-chat-row is-ai"><span>น้องไอติม</span><p>วันนี้ E20 ลิตรละ 32.94 บาทค่ะ</p></div>
                   <div className="lp-art-chat-row"><span>ลูกค้า</span><p>ส่งโปรโมชันสมาชิกทางอีเมลได้ไหมครับ</p></div>
                   <div className="lp-art-listening"><i/> กำลังดึงข้อมูลจากระบบ</div>
                 </div>}
@@ -1932,7 +1932,7 @@ export default function Landing() {
               <span><small>EMAIL · CRM</small><strong>ลูกค้าได้คำตอบ</strong></span>
             </div>
           </div>
-          <div className="lp-journey-note"><span>หมายเหตุ</span><p>กำหนดได้ว่าจะให้ Voicebot รับทุกสาย รับเฉพาะสายล้น หรือรับเฉพาะนอกเวลาทำการ และโอนกลับหาเจ้าหน้าที่ได้ทุกเมื่อ</p></div>
+          <div className="lp-journey-note"><span>หมายเหตุ</span><p>กำหนดได้ว่าจะให้ น้องไอติม รับทุกสาย รับเฉพาะสายล้น หรือรับเฉพาะนอกเวลาทำการ และโอนกลับหาเจ้าหน้าที่ได้ทุกเมื่อ</p></div>
         </div>
       </section>
       </div>
@@ -1948,7 +1948,7 @@ export default function Landing() {
         </div>
         <div className="lp-price-placeholder">พื้นที่สำหรับใส่ตารางราคา</div>
         <div className="lp-pricing-assurances">
-          <div><span className="lp-assurance-mark">01</span><p><strong>คิดตามการใช้งานจริง</strong><small>คำนวณจากจำนวนนาทีที่ Voicebot รับสาย</small></p></div>
+          <div><span className="lp-assurance-mark">01</span><p><strong>คิดตามการใช้งานจริง</strong><small>คำนวณจากจำนวนนาทีที่ น้องไอติม รับสาย</small></p></div>
           <div><span className="lp-assurance-mark">02</span><p><strong>สัญญายืดหยุ่น</strong><small>คุยระยะเวลาและปริมาณนาทีให้เหมาะกับธุรกิจ</small></p></div>
           <div><span className="lp-assurance-mark">03</span><p><strong>เชื่อมต่อผ่าน API</strong><small>ขอบเขตการเชื่อมต่อ CRM และระบบสมาชิก สรุปร่วมกับทีมเทคนิค</small></p></div>
         </div>
@@ -1967,7 +1967,7 @@ export default function Landing() {
 
       <footer className="lp-footer">
         <span>IT Telecom Solution Co., Ltd. × Botnoi Group · เวอร์ชันเดโม</span>
-        <span className="strong" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><ChatIcon width={14} height={14} />ITTS Voicebot</span>
+        <span className="strong" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><ChatIcon width={14} height={14} />น้องไอติม</span>
       </footer>
     </div>
   );

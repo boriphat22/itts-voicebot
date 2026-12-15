@@ -209,12 +209,12 @@ export default function Dashboard() {
         </div>
       )}
 
-      <section className="hero-banner" aria-label="สถานะVoicebot">
+      <section className="hero-banner" aria-label="สถานะน้องไอติม">
         <Veins opacity={0.09} />
         <div className="hero-left">
           <span className="hero-bot"><BrandMark size={56} /></span>
           <div className="hero-copy">
-            <span className="live">Voicebotพร้อมรับสาย</span>
+            <span className="live">น้องไอติมพร้อมรับสาย</span>
             <h2>วันนี้รับสายไปแล้ว {stats.total} สาย</h2>
             <p>
               ส่งผลแล้ว <strong>{stats.sent} สาย</strong>
@@ -371,7 +371,7 @@ function HoursCard({ hours }) {
         <h2 id="hours-title" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.45 }}>
           {hours.outside} จาก {hours.total} สาย ({pct}%) โทรเข้ามานอกเวลาทำการ
         </h2>
-        <p className="hint">ช่วงที่พนักงานอาจไม่ได้อยู่ประจำโทรศัพท์ Voicebotรับแทนและบันทึกผลให้ทุกสาย · เวลาทำการตามหน้าตั้งค่า</p>
+        <p className="hint">ช่วงที่พนักงานอาจไม่ได้อยู่ประจำโทรศัพท์ น้องไอติมรับแทนและบันทึกผลให้ทุกสาย · เวลาทำการตามหน้าตั้งค่า</p>
       </div>
       <div role="img" aria-label={BUCKETS.map((b) => `${b.label} ${hours.count[b.key]} สาย`).join(', ')} style={{ flex: '2 1 380px', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
         {BUCKETS.map((b) => (
@@ -470,7 +470,7 @@ function CallDetail({ call, customer, onRetry, onClose }) {
 
           <section className="detail-block" style={stagger(3)} aria-labelledby="summary-title">
             <div className="block-head">
-              <span id="summary-title" className="section-label">สรุปจากVoicebot</span>
+              <span id="summary-title" className="section-label">สรุปจากน้องไอติม</span>
               {(hasTh || hasEn) && (
                 <div className="segmented segmented-sm" role="group" aria-label="ภาษาของสรุป">
                   <button type="button" aria-pressed={view === 'both'} onClick={() => setView('both')} disabled={!hasTh || !hasEn}>2 ภาษา</button>
@@ -510,7 +510,7 @@ function CallDetail({ call, customer, onRetry, onClose }) {
             <div className="transcript detail-transcript-scroll" tabIndex={0} aria-label="บทสนทนาทั้งหมด เลื่อนดูได้">
               {call.transcript.map((t, i) => (
                 <div key={i} className={'bubble-wrap ' + (t.role === 'bot' ? 'bot' : 'customer')}>
-                  <span className="bubble-who">{t.role === 'bot' ? 'Voicebot' : 'ลูกค้า'}</span>
+                  <span className="bubble-who">{t.role === 'bot' ? 'น้องไอติม' : 'ลูกค้า'}</span>
                   <span className="bubble">{t.text}</span>
                   {guarded.has(i) && <PriceGuardBadge />}
                 </div>

@@ -7,5 +7,5 @@ import { useRouter } from 'next/navigation';
 export default function AgentRedirect() {
   const router = useRouter();
   useEffect(() => { router.replace('/settings?section=agent'); }, [router]);
-  return <main className="main"><p className="muted" role="status">กำลังเปิดหน้าตั้งค่าVoicebot…</p></main>;
+  return <main className="main"><p className="muted" role="status">กำลังเปิดหน้าตั้งค่าน้องไอติม…</p></main>;
 }

@@ -56,6 +56,17 @@ const DEMOS = [
   },
 ];
 
+const ITTS_FACTS = [
+  { value: '20+', label: 'ปีประสบการณ์ระบบสื่อสารธุรกิจ' },
+  { value: '99.95%', label: 'Uptime SLA ของ Cloud PBX' },
+  { value: 'กสทช.', label: 'ใบอนุญาต TEL1/2567/029' },
+  { value: 'TH · SG', label: 'Data Center ในไทยและสิงคโปร์' },
+];
+
+const ITTS_SERVICES = ['Cloud Contact Center', 'Cloud PBX / IP PBX', 'IVR', 'CRM Integration', 'Telesales', 'Voice Broadcast', 'Web App / SMS', 'Smart Softphone', 'IP Phone & Headset'];
+
+const ITTS_CLIENTS = ['True Business', '3BB', 'การประปาส่วนภูมิภาค', 'สายด่วน 1663', 'สายด่วน 1413', 'Carsome', 'Unicharm', 'Real Asset', 'AQ Estate', 'Panda Motor', 'ADT Online', 'I-AGREX'];
+
 const CONNECT_STEPS = [
   { number: '01', title: 'ลูกค้าโทรเข้าเบอร์ Call Center', detail: 'ลูกค้าโทรเข้าเบอร์เดิมของบริษัทตามปกติ ไม่ต้องเปลี่ยนหรือประกาศเบอร์ใหม่' },
   { number: '02', title: 'ITTS Cloud PBX → SIP Trunk', detail: 'ส่งสายเข้า Voicebot ตามเวลาหรือเงื่อนไขที่ตั้งไว้ เช่น สายล้น หรือนอกเวลาทำการ' },
@@ -128,6 +139,31 @@ export default function Landing() {
         .landing .lp-line { border: 1px solid rgba(255,255,255,.72); background: linear-gradient(145deg,#292720,#1c1b18); color: #f7f3eb; box-shadow: 0 24px 55px rgba(0,0,0,.3); }
         .landing .lp-line-head .ok { color: #d9c18b; }
         .landing .lp-section { padding-top: clamp(72px,8vw,108px); padding-bottom: clamp(72px,8vw,108px); }
+        .landing .lp-itts { border-top: 1px solid #e5dfd3; }
+        .landing .lp-itts-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:start; margin-bottom:48px; }
+        .landing .lp-itts-intro p { color:#5f5a51; line-height:1.8; max-width:560px; margin:18px 0 28px; }
+        .landing .lp-itts-intro em { color:#a9823a; font-style:italic; }
+        .landing .lp-itts-timeline { display:grid; gap:12px; border-left:1px solid #d8c59a; padding-left:20px; }
+        .landing .lp-itts-timeline div { display:flex; gap:14px; align-items:baseline; }
+        .landing .lp-itts-timeline b { min-width:64px; font-family:var(--display); color:#8a6a2c; font-size:15px; }
+        .landing .lp-itts-timeline span { color:#4a463f; font-size:14px; }
+        .landing .lp-itts-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        .landing .lp-itts-fact { border:1px solid rgba(220,194,137,.28); border-radius:20px; padding:24px 22px; background:radial-gradient(ellipse at 100% 0%,rgba(195,157,85,.18),transparent 50%),linear-gradient(140deg,#24221d,#151513); color:#f4efe5; box-shadow:0 18px 40px rgba(28,25,19,.14); }
+        .landing .lp-itts-fact strong { display:block; font-family:var(--display); font-size:clamp(26px,3vw,34px); color:#e2c17d; line-height:1.1; margin-bottom:8px; }
+        .landing .lp-itts-fact span { font-size:13px; color:#cfc8bb; }
+        .landing .lp-itts-block { margin-top:30px; }
+        .landing .lp-itts-block h3 { font-size:14px; letter-spacing:.04em; color:#8a6a2c; margin:0 0 14px; font-weight:700; }
+        .landing .lp-itts-chips, .landing .lp-itts-clients { display:flex; flex-wrap:wrap; gap:10px; }
+        .landing .lp-itts-chips span { padding:10px 16px; border-radius:999px; background:#fff; border:1px solid #e5dfd3; font-size:14px; color:#2b2924; box-shadow:0 4px 12px rgba(39,34,24,.04); }
+        .landing .lp-itts-clients span { padding:12px 18px; border-radius:14px; background:#f7f4ee; border:1px dashed #dccfb2; font-size:14px; font-weight:600; color:#4a463f; }
+        .landing .lp-itts-contact { max-width:1180px; margin:0 auto; padding:28px clamp(20px,4vw,48px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; border-top:1px solid #e5dfd3; }
+        .landing .lp-itts-contact div { display:flex; flex-direction:column; gap:4px; }
+        .landing .lp-itts-contact b { font-size:12px; color:#8a6a2c; letter-spacing:.03em; }
+        .landing .lp-itts-contact span { font-size:14px; color:#3d3a34; line-height:1.6; }
+        @media (max-width: 860px) {
+          .landing .lp-itts-grid { grid-template-columns:minmax(0,1fr); }
+          .landing .lp-itts-contact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
         .landing .lp-section-head { margin-bottom: 42px; }
         .landing .lp-h2 { letter-spacing: -.025em; text-wrap: balance; }
         .landing .lp-section-head p { max-width: 590px; }
@@ -1785,6 +1821,7 @@ export default function Landing() {
         <nav className="lp-nav-links" aria-label="เมนูหน้าเว็บไซต์">
           <a href="#features-title">ความสามารถ</a>
           <a href="#how-title">การทำงาน</a>
+          <a href="#itts-title">เกี่ยวกับ ITTS</a>
           <a href="#pricing-title">ราคา</a>
         </nav>
         <div className="lp-account">
@@ -1937,6 +1974,34 @@ export default function Landing() {
       </section>
       </div>
 
+      <section className="lp-section lp-itts" aria-labelledby="itts-title">
+        <div className="lp-itts-grid">
+          <div className="lp-itts-intro">
+            <span className="eyebrow">ABOUT ITTS · YOUR COMMUNICATION PARTNER</span>
+            <h2 id="itts-title" className="lp-h2">IT Telecom Solution<br/><em>พันธมิตรด้านระบบสื่อสารธุรกิจ</em></h2>
+            <p>ITTS ให้บริการ Cloud Contact Center, Cloud PBX และ Cloud CRM ครบในผู้ให้บริการเดียว ดูแลตั้งแต่ออกแบบ ติดตั้ง อบรม จนถึงซัพพอร์ตหลังการขาย น้องไอติมจึงต่อเข้ากับระบบเดิมของ ITTS ได้ทันที ผ่าน SIP Trunk</p>
+            <div className="lp-itts-timeline">
+              <div><b>2549</b><span>เริ่มงานระบบโทรศัพท์ Telecom Network</span></div>
+              <div><b>2553</b><span>ก่อตั้ง บริษัท ไอที เทเลคอม โซลูชั่น จำกัด</span></div>
+              <div><b>ปัจจุบัน</b><span>ผู้ให้บริการโทรคมนาคมที่ได้รับใบอนุญาต กสทช.</span></div>
+            </div>
+          </div>
+          <div className="lp-itts-facts">
+            {ITTS_FACTS.map((f) => (
+              <div key={f.label} className="lp-itts-fact"><strong>{f.value}</strong><span>{f.label}</span></div>
+            ))}
+          </div>
+        </div>
+        <div className="lp-itts-block">
+          <h3>บริการของ ITTS</h3>
+          <div className="lp-itts-chips">{ITTS_SERVICES.map((s) => <span key={s}>{s}</span>)}</div>
+        </div>
+        <div className="lp-itts-block">
+          <h3>องค์กรที่ไว้วางใจ ITTS</h3>
+          <div className="lp-itts-clients">{ITTS_CLIENTS.map((c) => <span key={c}>{c}</span>)}</div>
+        </div>
+      </section>
+
       <section className="lp-section lp-pricing-section" aria-labelledby="pricing-title">
         <div className="lp-pricing-heading">
           <div>
@@ -1964,6 +2029,13 @@ export default function Landing() {
           <Link href={ctaHref} className="btn btn-gold btn-lg">{ctaLabel}<ArrowRightIcon /></Link>
         </section>
       </div>
+
+      <section className="lp-itts-contact" aria-label="ติดต่อ ITTS">
+        <div><b>IT Telecom Solution Co., Ltd.</b><span>406/39 ถนนเลียบคลองสอง แขวงบางชัน เขตคลองสามวา กรุงเทพฯ 10510</span></div>
+        <div><b>โทร</b><span>02-016-9999 · 064-646-3535</span></div>
+        <div><b>อีเมล</b><span>sales@itts.co.th</span></div>
+        <div><b>LINE</b><span>@cloudcallcenter</span></div>
+      </section>
 
       <footer className="lp-footer">
         <span>IT Telecom Solution Co., Ltd. × Botnoi Group · เวอร์ชันเดโม</span>

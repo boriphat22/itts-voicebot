@@ -1853,7 +1853,7 @@ export default function Landing() {
             <div className="lp-call">
               <div className="lp-call-head">
                 <span className="avatar" style={{ background: '#F4F1EB' }}><BrandMark size={30} /></span>
-                <span className="who"><span className="strong">น้องไอติม</span><span className="muted small">ตัวอย่างบทสนทนา · {demo.status}</span></span>
+                <span className="who"><span className="strong">น้องไอติม</span><span className="muted small">ตัวอย่างลูกค้า ITTS · {demo.status}</span></span>
                 <span className="wave" aria-hidden="true"><i /><i /><i /><i /></span>
                 <span className="lp-call-time">LIVE DEMO</span>
               </div>
@@ -1874,7 +1874,7 @@ export default function Landing() {
                 <span className="tag tag-new">{demo.tag}</span>
               </div>
               <p style={{ fontSize: 13, lineHeight: 1.75, color: '#E7E3DC' }}>{demo.summary}</p>
-              <p style={{ marginTop: 8, fontSize: 11, color: '#A3A6AD' }}>ข้อมูลตัวอย่างสำหรับเดโม</p>
+              <p style={{ marginTop: 8, fontSize: 11, color: '#A3A6AD' }}>ตัวอย่างลูกค้า ITTS: ปั๊มน้ำมันที่มีระบบสมาชิก · ข้อมูลสมมติ</p>
             </div>
           </div>
         </div>

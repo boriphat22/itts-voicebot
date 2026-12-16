@@ -70,7 +70,7 @@ export default function Login() {
     <div className="login">
       <style jsx global>{`
         .login { position: relative; isolation: isolate; display: grid; grid-template-columns: 60% 40%; align-items: stretch; gap: 0; width: 100%; height: 100vh; height: 100svh; min-height: 0; max-width: none; margin: 0; padding: 0; overflow: hidden; box-sizing: border-box; background: #F4F0E8; }
-        .login::before { content: ''; position: absolute; z-index: -1; top: -3%; bottom: -3%; left: -3%; right: 40%; background-image: linear-gradient(118deg,transparent 22%,rgba(255,236,205,.10) 30%,transparent 36%), radial-gradient(ellipse 70% 60% at 22% 30%,#6B3A22 0%,transparent 62%), radial-gradient(ellipse 60% 70% at 82% 78%,#5A2E19 0%,transparent 60%), linear-gradient(160deg,#3A1D10 0%,#2A140B 55%,#1E0E07 100%); background-size: 220% 100%,cover,cover,cover; background-position: center; opacity: .78; transform: scale(1.02); animation: login-marble-drift 38s ease-in-out infinite alternate; will-change: background-position,transform; }
+        .login::before { content: ''; position: absolute; z-index: -1; top: -3%; bottom: -3%; left: -3%; right: 40%; background-image: linear-gradient(118deg,transparent 22%,rgba(255,236,205,.10) 30%,transparent 36%), radial-gradient(ellipse 70% 60% at 22% 30%,#6B3A22 0%,transparent 62%), radial-gradient(ellipse 60% 70% at 82% 78%,#5A2E19 0%,transparent 60%), linear-gradient(160deg,#3A1D10 0%,#2A140B 55%,#1E0E07 100%); background-size: 220% 100%,cover,cover,cover; background-position: center; opacity: 1; transform: scale(1.02); animation: login-marble-drift 38s ease-in-out infinite alternate; will-change: background-position,transform; }
         .login::after { content: ''; position: absolute; z-index: -1; top: -20%; bottom: -20%; left: -10%; right: 40%; pointer-events: none; background: linear-gradient(112deg,transparent 30%,rgba(225,181,92,.055) 44%,rgba(255,225,164,.13) 50%,rgba(225,181,92,.045) 56%,transparent 70%),radial-gradient(ellipse at 28% 48%,rgba(196,148,58,.13),transparent 38%); mix-blend-mode: screen; opacity: .8; animation: login-gold-flow 19s ease-in-out infinite alternate; }
         @keyframes login-marble-drift { 0% { background-position: center,0% 48%; transform: scale(1.02); } 100% { background-position: center,100% 52%; transform: scale(1.08); } }
         @keyframes login-gold-flow { 0% { transform: translate3d(-3%,1%,0) rotate(-2deg); opacity: .45; } 100% { transform: translate3d(3%,-1%,0) rotate(2deg); opacity: .9; } }
@@ -102,12 +102,12 @@ export default function Login() {
         .login-card-brand-copy small { color: #9C7C6A; font-size: 10px; letter-spacing: .16em; }
         .login-card-access { margin-left: auto; padding: 6px 9px; border: 1px solid #E8DECA; border-radius: 999px; color: #92733A; background: rgba(255,255,255,.6); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
         @keyframes login-card-enter { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        .login-form .back-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 clamp(22px,4vh,36px); color: #8B6D5C; font-size: 14px; font-weight: 650; text-decoration: none; transition: color .2s ease,transform .2s ease; }
+        .login-form .back-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 clamp(22px,4vh,36px); color: #6E4E3C; font-size: 14px; font-weight: 650; text-decoration: none; transition: color .2s ease,transform .2s ease; }
         .login-form .back-link:hover { color: #77561C; transform: translateX(-3px); }
         .login-title { position: relative; gap: 9px; margin-bottom: clamp(22px,3.4vh,32px); }
         .login-title::after { content: none; }
         .login-title h1 { color: #412618; font-size: clamp(34px,2.9vw,44px); font-weight: 760; letter-spacing: -.055em; line-height: 1.2; }
-        .login-title .muted { color: #927361; font-size: 15px; line-height: 1.75; }
+        .login-title .muted { color: #6E4E3C; font-size: 15px; line-height: 1.75; }
         .login-form .input-group { gap: 9px; margin-bottom: clamp(15px,2.2vh,20px); font-weight: 750; color: #794931; font-size: 14px; letter-spacing: .015em; }
          .login-form .input-group input { min-height: 58px; padding: 0 18px; border-radius: 12px; border: 1px solid #EDDCC3; background: rgba(255,255,255,.88); color: #412618; font-size: 15px; box-shadow: 0 3px 10px rgba(61,36,23,.035); transition: border-color .18s ease,box-shadow .18s ease,background .18s ease; }
         .login-form .input-group input::placeholder { color: #BBA599; }
@@ -117,8 +117,8 @@ export default function Login() {
         .login-form > .btn:disabled { cursor: wait; opacity: .72; }
          .login-form .btn-gold { min-height: 54px; font-size: 15px; border: 1px solid rgba(133,98,34,.18); background: linear-gradient(120deg,#DBB769,#BC8F3C 55%,#A2782D); color: #361F14; box-shadow: 0 10px 22px rgba(171,127,45,.24),inset 0 1px rgba(255,255,255,.3); transition: transform .2s ease,box-shadow .2s ease,filter .2s ease; }
         .login-form .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(171,127,45,.3); filter: brightness(1.04); }
-        .login-form > p.muted.small.center { margin-top: 26px; color: #9E806E; font-size: 13px; line-height: 1.75; }
-        .login-form .divider { color: #AB9081; font-size: 13px; letter-spacing: .08em; }
+        .login-form > p.muted.small.center { margin-top: 26px; color: #6E4E3C; font-size: 13px; line-height: 1.75; }
+        .login-form .divider { color: #6E4E3C; font-size: 13px; letter-spacing: .08em; }
         .login-form .divider { margin: 22px 0 14px; }
         .login-form .form-error { margin: -2px 0 14px; border: 1px solid #F0C9C0; border-radius: 12px; padding: 11px 13px; background: #FFF3F0; color: #A33D2D; font-size: 13px; line-height: 1.6; }
         .login-form a:focus-visible,.login-form button:focus-visible { outline: 3px solid #BF9338; outline-offset: 3px; }\n        .login-form input:focus-visible { outline: none; }\n        .login-form button:disabled { cursor: wait; opacity: .68; }\n        @media (min-width: 961px) and (max-height: 760px) {\n          .login-panel { padding-top: 12px; padding-bottom: 12px; }\n          .login-card-brand { margin-bottom: 12px; padding-bottom: 10px; }\n          .login-card-brand-mark { width: 42px; height: 42px; border-radius: 13px; }\n          .login-form .back-link { margin-bottom: 12px; }\n          .login-title { margin-bottom: 16px; }\n          .login-form .input-group { margin-bottom: 10px; }\n          .login-form .input-group input { min-height: 46px; }\n          .login-form > .btn { min-height: 48px; }\n          .login-form > p.muted.small.center { margin-top: 12px; }\n        }

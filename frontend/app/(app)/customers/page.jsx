@@ -12,7 +12,7 @@ import { readDemoValue, staffRequest } from '@/lib/staff.js';
 import { readCallHistory } from '@/lib/call-history.js';
 
 const FOLLOW_UP_STORAGE = 'nong-hinon-demo-follow-ups';
-const FOLLOW_UP_LABELS = { untracked: 'ยังไม่กำหนด', received: 'รับเรื่องแล้ว', pending: 'รอติดต่อกลับ', quoted: 'ส่งใบเสนอราคาแล้ว' };
+const FOLLOW_UP_LABELS = { untracked: 'ยังไม่กำหนด', received: 'รับเรื่องแล้ว', pending: 'รอติดต่อกลับ', quoted: 'ส่งข้อมูลทางอีเมลแล้ว' };
 
 // ไฟล์ตัวอย่างสำหรับกรอกรายชื่อสมาชิก (มี BOM ให้ Excel อ่านภาษาไทยถูก)
 function downloadTemplate() {

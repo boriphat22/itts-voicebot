@@ -15,7 +15,7 @@ export default function PartnerSection({ partnerSteps }) {
         <div className="lp-partner-roles">
           <div><b>ITTS</b><span>ขาย ติดตั้ง ต่อ Cloud PBX และดูแลลูกค้า</span></div>
           <div><b>Botnoi</b><span>AI รับสาย บทสนทนา และระบบหลังบ้าน</span></div>
-          <div className="rev"><b>รายได้ของ ITTS</b><span>ค่าติดตั้ง · ค่าบริการรายนาที · ค่าดูแลรายเดือน · ขายพ่วง Cloud PBX</span></div>
+          <div className="rev"><b>รายได้ของ ITTS</b><span>ค่าติดตั้ง · ค่าบริการรายเดือนต่อคู่สาย · ค่าดูแล · ขายพ่วง Cloud PBX</span></div>
         </div>
       </section>
  );

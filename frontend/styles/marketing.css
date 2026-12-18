@@ -1427,3 +1427,28 @@ body:has(.landing.page-about){
     background-position:50% 50%!important;
   }
 }
+
+/* ราคาส่วนลดขั้นบันไดตามคู่สาย (ตรงกับสไลด์) */
+.landing .lp-vd { background:#FFFFFF; border:1px solid #E5E1D3; border-radius:22px; padding:clamp(18px,3vw,34px); box-shadow:0 12px 32px rgba(30,53,37,.06); }
+.landing .lp-vd-bars { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,2.4vw,32px); align-items:end; border-bottom:2px solid #E5E1D3; padding-bottom:0; margin-bottom:12px; min-height:330px; }
+.landing .lp-vd-col { display:flex; flex-direction:column; align-items:stretch; text-align:center; position:relative; }
+.landing .lp-vd-col strong { font-size:clamp(26px,3.4vw,44px); font-weight:700; color:#33633D; line-height:1.1; margin-bottom:8px; }
+.landing .lp-vd-col.is-best strong { color:#192C1F; }
+.landing .lp-vd-bar { display:block; border-radius:10px 10px 0 0; background:#DDE9DF; }
+.landing .lp-vd-col:nth-child(2) .lp-vd-bar { background:#B7D3BD; }
+.landing .lp-vd-col:nth-child(3) .lp-vd-bar { background:#5F986A; }
+.landing .lp-vd-col.is-best .lp-vd-bar { background:#1F3A27; }
+.landing .lp-vd-col b { position:absolute; bottom:-40px; left:0; right:0; font-size:clamp(14px,1.6vw,20px); color:#192C1F; }
+.landing .lp-vd-badge { align-self:center; margin-bottom:6px; padding:4px 14px; border-radius:999px; background:#EEECE4; color:#33633D; font-size:13px; font-weight:700; }
+.landing .lp-vd-table-wrap { margin-top:54px; overflow-x:auto; }
+.landing .lp-vd-table { width:100%; border-collapse:collapse; min-width:560px; font-size:15px; }
+.landing .lp-vd-table caption { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.landing .lp-vd-table thead th { background:#1F3A27; color:#FFFFFF; font-weight:600; padding:12px 10px; text-align:center; }
+.landing .lp-vd-table thead th:first-child { border-radius:10px 0 0 0; }
+.landing .lp-vd-table thead th:last-child { border-radius:0 10px 0 0; }
+.landing .lp-vd-table td, .landing .lp-vd-table tbody th { padding:11px 10px; text-align:center; border-bottom:1px solid #E9E6DA; color:#192C1F; font-weight:600; }
+.landing .lp-vd-table tbody tr:nth-child(even) { background:#FAF9F5; }
+.landing .lp-vd-table tbody tr.is-best { background:#EEF4EF; }
+.landing .lp-vd-table .lp-vd-off { color:#33633D; font-weight:500; }
+.landing .lp-vd-note { margin:12px 0 0; font-size:13px; color:#5C645C; }
+@media (max-width:640px) { .landing .lp-vd-bars { min-height:260px; } }

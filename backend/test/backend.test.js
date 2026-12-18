@@ -270,13 +270,13 @@ test('Botnoi webhook บันทึกสายโทรศัพท์แล�
   } finally { server.close(); }
 });
 
-test('Botnoi webhook ข้าม Preview ที่ไม่มีเบอร์และสายที่ไม่มีคำพูดผู้โทร', async () => {
+test('Botnoi webhook ข้ามสายที่ไม่มีคำพูดผู้โทร (ทั้ง Preview และสายจริง)', async () => {
   const { server, req, repo, line } = await startApp();
   const payload = { agent_id: 'agt_test', conversation_id: 'conv-web-test' };
   try {
     const preview = await req('POST', '/api/botnoi/webhook', payload);
     assert.equal(preview.status, 200);
-    assert.deepEqual(await preview.json(), { ignored: 'missing_caller_number' });
+    assert.deepEqual(await preview.json(), { ignored: 'empty_customer_transcript' });
     const silent = await req('POST', '/api/botnoi/webhook', {
       ...payload,
       callerNumber: '0891111187',
@@ -315,12 +315,15 @@ test('Botnoi webhook แปลงผล Analysis เป็นรายละเ�
   };
   const webhook = '/api/botnoi/webhook';
   try {
-    const preview = await req('POST', webhook, payload);
-    assert.equal(preview.status, 200);
-    const ignored = await preview.json();
-    assert.equal(ignored.ignored, 'missing_caller_number');
-    assert.deepEqual(ignored.enquiry_fields.sort(), Object.keys(details).sort());
-    assert.equal(line.sent.length, 0);
+    const preview = await req('POST', webhook, { ...payload, conversation_id: 'oc_preview_test' });
+    assert.equal(preview.status, 201);
+    const previewBody = await preview.json();
+    assert.equal(previewBody.preview, true);
+    const previewCall = await repo.getCall(previewBody.id);
+    assert.equal(previewCall.caller_phone, 'preview');
+    assert.equal(previewCall.caller_name, 'ทดสอบจาก Preview');
+    assert.equal(previewCall.customer_id ?? null, null);
+    const sentBefore = line.sent.length;
 
     const response = await req('POST', webhook, { ...payload, callerNumber: '0892223333' });
     assert.equal(response.status, 201);
@@ -330,7 +333,7 @@ test('Botnoi webhook แปลงผล Analysis เป็นรายละเ�
     assert.deepEqual(saved.enquiry, details);
     assert.equal(saved.stage, 'sent');
     assert.equal(await repo.findCustomerByPhone('+66892223333'), null);
-    for (const value of Object.values(details)) assert.ok(line.sent[0].text.includes(value), value);
+    for (const value of Object.values(details)) assert.ok(line.sent[sentBefore].text.includes(value), value);
 
     const withName = await req('POST', webhook, {
       ...payload,
@@ -349,7 +352,7 @@ test('Botnoi webhook แปลงผล Analysis เป็นรายละเ�
     assert.equal(customer.name, 'คุณมะลิ');
     assert.equal(customer.company, details.company);
     assert.equal(named.customer_id, customer.id);
-    assert.match(line.sent[1].text, /คุณมะลิ/);
+    assert.match(line.sent[sentBefore + 1].text, /คุณมะลิ/);
 
     const lookup = await req('GET', '/api/customers/lookup?phone=0892223333');
     assert.equal((await lookup.json()).customer.name, 'คุณมะลิ');

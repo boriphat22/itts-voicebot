@@ -588,7 +588,7 @@ function CallDetail({ call, customer, onRetry, onClose }) {
 
       <footer className="detail-foot">
         <StageBadge stage={call.stage} />
-        <a className="btn btn-dark" href={`tel:${call.caller_phone}`}><PhoneIcon />โทรกลับลูกค้า</a>
+        {call.caller_phone !== 'preview' && <a className="btn btn-dark" href={`tel:${call.caller_phone}`}><PhoneIcon />โทรกลับลูกค้า</a>}
       </footer>
     </section>
     </div>

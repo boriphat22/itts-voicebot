@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { autoSummarizeAndPush, cleanEnquiry, httpError, recordCall } from './pipeline.js';
 
+export const PREVIEW_PHONE = 'preview';
+
 const TURN = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\s+(?:\[turn=[^\]]+\]\s+)?(Bot|User):\s*/;
 
 function analysisValues(analysis) {
@@ -117,13 +119,8 @@ export async function ingestBotnoiCall(repo, line, config, body = {}) {
   }
 
   const enquiry = cleanEnquiry(parseAnalysis(body.analysis));
-  if (typeof body.callerNumber !== 'string' || !body.callerNumber.trim()) {
-    const fields = Object.keys(enquiry);
-    return {
-      status: 200,
-      body: { ignored: 'missing_caller_number', ...(fields.length ? { enquiry_fields: fields } : {}) },
-    };
-  }
+  // สายจากหน้า Preview ของ Botnoi ไม่มีเบอร์ผู้โทร → บันทึกเป็นสายทดสอบ (ไม่ผูกลูกค้า)
+  const isPreview = typeof body.callerNumber !== 'string' || !body.callerNumber.trim();
   const transcript = typeof body.conversation_log === 'string' ? parseConversationLog(body.conversation_log) : [];
   if (!transcript.some(({ role }) => role === 'customer')) {
     return { status: 200, body: { ignored: 'empty_customer_transcript' } };
@@ -138,18 +135,32 @@ export async function ingestBotnoiCall(repo, line, config, body = {}) {
   const hash = createHash('sha256').update(JSON.stringify(['botnoi', body.agent_id, body.conversation_id])).digest('hex');
   const id = [hash.slice(0, 8), hash.slice(8, 12), hash.slice(12, 16), hash.slice(16, 20), hash.slice(20, 32)].join('-');
   try {
-    await recordCall(repo, {
-      caller_phone: body.callerNumber,
-      started_at: new Date(start).toISOString(),
-      ended_at: new Date(end).toISOString(),
-    }, { id, transcript });
+    if (isPreview) {
+      await repo.createCall({
+        id,
+        caller_phone: PREVIEW_PHONE,
+        caller_name: 'ทดสอบจาก Preview',
+        customer_id: null,
+        customer_type: 'new',
+        started_at: new Date(start).toISOString(),
+        ended_at: new Date(end).toISOString(),
+        transcript,
+        stage: 'transcribed',
+      });
+    } else {
+      await recordCall(repo, {
+        caller_phone: body.callerNumber,
+        started_at: new Date(start).toISOString(),
+        ended_at: new Date(end).toISOString(),
+      }, { id, transcript });
+    }
   } catch (error) {
     if (error.code !== '23505') throw error;
-    if (enquiry.name) await rememberNewCustomer(repo, await repo.getCall(id), enquiry);
+    if (enquiry.name && !isPreview) await rememberNewCustomer(repo, await repo.getCall(id), enquiry);
     return { status: 200, body: { id, duplicate: true } };
   }
 
   const call = await autoSummarizeAndPush(repo, line, config, id, { enquiry, summary: parseSummary(body.analysis) });
-  await rememberNewCustomer(repo, call, enquiry);
-  return { status: 201, body: { id, stage: call.stage } };
+  if (!isPreview) await rememberNewCustomer(repo, call, enquiry);
+  return { status: 201, body: { id, stage: call.stage, ...(isPreview ? { preview: true } : {}) } };
 }

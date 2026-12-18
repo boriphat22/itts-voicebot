@@ -12,6 +12,7 @@ export function normalizePhone(raw) {
 // +66991173238 -> 099-117-3238
 export function formatPhone(e164) {
   if (!e164) return '';
+  if (e164 === 'preview') return 'ทดสอบ Preview (ไม่มีเบอร์)';
   const local = '0' + String(e164).replace(/^\+66/, '');
   if (local.length === 10) return `${local.slice(0, 3)}-${local.slice(3, 6)}-${local.slice(6)}`;
   if (local.length === 9) return `${local.slice(0, 2)}-${local.slice(2, 5)}-${local.slice(5)}`;

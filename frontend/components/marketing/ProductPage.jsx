@@ -1,30 +1,31 @@
 import styles from './ProductPage.module.css';
+import PricingSection from './PricingSection.jsx';
 
 const packages = [
   {
-    id: 'starter',
-    name: 'Starter',
-    tagline: 'เริ่มต้น 1 use case',
-    price: 'x,xxx',
-    unit: 'บาท/เดือน',
-    features: ['รวม x,xxx นาที', '1 use case', 'รายงานรายเดือน', 'ซัพพอร์ตเวลาทำการ'],
+    id: '12-7',
+    name: 'AI Agent 12/7',
+    tagline: 'รับสาย 12 ชม. ทุกวัน',
+    price: '20,000',
+    unit: 'บาท/คู่สาย/เดือน',
+    features: ['รับสาย 12 ชั่วโมง ทุกวัน', '3 use case: แต้ม · ราคาน้ำมัน · อีเมล', 'สรุปสายและบันทึกลงระบบ', 'ส่วนลดขั้นบันไดตามจำนวนคู่สาย'],
   },
   {
-    id: 'business',
-    name: 'Business',
-    tagline: 'แนะนำ · 3 use case ครบ',
-    price: 'xx,xxx',
-    unit: 'บาท/เดือน',
+    id: '24-7',
+    name: 'AI Agent 24/7',
+    tagline: 'แนะนำ · รับสายตลอด 24 ชม.',
+    price: '30,000',
+    unit: 'บาท/คู่สาย/เดือน',
     featured: true,
-    features: ['รวม xx,xxx นาที', '3 use case', 'เชื่อม CRM', 'ส่งอีเมลอัตโนมัติ'],
+    features: ['รับสาย 24 ชั่วโมง ทุกวัน', '3 use case: แต้ม · ราคาน้ำมัน · อีเมล', 'สรุปสายและบันทึกลงระบบ', 'ส่วนลดขั้นบันไดตามจำนวนคู่สาย'],
   },
   {
     id: 'enterprise',
-    name: 'Enterprise',
-    tagline: 'องค์กรใหญ่ หลายสาขา',
-    price: 'xxx,xxx',
-    unit: 'บาท/เดือน',
-    features: ['นาทีตามตกลง', 'use case ไม่จำกัด', 'ปรับบทและเสียงเฉพาะแบรนด์', 'ทีมดูแล 24 ชม.'],
+    name: '100 คู่สาย',
+    tagline: 'คุ้มสุด · ลด 50%',
+    price: '1,500,000',
+    unit: 'บาท/เดือน (24/7)',
+    features: ['เฉลี่ย 15,000 บาท/คู่สาย', 'แบบ 12/7 = 1,000,000 บาท/เดือน', 'รับหลายสายพร้อมกัน', 'ทีมดูแล 24 ชม.'],
   },
 ];
 
@@ -59,7 +60,7 @@ export default function ProductPage() {
         <section className={styles.catalog} id="packages" aria-labelledby="packages-title">
           <div className={styles.sectionHeading}>
             <div><span className={styles.eyebrow}>PACKAGE OVERVIEW</span><h2 id="packages-title">เลือกแพ็กเกจ<br/><em>ที่เติบโตไปกับธุรกิจ</em></h2></div>
-            <p>ราคาและรายละเอียดด้านล่างเป็น Mockup สำหรับแสดงรูปแบบแพ็กเกจเท่านั้น เงื่อนไขจริงสามารถปรับตามขอบเขตการใช้งานและความต้องการของแต่ละองค์กร</p>
+            <p>คิดราคาต่อคู่สายต่อเดือน เลือกเปิด 24/7 หรือ 12/7 ยิ่งใช้หลายคู่สาย ยิ่งได้ส่วนลดมากขึ้น</p>
           </div>
 
           <div className={styles.packageGrid}>
@@ -87,14 +88,17 @@ export default function ProductPage() {
           </div>
 
           <div className={styles.packageFootnote} aria-label="เงื่อนไขราคา">
-            <span>ค่าติดตั้ง <strong>xx,xxx บาท</strong></span>
+            <span>5 คู่สาย <strong>ลด 5%</strong></span>
             <i aria-hidden="true"/>
-            <span>นาทีส่วนเกิน <strong>x.xx บาท/นาที</strong></span>
+            <span>10 คู่สาย <strong>ลด 10%</strong></span>
+            <i aria-hidden="true"/>
+            <span>50 คู่สาย <strong>ลด 30%</strong></span>
             <i aria-hidden="true"/>
             <span>ยังไม่รวม VAT 7%</span>
           </div>
-          <p className={styles.packageDisclaimer}>หมายเหตุ: ราคาและตัวเลขทั้งหมดเป็นข้อมูลตัวอย่าง (Mockup) ไม่ใช่ข้อเสนอราคาอย่างเป็นทางการ</p>
         </section>
+
+        <PricingSection />
       </main>
     </div>
   );

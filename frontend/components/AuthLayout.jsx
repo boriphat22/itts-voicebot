@@ -43,8 +43,10 @@ export default function AuthLayout({ children, variant = 'login' }) {
       </div>
       <section className="auth-modal" aria-label={variant === 'register' ? 'สมัครสมาชิก ITTS' : 'เข้าสู่ระบบ ITTS'}>
         <div className="auth-modal-glow" aria-hidden="true" />
-        <div className="auth-modal-content">{children}</div>
-        <footer className="auth-modal-footer">IT TELECOM SOLUTION <span>·</span> YOUR COMMUNICATION PARTNER</footer>
+        <div className="auth-modal-inner">
+          <div className="auth-modal-content">{children}</div>
+          <footer className="auth-modal-footer">IT TELECOM SOLUTION <span>·</span> YOUR COMMUNICATION PARTNER</footer>
+        </div>
       </section>
 
       <style jsx global>{`
@@ -151,6 +153,69 @@ export default function AuthLayout({ children, variant = 'login' }) {
         .auth-screen--register .register-social-row .auth-line-logo { flex:0 0 22px; width:22px; height:22px; }
         @media(max-width:380px) { .auth-screen--register .register-social-row { gap:6px; } .auth-screen--register .register-social-row .auth-social { padding:0 4px; gap:4px; font-size:10px; } }
         @media(prefers-reduced-motion:reduce) { .auth-screen { animation:none!important; background-position:50% 50%; } .auth-backdrop::before,.auth-modal,.auth-particle { animation:none!important; } .auth-particle { opacity:.3; } .auth-modal-content * { transition:none!important; } }
+        /* Keep auth popup dimensions and control sizing stable across viewport changes. */
+        /* Fit both auth popups to the viewport without requiring wheel scrolling. */
+        .auth-screen { min-height:100svh; height:100svh; overflow:hidden; }
+        .auth-modal,.auth-screen--register .auth-modal {
+          width:520px; max-width:calc(100vw - 24px);
+          height:min(760px,calc(100svh - 32px)); min-height:0;
+          max-height:calc(100svh - 32px); flex:0 1 auto;
+          padding:30px 38px 22px; overflow:hidden;
+        }
+        .auth-screen--register .auth-modal { padding:30px 38px 22px; }
+        .auth-modal-content,.auth-screen--register .auth-modal-content {
+          flex:1 1 auto; min-height:0; justify-content:center;
+        }
+        .auth-modal-footer { flex:0 0 auto; }
+        .auth-modal-content .auth-home-link { margin-top:26px; font-size:15px; font-weight:800; line-height:1.5; }
+        @media(max-width:560px) {
+          .auth-screen { align-items:center; padding:12px; }
+          .auth-modal,.auth-screen--register .auth-modal {
+            width:520px; max-width:calc(100vw - 24px);
+            height:min(760px,calc(100svh - 24px)); max-height:calc(100svh - 24px);
+            padding:24px 24px 18px;
+          }
+        }
+        @media(max-height:680px) {
+          .auth-modal,.auth-screen--register .auth-modal { padding-top:12px; padding-bottom:10px; }
+          .auth-modal-content .auth-brand { margin-bottom:8px; }
+          .auth-modal-content .auth-brand-mark { width:42px; height:42px; }
+          .auth-modal-content .auth-title { margin-bottom:8px; }
+          .auth-modal-content .input-group { gap:4px; margin-bottom:6px; }
+          .auth-modal-content .input-group input { min-height:38px; }
+          .auth-modal-content .auth-submit { min-height:40px; margin-top:8px; }
+          .auth-modal-content .auth-divider { margin:6px 0; }
+          .auth-modal-content .auth-social { min-height:38px; margin-top:6px; }
+          .auth-modal-content .auth-home-link { margin-top:12px; }
+          .auth-modal-footer { margin-top:8px; padding-top:7px; }
+        }
+        /* Scale the complete form as one unit so every control keeps its proportions. */
+        .auth-modal-inner {
+          display:flex;
+          flex:1 1 auto;
+          flex-direction:column;
+          justify-content:center;
+          width:100%;
+          min-height:0;
+          zoom:clamp(.68,calc((100svh - 140px) / 760px),.88);
+        }
+        .auth-modal-content { flex:1 1 auto; min-height:0; justify-content:center; }
+        .auth-modal-inner .auth-modal-footer { flex:0 0 auto; }
+        .auth-screen--register .auth-modal-inner {
+          zoom:clamp(.68,calc((100svh - 140px) / 760px),.88);
+        }
+        /* Slightly larger register typography while preserving the current group scale. */
+        .auth-screen--register .auth-modal-content .auth-title h1 { font-size:29px; }
+        .auth-screen--register .auth-modal-content .auth-title p { font-size:14px; }
+        .auth-screen--register .auth-modal-content .input-group { font-size:13px; }
+        .auth-screen--register .auth-modal-content .input-group input { font-size:15px; }
+        .auth-screen--register .auth-modal-content .auth-submit { font-size:15px; }
+        .auth-screen--register .auth-modal-content .auth-divider { font-size:12px; }
+        .auth-screen--register .auth-modal-content .auth-social { font-size:14px; }
+        .auth-screen--register .auth-modal-content .auth-links,
+        .auth-screen--register .auth-modal-content .auth-foot { font-size:13px; }
+        .auth-screen--register .auth-modal-content .auth-home-link { font-size:15px; }
+        .auth-screen--register .auth-modal-footer { font-size:9px; }
       `}</style>
     </main>
   );

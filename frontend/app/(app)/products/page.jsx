@@ -208,9 +208,9 @@ export default function ProductsPage() {
     <main className="main products-page">
       <header className="page-header">
         <div className="page-title">
-          <span className="products-eyebrow">ITTS KNOWLEDGE HUB</span>
+          <span className="products-eyebrow">KNOWLEDGE HUB</span>
           <h1>คลังความรู้ของน้องไอติม</h1>
-          <p className="muted">จัดการข้อมูลบริการ ITTS รายละเอียดโซลูชัน และคำถามที่น้องไอติมใช้ให้ข้อมูลลูกค้า รายการที่ปิดไว้จะไม่ถูกนำไปใช้ตอบ</p>
+          <p className="muted">จัดการราคาน้ำมัน แต้มสะสม ข้อมูลบริการ ITTS และคำถามที่น้องไอติมใช้ตอบลูกค้า รายการที่ปิดไว้จะไม่ถูกนำไปใช้ตอบ</p>
         </div>
         <div className="catalog-actions">
           <button className="btn btn-outline" type="button" disabled={!products || Boolean(pending)} onClick={() => { setNotice(''); setError(''); setDraft({ kind: 'manage' }); }}>จัดการหมวดหมู่</button>
@@ -245,7 +245,7 @@ export default function ProductsPage() {
       )}
 
       {products && (
-        <section className="card catalog-card" aria-label="คลังความรู้และบริการ ITTS">
+        <section className="card catalog-card" aria-label="คลังความรู้ของน้องไอติม">
           <div className="catalog-toolbar">
             <label className="search catalog-search">
               <SearchIcon />
@@ -368,7 +368,7 @@ export default function ProductsPage() {
             </div>
             <label className="input-group">{draft.kind === 'category' ? 'ชื่อหมวดหมู่' : 'ชื่อข้อมูล / บริการ'}
               <input required autoFocus maxLength={draft.kind === 'category' ? 80 : 120} value={draft.name}
-                placeholder={draft.kind === 'category' ? 'เช่น โซลูชัน ITTS' : 'เช่น Cloud Contact Center'} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                placeholder={draft.kind === 'category' ? 'เช่น ราคาน้ำมันวันนี้' : 'เช่น แก๊สโซฮอล์ 95'} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             </label>
             {draft.kind === 'category' && draft.from && inCategory(draft.from).length > 0 && (
               <p className="hint">ข้อมูล {inCategory(draft.from).length} รายการในหมวดนี้จะย้ายไปชื่อใหม่ด้วย</p>

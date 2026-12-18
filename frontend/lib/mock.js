@@ -165,10 +165,19 @@ export const mockCalls = [
   },
 ];
 
-// คลังความรู้ตัวอย่างของ ITTS สำหรับโหมดเดโม
+// ข้อมูลที่น้องไอติมใช้ตอบ (ข้อมูลเดโม): ข้อมูลปั๊มของลูกค้า + บริการของ ITTS
 export const mockProducts = [
+  { id: 'p1', name: 'แก๊สโซฮอล์ 95', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 35.05 บาท', enabled: true },
+  { id: 'p2', name: 'แก๊สโซฮอล์ 91', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 34.68 บาท', enabled: true },
+  { id: 'p3', name: 'E20', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 32.94 บาท', enabled: true },
+  { id: 'p4', name: 'ดีเซล B7', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 31.94 บาท', enabled: true },
+  { id: 'p5', name: 'ดีเซลพรีเมียม', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 43.44 บาท', enabled: true },
+  { id: 'p6', name: 'แลกแต้มเป็นส่วนลด', category: 'แต้มสะสม', description: 'ทุก 100 แต้ม แลกส่วนลดน้ำมันได้ 10 บาท แจ้งพนักงานก่อนชำระเงิน', enabled: true },
+  { id: 'p7', name: 'อายุแต้ม', category: 'แต้มสะสม', description: 'แต้มมีอายุ 1 ปี นับจากวันที่ได้รับ', enabled: true },
+  { id: 'p8', name: 'โปรโมชันสมาชิก', category: 'เอกสารส่งทางอีเมล', description: 'รายละเอียดโปรโมชันประจำเดือน ส่งให้ลูกค้าทางอีเมลหลังวางสาย', enabled: true },
+  { id: 'p9', name: 'โปรโมชันรถบริษัท (Fleet)', category: 'เอกสารส่งทางอีเมล', description: 'สิทธิพิเศษสำหรับบัตรสมาชิกนิติบุคคล', enabled: true },
   {
-    "id": "p1",
+    "id": "s1",
     "name": "AI Voicebot – น้องไอติม",
     "category": "โซลูชัน ITTS",
     "description": "ผู้ช่วยเสียง AI สำหรับรับสาย สนทนากับลูกค้า และสรุปข้อมูลการติดต่อ",
@@ -179,7 +188,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p2",
+    "id": "s2",
     "name": "Cloud Contact Center",
     "category": "โซลูชัน ITTS",
     "description": "ระบบบริหารจัดการงาน Contact Center บน Cloud สำหรับทีมบริการลูกค้า",
@@ -190,7 +199,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p3",
+    "id": "s3",
     "name": "Cloud PBX",
     "category": "โซลูชัน ITTS",
     "description": "ระบบโทรศัพท์องค์กรบน Cloud รองรับการจัดการเบอร์และการติดต่อภายในองค์กร",
@@ -201,7 +210,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p4",
+    "id": "s4",
     "name": "Cloud CRM",
     "category": "โซลูชัน ITTS",
     "description": "ระบบจัดการข้อมูลลูกค้าและประวัติการติดต่อ เพื่อให้ทีมดูแลลูกค้าได้ต่อเนื่อง",
@@ -212,7 +221,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p5",
+    "id": "s5",
     "name": "ระบบจัดการสายและบันทึกเสียง",
     "category": "ฟีเจอร์และการทำงาน",
     "description": "จัดเก็บข้อมูลการโทรและรายละเอียดการสนทนา เพื่อใช้ตรวจสอบและติดตามงาน",
@@ -222,7 +231,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p6",
+    "id": "s6",
     "name": "สรุปบทสนทนาอัตโนมัติ",
     "category": "ฟีเจอร์และการทำงาน",
     "description": "ช่วยสรุปประเด็นสำคัญจากการสนทนาให้ทีมงานนำไปติดตามต่อได้สะดวก",
@@ -232,7 +241,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p7",
+    "id": "s7",
     "name": "รายงานและวิเคราะห์การโทร",
     "category": "ฟีเจอร์และการทำงาน",
     "description": "ดูภาพรวมปริมาณสาย สถานะการติดต่อ และข้อมูลประกอบการให้บริการ",
@@ -242,7 +251,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p8",
+    "id": "s8",
     "name": "LINE Integration",
     "category": "การเชื่อมต่อระบบ",
     "description": "ส่งต่อข้อมูลสรุปและการแจ้งเตือนผ่าน LINE ตามการตั้งค่าของระบบ",
@@ -252,7 +261,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p9",
+    "id": "s9",
     "name": "CRM Integration",
     "category": "การเชื่อมต่อระบบ",
     "description": "เชื่อมโยงข้อมูลการติดต่อกับระบบ CRM เพื่อให้ข้อมูลลูกค้าต่อเนื่อง",
@@ -263,7 +272,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p10",
+    "id": "s10",
     "name": "การโอนสายไปยังเจ้าหน้าที่",
     "category": "ฟีเจอร์และการทำงาน",
     "description": "แนวทางส่งต่อการสนทนาให้เจ้าหน้าที่เมื่อจำเป็นต้องได้รับการดูแลเพิ่มเติม",
@@ -273,7 +282,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p11",
+    "id": "s11",
     "name": "เวลาทำการและการรับสายนอกเวลา",
     "category": "การใช้งานและบริการ",
     "description": "กำหนดแนวทางการรับสายและข้อความตอบกลับให้เหมาะกับเวลาทำการ",
@@ -284,7 +293,7 @@ export const mockProducts = [
     ]
   },
   {
-    "id": "p12",
+    "id": "s12",
     "name": "บริการดูแลและสนับสนุนระบบ",
     "category": "การใช้งานและบริการ",
     "description": "ข้อมูลการประสานงานและการขอรับความช่วยเหลือเกี่ยวกับบริการ ITTS",

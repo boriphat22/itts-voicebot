@@ -1,5 +1,4 @@
 import styles from './ProductPage.module.css';
-import PricingSection from './PricingSection.jsx';
 
 const packages = [
   {
@@ -98,7 +97,6 @@ export default function ProductPage() {
           </div>
         </section>
 
-        <PricingSection />
       </main>
     </div>
   );

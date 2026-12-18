@@ -121,6 +121,7 @@ export default function Register() {
             {lineMessage && <p role="status" style={{ margin: '8px 0 0', color: '#398047', textAlign: 'center', fontSize: 11 }}>{lineMessage}</p>}
           </>
         )}
+        <Link href="/" className="auth-home-link">← กลับไปหน้าแรก</Link>
       </form>
     </AuthLayout>
   );

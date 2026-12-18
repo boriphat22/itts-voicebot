@@ -124,6 +124,7 @@ export default function Login() {
             <button type="button" className="auth-submit" onClick={enterDemo}>เข้าสู่โหมดเดโม <span aria-hidden="true">→</span></button>
           </>
         )}
+        <Link href="/" className="auth-home-link">← กลับไปหน้าแรก</Link>
       </form>
     </AuthLayout>
   );

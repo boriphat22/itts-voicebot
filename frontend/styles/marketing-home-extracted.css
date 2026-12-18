@@ -1803,7 +1803,7 @@
         .landing .lp-drip svg path { fill:#F4F8F2!important; }
         .landing .lp-drip svg path.foil { stroke:#C8DEC4!important;opacity:.85!important; }
         .landing .lp-overview-shell { background:#F4F8F2!important; }
-        .landing .lp-feature-section,.landing .lp-itts,.landing .lp-partner,.landing .lp-pricing-section { background:#FFFFFF!important; }
+        .landing .lp-feature-section,.landing .lp-itts,.landing .lp-partner,.landing:not(.page-package) .lp-pricing-section { background:#FFFFFF!important; }
         .landing .lp-how { background:linear-gradient(180deg,#F4F8F2 0%,#FFFFFF 100%)!important;border-color:#E3EDE1!important; }
         .landing .lp-band {
           background:radial-gradient(ellipse at 88% 0%,rgba(172,207,164,.42),transparent 44%),linear-gradient(115deg,#5D8D5E 0%,#356B43 48%,#1F3A27 100%)!important;

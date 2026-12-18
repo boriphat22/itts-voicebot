@@ -111,6 +111,8 @@ export default function AuthLayout({ children, variant = 'login' }) {
         .auth-modal-content .auth-social--line:hover:not(:disabled) { border-color:#05B94F;background:#05B94F; }
         .auth-line-logo { display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#fff;color:#06C755;font-size:9px;font-weight:900;letter-spacing:-.08em; }
         .auth-modal-content .auth-links { display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 0 0;color:#709477;font-size:12px; }
+        .auth-modal-content .auth-home-link { display:block;width:fit-content;min-height:0;box-sizing:border-box;margin:26px auto 0;padding:0;border:0;border-radius:0;background:transparent;color:#56865D;font-size:12px;font-weight:750;text-decoration:none;transition:color .18s; }
+        .auth-modal-content .auth-home-link:hover { color:#347A40;text-decoration:underline; }
         .auth-modal-content .auth-links a,.auth-modal-content .auth-links button,.auth-modal-content .auth-foot a { padding:0;border:0;background:none;color:#2E853C;font:inherit;font-weight:750;text-decoration:none;cursor:pointer; }
         .auth-modal-content .auth-links a:hover,.auth-modal-content .auth-links button:hover,.auth-modal-content .auth-foot a:hover { text-decoration:underline; }
         .auth-modal-content .auth-foot { margin:17px 0 0;color:#709477;text-align:center;font-size:12px;line-height:1.7; }

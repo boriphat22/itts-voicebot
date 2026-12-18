@@ -15,8 +15,8 @@ export default function PricingSection() {
           <span className="eyebrow">PRICING</span>
           <h2 id="pricing-title" className="lp-h2">แพ็กเกจและราคา</h2>
           <p>คิดราคาต่อคู่สายต่อเดือน ยิ่งใช้จำนวนคู่สายมาก ยิ่งได้ส่วนลดมากขึ้น</p>
+          <div className="lp-pricing-heading-note">ราคายังไม่รวม VAT 7%</div>
         </div>
-        <div className="lp-pricing-heading-note"><span className="lp-live-dot" /> ราคายังไม่รวม VAT 7%</div>
       </div>
       <div className="lp-vd">
         <div className="lp-vd-bars" aria-hidden="true">
@@ -47,7 +47,7 @@ export default function PricingSection() {
             </tbody>
           </table>
         </div>
-        <p className="lp-vd-note">ราคายังไม่รวม VAT 7% · ส่วนลดคิดจากราคาฐาน 24/7 = 30,000 บาท/คู่สาย/เดือน และ 12/7 = 20,000 บาท/คู่สาย/เดือน</p>
+        <p className="lp-vd-note">ส่วนลดคิดจากราคาฐาน 24/7 = 30,000 บาท/คู่สาย/เดือน และ 12/7 = 20,000 บาท/คู่สาย/เดือน</p>
       </div>
       <div className="lp-pricing-assurances">
         <div><span className="lp-assurance-mark">01</span><p><strong>คิดตามจำนวนคู่สาย</strong><small>เลือกเปิด 24 ชม. ทุกวัน (24/7) หรือ 12 ชม. ทุกวัน (12/7)</small></p></div>

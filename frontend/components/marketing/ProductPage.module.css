@@ -319,3 +319,13 @@
 .packageCardEnterprise .packageCode{
   color:#a08043;
 }
+
+/* Keep the final digit of the Enterprise price fully visible. */
+.packageCardEnterprise .packagePrice strong{
+  display:inline-block;
+  flex:0 0 auto;
+  white-space:nowrap;
+  overflow:visible;
+  padding-right:.1em;
+  letter-spacing:-.035em;
+}

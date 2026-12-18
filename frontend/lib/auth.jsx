@@ -21,7 +21,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (isDemoMode) {
-      // อ่าน sessionStorage หลังโหลดหน้าเท่านั้น (ฝั่งเซิร์ฟเวอร์ไม่มี storage)
       setUser(readDemoUser());
       setReady(true);
       return undefined;
@@ -37,11 +36,40 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signIn = useCallback(async (email, password) => {
-    if (isDemoMode) throw new Error('ยังไม่ได้ต่อ Supabase กรุณากด "เข้าสู่โหมดเดโม"');
+    if (isDemoMode) throw new Error('ยังไม่ได้เชื่อมต่อ Supabase กรุณาใช้โหมดเดโม');
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       throw new Error(error.message === 'Invalid login credentials' ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : error.message);
     }
+  }, []);
+
+  const signUp = useCallback(async ({ firstName, lastName, username, email, phone, password }) => {
+    if (isDemoMode) throw new Error('ระบบสมัครสมาชิกยังไม่พร้อม กรุณาเชื่อมต่อ Supabase ก่อน');
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          first_name: firstName,
+          last_name: lastName,
+          name: [firstName, lastName].filter(Boolean).join(' '),
+          username,
+          phone,
+        },
+        emailRedirectTo: `${window.location.origin}/dashboard`,
+      },
+    });
+    if (error) throw new Error(error.message);
+    return data;
+  }, []);
+
+  const signInWithGoogle = useCallback(async () => {
+    if (isDemoMode) throw new Error('Google Login ยังไม่พร้อม กรุณาเชื่อมต่อ Supabase ก่อน');
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (error) throw new Error(error.message);
   }, []);
 
   const enterDemo = useCallback(() => {
@@ -59,7 +87,7 @@ export function AuthProvider({ children }) {
     return supabase.auth.signOut();
   }, []);
 
-  const value = useMemo(() => ({ user, ready, signIn, signOut, enterDemo }), [user, ready, signIn, signOut, enterDemo]);
+  const value = useMemo(() => ({ user, ready, signIn, signUp, signInWithGoogle, signOut, enterDemo }), [user, ready, signIn, signUp, signInWithGoogle, signOut, enterDemo]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

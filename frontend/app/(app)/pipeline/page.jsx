@@ -221,19 +221,19 @@ export default function PipelinePage() {
   return (
     <main className="main pipeline-page">
       <header className="page-header pipeline-header">
-        <div className="page-title">
-          <h1>สถานะงาน</h1>
-          <p className="muted">ติดตามแต่ละสาย ตั้งแต่รับสายจนถึงส่งอีเมลและบันทึกผล</p>
-        </div>
-        <button type="button" className="btn btn-outline" onClick={simulateIncomingCall} disabled={Boolean(isSimulationRunning)}>
-          <PhoneIcon />{isSimulationRunning ? 'กำลังจำลองสาย…' : 'จำลองสายเข้า'}
-        </button>
+        <div className="page-title"><span className="pipeline-eyebrow">WORKFLOW OVERVIEW</span><h1>Pipeline การทำงาน</h1><p className="muted">ติดตามทุกสายตั้งแต่รับสาย ถอดความ สรุปผล จนถึงส่งข้อมูลสำเร็จ</p></div>
+        <div className="pipeline-header-actions"><button type="button" className="btn btn-outline" onClick={() => setRefreshStatus((value) => value + 1)} disabled={lineStatus.loading}><RefreshIcon />{lineStatus.loading ? 'กำลังตรวจสอบ…' : 'รีเฟรชสถานะ'}</button><button type="button" className="btn btn-primary" onClick={simulateIncomingCall} disabled={Boolean(isSimulationRunning)}><PhoneIcon />{isSimulationRunning ? 'กำลังจำลองสาย…' : 'จำลองสายเข้า'}</button></div>
       </header>
 
       {notice && <div className={'alert ' + (notice.ok ? 'alert-ok' : '')} role="status">{notice.text}</div>}
 
 
 
+      <section className="pipeline-overview" aria-label="ภาพรวมสถานะงาน">
+        <div className="pipeline-overview-head"><div><span className="section-label">CALL WORKFLOW</span><h2>ภาพรวมการดำเนินงาน</h2><p>จำนวนสายตามสถานะในช่วงเวลาที่เลือก</p></div><div className={'pipeline-connection ' + (lineStatus.error ? 'is-error' : connected && hasGroup ? 'is-online' : '')}><span className="pipeline-connection-dot"/><span>{lineStatus.loading ? 'กำลังตรวจสอบ LINE' : lineStatus.error ? 'ตรวจสอบการเชื่อมต่อ' : connected && hasGroup ? 'LINE พร้อมใช้งาน' : 'LINE ยังไม่พร้อม'}</span>{q && <small>{quotaLeft === null ? 'ไม่จำกัดโควตา' : 'เหลือ ' + quotaLeft.toLocaleString('th-TH') + ' ข้อความ'}</small>}</div></div>
+        <div className="pipeline-metrics"><article className="pipeline-metric metric-total"><span className="pipeline-metric-icon">Σ</span><div><span>สายทั้งหมด</span><strong>{list.length.toLocaleString('th-TH')}</strong><small>ตามช่วงเวลาที่เลือก</small></div></article><article className="pipeline-metric metric-progress"><span className="pipeline-metric-icon">↻</span><div><span>กำลังดำเนินการ</span><strong>{list.filter((call) => ['received','transcribed','summarized'].includes(call.stage)).length.toLocaleString('th-TH')}</strong><small>อยู่ระหว่างประมวลผล</small></div></article><article className="pipeline-metric metric-success"><span className="pipeline-metric-icon">✓</span><div><span>สำเร็จแล้ว</span><strong>{list.filter((call) => call.stage === 'sent').length.toLocaleString('th-TH')}</strong><small>ส่งผลเรียบร้อย</small></div></article><article className="pipeline-metric metric-failed"><span className="pipeline-metric-icon">!</span><div><span>ต้องตรวจสอบ</span><strong>{list.filter((call) => call.stage === 'failed').length.toLocaleString('th-TH')}</strong><small>มีรายการที่ส่งไม่สำเร็จ</small></div></article></div>
+        {lineStatus.error && <p className="pipeline-connection-error" role="status">{lineStatus.error}</p>}
+      </section>
       <section className="pipeline-filters" aria-label="ตัวกรองรายการสาย">
         <label className="search">
           <SearchIcon width={16} height={16} aria-hidden="true" />
@@ -270,6 +270,7 @@ export default function PipelinePage() {
         <p className="muted small" role="status">ไม่พบสายตามตัวกรองที่เลือก</p>
       )}
 
+      <div className="pipeline-board-heading"><div><span className="section-label">LIVE WORKFLOW BOARD</span><h2>บอร์ดติดตามสถานะ</h2><p>เลือกการ์ดแต่ละรายการเพื่อดูสรุปและบทสนทนา</p></div><span className="pipeline-board-total">{list.length.toLocaleString('th-TH')} สาย</span></div>
       <div className="kanban" role="list">
         {COLUMNS.map((col) => {
           const items = list.filter((c) => c.stage === col.key);

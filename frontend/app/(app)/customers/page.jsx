@@ -159,7 +159,7 @@ export default function Customers() {
   }
 
   return (
-    <main className="main">
+    <main className="main customers-page">
       <header className="page-header">
         <div className="page-title">
           <span className="eyebrow">บอทใช้รายชื่อนี้จำลูกค้าเก่าจากเบอร์ที่โทรเข้า</span>

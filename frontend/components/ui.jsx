@@ -69,8 +69,9 @@ export function UsageRing({ used, total, label }) {
   return (
     <div className="usage-ring" role="img" aria-label={`ใช้ไป ${used} จาก ${total} นาที`}>
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
-        <circle cx="42" cy="42" r={r} stroke="rgba(255,255,255,0.12)" strokeWidth="8" fill="none" />
-        <circle cx="42" cy="42" r={r} stroke="#BF9338" strokeWidth="8" fill="none" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
+        <defs><linearGradient id="usage-ring-matcha" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#A9C99F" /><stop offset="52%" stopColor="#6F9D70" /><stop offset="100%" stopColor="#315C3A" /></linearGradient></defs>
+        <circle cx="42" cy="42" r={r} stroke="#E4EEE1" strokeWidth="8" fill="none" />
+        <circle cx="42" cy="42" r={r} stroke="url(#usage-ring-matcha)" strokeWidth="8" fill="none" strokeLinecap="round" strokeDasharray={`${c * pct} ${c}`} />
       </svg>
       <span>{label ?? `${Math.round(pct * 100)}%`}</span>
     </div>

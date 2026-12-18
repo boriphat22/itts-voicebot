@@ -1,0 +1,333 @@
+/* ITIM Hero — soft botanical atmosphere with restrained AI-inspired motion. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(96px, 11vh, 120px) clamp(24px, 5vw, 72px);
+  border: 0;
+  border-radius: 0;
+  color: #263b28;
+  background: linear-gradient(90deg, #ffffff 0%, #f2f8e9 18%, #d9eac5 42%, #c3dda7 62%, #e5f0d9 82%, #ffffff 100%);
+  background-size: 260% 100%;
+  background-position: 0% 50%;
+  /* Keep the hero and the drip divider on one 40s animation cycle. */
+  animation: heroMatchaFlow 40s linear infinite;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: radial-gradient(rgba(126,158,92,.2) .7px, transparent .7px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.62), transparent 88%);
+}
+
+.ambient {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glowLeft,
+.glowRight {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(2px);
+  will-change: transform;
+}
+
+.glowLeft {
+  top: 12%;
+  left: -9%;
+  width: clamp(240px, 34vw, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255,255,255,.68) 0%, rgba(255,255,255,.28) 38%, transparent 72%);
+  animation: driftLeft 19s ease-in-out infinite alternate;
+}
+
+.glowRight {
+  right: -7%;
+  bottom: 12%;
+  width: clamp(280px, 38vw, 580px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(145,180,111,.34) 0%, rgba(198,218,177,.2) 42%, transparent 72%);
+  animation: driftRight 23s ease-in-out infinite alternate;
+}
+
+.orbit {
+  position: absolute;
+  top: 16%;
+  right: 12%;
+  width: clamp(180px, 24vw, 360px);
+  aspect-ratio: 1;
+  border: 1.5px solid rgba(255,255,255,.72);
+  border-radius: 50%;
+  box-shadow: inset 0 0 42px rgba(255,255,255,.28), 0 0 36px rgba(255,255,255,.3), 0 0 0 1px rgba(133,164,104,.12);
+  transform: rotate(-18deg) scaleY(.72);
+  animation: orbitBreathe 12s ease-in-out infinite;
+}
+
+.soundRings {
+  position: absolute;
+  left: 13%;
+  bottom: 15%;
+  width: clamp(110px, 15vw, 220px);
+  aspect-ratio: 1;
+  border: 1.5px solid rgba(255,255,255,.68);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(255,255,255,.12), 0 0 0 38px rgba(255,255,255,.075), 0 0 24px rgba(255,255,255,.22);
+  animation: ringPulse 8s ease-in-out infinite;
+}
+
+
+.particleField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  top: -14%;
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+  filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(129,164,98,.48));
+  opacity: 0;
+  animation: particleFall 13s linear infinite;
+  will-change: transform, opacity;
+}
+
+.particle:nth-of-type(1) { left: 3%; width: 27px; height: 27px; animation-duration: 15s; animation-delay: -9s; }
+.particle:nth-of-type(2) { left: 7%; width: 36px; height: 36px; animation-duration: 19s; animation-delay: -3s; }
+.particle:nth-of-type(3) { left: 11%; width: 23px; height: 23px; animation-duration: 12s; animation-delay: -7s; }
+.particle:nth-of-type(4) { left: 15%; width: 32px; height: 32px; animation-duration: 17s; animation-delay: -13s; }
+.particle:nth-of-type(5) { left: 19%; width: 24px; height: 24px; animation-duration: 14s; animation-delay: -2s; }
+.particle:nth-of-type(6) { left: 23%; width: 38px; height: 38px; animation-duration: 20s; animation-delay: -11s; }
+.particle:nth-of-type(7) { left: 27%; width: 21px; height: 21px; animation-duration: 16s; animation-delay: -5s; }
+.particle:nth-of-type(8) { left: 31%; width: 30px; height: 30px; animation-duration: 18s; animation-delay: -15s; }
+.particle:nth-of-type(9) { left: 35%; width: 26px; height: 26px; animation-duration: 13s; animation-delay: -8s; }
+.particle:nth-of-type(10) { left: 39%; width: 39px; height: 39px; animation-duration: 21s; animation-delay: -4s; }
+.particle:nth-of-type(11) { left: 43%; width: 23px; height: 23px; animation-duration: 15s; animation-delay: -12s; }
+.particle:nth-of-type(12) { left: 47%; width: 29px; height: 29px; animation-duration: 19s; animation-delay: -6s; }
+.particle:nth-of-type(13) { left: 51%; width: 35px; height: 35px; animation-duration: 14s; animation-delay: -10s; }
+.particle:nth-of-type(14) { left: 55%; width: 21px; height: 21px; animation-duration: 17s; animation-delay: -1s; }
+.particle:nth-of-type(15) { left: 59%; width: 32px; height: 32px; animation-duration: 22s; animation-delay: -14s; }
+.particle:nth-of-type(16) { left: 63%; width: 24px; height: 24px; animation-duration: 16s; animation-delay: -7s; }
+.particle:nth-of-type(17) { left: 67%; width: 36px; height: 36px; animation-duration: 23s; animation-delay: -17s; }
+.particle:nth-of-type(18) { left: 71%; width: 20px; height: 20px; animation-duration: 18s; animation-delay: -9s; }
+.particle:nth-of-type(19) { left: 75%; width: 29px; height: 29px; animation-duration: 24s; animation-delay: -19s; }
+.particle:nth-of-type(20) { left: 79%; width: 33px; height: 33px; animation-duration: 20s; animation-delay: -12s; }
+.particle:nth-of-type(21) { left: 83%; width: 23px; height: 23px; animation-duration: 16s; animation-delay: -4s; }
+.particle:nth-of-type(22) { left: 87%; width: 38px; height: 38px; animation-duration: 21s; animation-delay: -16s; }
+.particle:nth-of-type(23) { left: 91%; width: 26px; height: 26px; animation-duration: 13s; animation-delay: -6s; }
+.particle:nth-of-type(24) { left: 95%; width: 30px; height: 30px; animation-duration: 19s; animation-delay: -13s; }
+.particle:nth-of-type(25) { left: 5%; width: 21px; height: 21px; animation-duration: 17s; animation-delay: -2s; }
+.particle:nth-of-type(26) { left: 13%; width: 35px; height: 35px; animation-duration: 22s; animation-delay: -18s; }
+.particle:nth-of-type(27) { left: 21%; width: 24px; height: 24px; animation-duration: 14s; animation-delay: -8s; }
+.particle:nth-of-type(28) { left: 29%; width: 32px; height: 32px; animation-duration: 20s; animation-delay: -15s; }
+.particle:nth-of-type(29) { left: 37%; width: 27px; height: 27px; animation-duration: 16s; animation-delay: -5s; }
+.particle:nth-of-type(30) { left: 45%; width: 36px; height: 36px; animation-duration: 23s; animation-delay: -20s; }
+.particle:nth-of-type(31) { left: 53%; width: 23px; height: 23px; animation-duration: 15s; animation-delay: -11s; }
+.particle:nth-of-type(32) { left: 61%; width: 33px; height: 33px; animation-duration: 18s; animation-delay: -3s; }
+.particle:nth-of-type(33) { left: 69%; width: 26px; height: 26px; animation-duration: 21s; animation-delay: -17s; }
+.particle:nth-of-type(34) { left: 77%; width: 38px; height: 38px; animation-duration: 13s; animation-delay: -9s; }
+.particle:nth-of-type(35) { left: 85%; width: 21px; height: 21px; animation-duration: 19s; animation-delay: -22s; }
+.particle:nth-of-type(36) { left: 93%; width: 30px; height: 30px; animation-duration: 24s; animation-delay: -14s; }
+
+
+@keyframes particleFall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: .78; }
+  82% { opacity: .68; }
+  100% { transform: translate3d(42px, 112vh, 0) rotate(220deg); opacity: 0; }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 1320px);
+  min-height: 0;
+  margin: 0 auto;
+}
+
+.content {
+  width: 100%;
+  max-width: 1160px;
+  justify-self: center;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 44px;
+  color: #263b28;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .24em;
+}
+
+.title {
+  margin: 0 auto;
+  color: #172719;
+  font-size: clamp(66px, 8vw, 116px);
+  font-weight: 950;
+  line-height: 1.12;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.title > span { display: block; }
+.titleAccent {
+  margin-top: 10px;
+  color: transparent;
+  background: repeating-linear-gradient(100deg,#719b51 0%,#8fba72 9.5%,#e2cf72 19.5%,#f2df9b 25%,#83bd9b 34%,#6b9a70 42%,#a0bd70 46%,#719b51 50%,#8fba72 59.5%,#e2cf72 69.5%,#f2df9b 75%,#83bd9b 84%,#6b9a70 92%,#a0bd70 96%,#719b51 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: heroTitleGradient 7s linear infinite, heroTitleWave 3.2s ease-in-out infinite;
+  transform-origin: 50% 75%;
+}
+.title em { color: inherit; font-style: normal; }
+.title sup { margin-left: 7px; color: #719b51; font-size: .28em; vertical-align: top; }
+
+.description {
+  max-width: 900px;
+  margin: 32px auto 0;
+  color: #263b28;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.9;
+}
+
+.signoff {
+  margin: 32px 0 0;
+  color: #355b2a;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .24em;
+}
+
+.detailsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 32px;
+  padding: 0 27px;
+  border: 1px solid rgba(83, 125, 55, .18);
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #78a84f 0%, #568b3d 100%);
+  box-shadow: 0 7px 18px rgba(79, 125, 55, .2), inset 0 1px 0 rgba(255,255,255,.24);
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.detailsButton:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #6e9f46 0%, #477b34 100%);
+  box-shadow: 0 10px 22px rgba(79, 125, 55, .26), inset 0 1px 0 rgba(255,255,255,.24);
+}
+
+.detailsButton:focus-visible {
+  outline: 3px solid rgba(86, 139, 61, .3);
+  outline-offset: 3px;
+}
+
+@keyframes heroMatchaFlow {
+  0% {
+    background-position: 0% 50%;
+    animation-timing-function: cubic-bezier(.42, 0, .58, 1);
+  }
+  50% {
+    background-position: 100% 50%;
+    animation-timing-function: cubic-bezier(.42, 0, .58, 1);
+  }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes heroTitleGradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes heroTitleWave {
+  0%,100% { transform: translateY(0) skewY(0deg); }
+  25% { transform: translateY(-2px) skewY(-.25deg); }
+  50% { transform: translateY(1px) skewY(.2deg); }
+  75% { transform: translateY(-1px) skewY(-.15deg); }
+}
+
+@keyframes driftLeft {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(34px, 26px, 0) scale(1.12); }
+}
+
+@keyframes driftRight {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-42px, -28px, 0) scale(1.1); }
+}
+
+@keyframes orbitBreathe {
+  0%, 100% { opacity: .46; transform: rotate(-18deg) scaleY(.72) scale(1); }
+  50% { opacity: .82; transform: rotate(-8deg) scaleY(.76) scale(1.06); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { opacity: .38; transform: scale(.96); }
+  50% { opacity: .72; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleAccent { animation: none; background-position: 50% 50%; }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 96px 18px 72px;
+  }
+  .inner { width: 100%; }
+  .content { max-width: 100%; }
+  .eyebrow { margin-bottom: 34px; font-size: 10px; letter-spacing: .18em; }
+  .title { font-size: clamp(46px, 11.5vw, 72px); line-height: 1.16; }
+  .titleAccent { margin-top: 5px; }
+  .description { margin: 26px auto 0; font-size: 16px; line-height: 1.8; }
+  .signoff { margin-top: 28px; font-size: 10px; letter-spacing: .18em; }
+  .orbit { top: 12%; right: -16%; }
+  .particle { filter: brightness(0) invert(1) drop-shadow(0 0 4px rgba(255,255,255,.86)) drop-shadow(0 0 8px rgba(129,164,98,.42)); }
+  .soundRings { left: -12%; bottom: 13%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .glowLeft, .glowRight, .orbit, .soundRings, .particle { animation: none; }
+  .hero { background-position: 50% 50%; }
+  .particle { opacity: .35; }
+}

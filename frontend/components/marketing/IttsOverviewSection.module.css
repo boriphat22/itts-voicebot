@@ -1,0 +1,104 @@
+/* ITTS About — editorial company story, journey and verified client identities */
+.page{position:relative;isolation:isolate;overflow:hidden;padding:24px 0 0;background:transparent!important;background-size:auto;background-position:50% 50%;animation:none!important;color:#23452e}
+.ambient{display:none!important}
+.ambient span{position:absolute;border-radius:50%;filter:blur(2px)}
+.ambient span:nth-child(1){width:620px;height:620px;right:-210px;top:-190px;background:radial-gradient(circle,rgba(195,224,179,.48),transparent 68%)}
+.ambient span:nth-child(2){width:560px;height:560px;left:-300px;top:740px;background:radial-gradient(circle,rgba(215,235,204,.5),transparent 70%)}
+.ambient span:nth-child(3){width:620px;height:620px;right:-260px;bottom:100px;background:radial-gradient(circle,rgba(220,237,210,.38),transparent 70%)}
+.container{width:min(100% - 64px,1280px);margin:0 auto}
+.introSection{padding:28px 0 44px}
+.introEyebrow,.sectionEyebrow{display:inline-flex;align-items:center;gap:10px;color:#638453;font-size:11px;font-weight:800;letter-spacing:.16em}
+.introEyebrow{position:relative;z-index:1}
+.introEyebrow i{width:8px;height:8px;border-radius:50%;background:#8eb86c;box-shadow:0 0 0 5px rgba(142,184,108,.14)}
+.introEyebrow span{color:#a8b99f}
+.introMain{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;gap:clamp(30px,5vw,72px);padding:36px 0 10px}
+.introCopy h1{margin:0;color:#244a30;font-size:clamp(46px,5.8vw,82px);line-height:1.2;letter-spacing:-.055em;font-weight:850}
+.introCopy h1 em{font-style:normal;color:#77a653}
+.heroLead{max-width:720px;margin:22px 0 0;color:#647767;font-size:15px;line-height:2}
+.factGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;column-gap:30px;row-gap:22px}
+.fact{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:150px;padding:24px 25px;border:0;border-radius:0;background:transparent;box-shadow:none;transition:none}
+
+.factIndex{position:absolute;top:12px;right:16px;color:#a9bf9b;font-size:11px;font-weight:850;letter-spacing:.12em}
+.fact strong{color:#4f7e3e;font-size:clamp(42px,3.8vw,56px);line-height:1.1;letter-spacing:-.045em;white-space:nowrap}
+.fact small{max-width:260px;margin-top:15px;color:#718372;font-size:16px;line-height:1.65}
+.companyFoot{position:relative;z-index:1;display:flex;align-items:center;gap:13px;margin-top:36px;color:#8c9d88;font-size:9px;font-weight:850;letter-spacing:.14em}
+.companyFoot i{width:34px;height:1px;background:#c6d5be}
+.storySection,.servicesSection{padding:0 0 112px}
+.sectionHeading{display:flex;align-items:flex-end;justify-content:space-between;gap:44px;margin-bottom:48px}
+.sectionHeading h2,.clientsIntro h2{margin:16px 0 0;color:#294d32;font-size:clamp(34px,4vw,50px);line-height:1.25;letter-spacing:-.045em}
+.sectionHeading h2 em{font-style:normal}
+.sectionHeading>p{max-width:420px;margin:0 0 5px;color:#718173;font-size:14px;line-height:1.9}
+.journey{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-top:24px}
+.journeyTrack{position:absolute;top:38px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,#d5e5ca,#8eb775 50%,#c4dbb4)}
+.journeyTrack span{position:absolute;top:50%;width:10px;height:10px;border:3px solid #f8fbf5;border-radius:50%;background:#82aa65;box-shadow:0 0 0 1px #a8c796;transform:translate(-50%,-50%)}
+.journeyTrack span:nth-child(1){left:0}.journeyTrack span:nth-child(2){left:50%}.journeyTrack span:nth-child(3){left:100%}
+.journeyStep{position:relative;min-height:295px;padding:27px 28px 25px;border:1px solid rgba(121,155,107,.2);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(246,250,242,.84));box-shadow:0 15px 34px rgba(45,82,43,.045);transition:transform .22s,box-shadow .22s}
+.journeyStep:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(45,82,43,.085)}
+.journeyStep:nth-of-type(3){background:linear-gradient(150deg,#f4f9ef,#eaf4e2);border-color:rgba(124,166,99,.32)}
+.journeyStepHead{display:flex;align-items:center;justify-content:space-between}
+.journeyStepHead>span{color:#87a875;font-size:10px;font-weight:900;letter-spacing:.15em}
+.journeyStepHead>i{width:9px;height:9px;border-radius:50%;background:#8db66f;box-shadow:0 0 0 5px rgba(141,182,111,.13)}
+.journeyYear{margin-top:30px;color:#5d8b48;font-size:clamp(36px,4vw,52px);font-weight:850;line-height:1;letter-spacing:-.06em}
+.journeyPhase{display:block;margin-top:12px;color:#9aaa91;font-size:8px;font-weight:900;letter-spacing:.14em}
+.journeyStep h3{margin:16px 0 8px;color:#315638;font-size:21px}
+.journeyStep p{max-width:330px;margin:0;color:#788878;font-size:12px;line-height:1.85}
+.journeyBadge{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 10px;border:1px solid rgba(119,159,91,.2);border-radius:999px;background:rgba(255,255,255,.72);color:#6d9256;font-size:8px;font-weight:900;letter-spacing:.1em}
+.journeyBadge b{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#8bb66b;color:#fff;font-size:9px}
+.servicesSection{padding-top:10px}
+.serviceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.serviceCard{position:relative;display:flex;flex-direction:column;min-height:300px;padding:24px 25px 20px;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:19px;background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(240,247,235,.88));box-shadow:0 17px 38px rgba(45,82,43,.07),inset 0 1px #fff;transition:transform .22s,box-shadow .22s}
+.serviceCard:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(45,82,43,.11),inset 0 1px #fff}
+.serviceCard:after{content:"";position:absolute;right:-55px;top:80px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(192,221,174,.3),transparent 70%);pointer-events:none}
+.serviceCardTop,.serviceCardFoot{display:flex;align-items:center;justify-content:space-between;color:#91a489;font-size:8px;font-weight:800;letter-spacing:.13em}
+.serviceCardTop b{color:#7e9f6b;font-size:17px;font-weight:500}
+.serviceIcon{display:grid;place-items:center;width:58px;height:58px;margin:27px 0 19px;border:1px solid rgba(124,166,99,.2);border-radius:16px;background:linear-gradient(145deg,#f7fbf3,#e8f2e1);color:#68924f}
+.serviceIcon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.serviceCard h3{position:relative;z-index:1;margin:0;color:#31583a;font-size:19px;letter-spacing:-.02em}
+.serviceCard p{position:relative;z-index:1;max-width:300px;margin:10px 0 25px;color:#748474;font-size:13px;line-height:1.8}
+.serviceCardFoot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(115,151,100,.15)}
+.serviceCardFoot i{width:26px;height:1px;background:#a8c496}
+.serviceExtras{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:start;margin-top:25px;padding:23px 25px;border:1px solid rgba(116,151,100,.16);border-radius:16px;background:rgba(255,255,255,.62)}
+.serviceExtras>span{padding-top:8px;color:#78916b;font-size:9px;font-weight:800;letter-spacing:.13em}
+.serviceExtras>div{display:flex;flex-wrap:wrap;gap:9px}
+.serviceExtras>div span{padding:8px 12px;border:1px solid rgba(117,154,98,.17);border-radius:999px;background:#f8fbf5;color:#66805d;font-size:11px;font-weight:650}
+.clientsSection{display:flex;flex-direction:column;align-items:center;gap:34px;padding:58px 0 110px;border-top:1px solid rgba(117,151,101,.17)}
+.clientsIntro{width:100%;text-align:center}.clientsIntro h2{margin-top:14px;font-size:clamp(36px,4vw,48px)}
+.clientLogoGrid{display:grid;width:100%;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;overflow:hidden;border:1px solid rgba(117,151,101,.17);border-radius:20px;background:rgba(255,255,255,.66);box-shadow:0 16px 42px rgba(52,84,48,.045)}
+.clientLogo{position:relative;display:grid;place-items:center;min-height:112px;padding:20px 17px;border-right:1px solid rgba(117,151,101,.14);border-bottom:1px solid rgba(117,151,101,.14);background:rgba(255,255,255,.4);transition:background .2s,transform .2s}
+.clientLogo:nth-child(3n){border-right:0}
+.clientLogo:nth-last-child(-n+3){border-bottom:0}
+.clientLogo:hover{z-index:1;background:#f4f9ef}
+.clientLogo img{display:block;width:100%;height:65px;object-fit:contain;mix-blend-mode:multiply}
+.clientNumber{position:absolute;top:9px;left:11px;color:#b0c2a6;font-size:7px;font-weight:850;letter-spacing:.1em}
+@media(max-width:1080px){.introMain{grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);gap:28px}.introMain{gap:24px}.fact{min-height:140px;padding:22px 18px}.fact strong{font-size:clamp(36px,3.2vw,48px)}}
+@media(max-width:760px){.container{width:min(100% - 40px,600px)}.page{padding-top:12px}.introSection{padding:18px 0 38px}.introMain{grid-template-columns:1fr;gap:22px;padding:27px 0 25px}.introCopy h1{font-size:clamp(43px,10vw,64px)}.heroLead{font-size:13px;line-height:1.9}.trustCopy{min-height:0;padding:18px 0 3px;border-left:0;border-top:1px solid rgba(116,151,100,.22)}.trustCopy strong{margin-top:7px;font-size:23px}.trustCopy>i{margin-top:12px}.trustCopy small{margin-top:9px}.factGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{min-height:126px;padding:20px 12px}.fact strong{font-size:clamp(34px,7.5vw,44px)}.fact small{font-size:14px}.companyFoot{margin-top:20px;font-size:8px;letter-spacing:.1em}.storySection,.servicesSection{padding-bottom:78px}.sectionHeading{display:block;margin-bottom:32px}.sectionHeading h2,.clientsIntro h2{font-size:clamp(33px,8vw,44px)}.sectionHeading>p{margin-top:18px;font-size:13px}.journey{grid-template-columns:1fr;gap:13px;padding:0 0 0 17px}.journeyTrack{top:22px;bottom:22px;left:29px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,#d5e5ca,#8eb775 50%,#c4dbb4)}.journeyTrack span:nth-child(1){top:0;left:50%}.journeyTrack span:nth-child(2){top:50%;left:50%}.journeyTrack span:nth-child(3){top:100%;left:50%}.journeyStep{min-height:0;padding:22px 22px 22px 56px}.journeyYear{margin-top:18px;font-size:40px}.journeyStep h3{font-size:19px}.serviceGrid{grid-template-columns:1fr;gap:13px}.serviceCard{min-height:255px}.serviceIcon{margin:20px 0 15px}.serviceExtras{grid-template-columns:1fr;gap:13px;padding:19px}.clientsSection{gap:26px;padding:48px 0 76px}.clientLogoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.clientLogo{min-height:100px;padding:17px 12px}.clientLogo img{height:58px}}
+@media(max-width:520px){.clientLogoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.clientLogo:nth-child(3n){border-right:1px solid rgba(117,151,101,.14)}.clientLogo:nth-child(2n){border-right:0}.clientLogo:nth-last-child(-n+3){border-bottom:1px solid rgba(117,151,101,.14)}.clientLogo:nth-last-child(-n+2){border-bottom:0}.clientLogo{min-height:94px}.clientLogo img{height:55px}.fact{padding:22px 15px}.fact small{font-size:13px}}
+@media(max-width:390px){.container{width:calc(100% - 32px)}.fact strong{font-size:32px}.fact small{font-size:12px}.clientLogo{padding:15px 8px}.clientLogo img{height:48px}}
+@media(prefers-reduced-motion:reduce){}
+
+/* Trusted heading — match the animated gradient treatment used by the home hero. */
+.clientsIntro h2{
+  margin-top:14px;
+  color:transparent;
+  font-size:clamp(48px,6.2vw,78px);
+  line-height:1.48;
+  padding-block:.12em .16em;
+  overflow:visible;
+  letter-spacing:-.06em;
+  font-weight:950;
+  background:repeating-linear-gradient(100deg,#719b51 0%,#8fba72 9.5%,#e2cf72 19.5%,#f2df9b 25%,#83bd9b 34%,#6b9a70 42%,#a0bd70 46%,#719b51 50%,#8fba72 59.5%,#e2cf72 69.5%,#f2df9b 75%,#83bd9b 84%,#6b9a70 92%,#a0bd70 96%,#719b51 100%);
+  background-size:200% 100%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:clientsHeadingGradient 7s linear infinite,clientsHeadingWave 3.2s ease-in-out infinite;
+  transform-origin:50% 75%;
+}
+.clientsIntro h2 em{color:inherit;font-style:normal}
+@keyframes clientsHeadingGradient{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes clientsHeadingWave{0%,100%{transform:translateY(0) skewY(0deg)}25%{transform:translateY(-2px) skewY(-.25deg)}50%{transform:translateY(1px) skewY(.2deg)}75%{transform:translateY(-1px) skewY(-.15deg)}}
+@media(max-width:760px){.clientsIntro h2{font-size:clamp(40px,8vw,54px)}}
+@media(max-width:520px){.clientsIntro h2{font-size:clamp(34px,8.2vw,42px);letter-spacing:-.05em}}
+@media(prefers-reduced-motion:reduce){.clientsIntro h2{animation:none;background-position:50% 50%}}
+
+@keyframes aboutMatchaFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.page{animation:none;background-position:50% 50%}}

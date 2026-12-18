@@ -1,0 +1,54 @@
+/* ITTS × ITIM — Matcha design tokens */
+:root {
+  --bg: #F0F7F1;
+  --bg-alt: #E4EFE5;
+  --surface: #FFFFFF;
+  --surface-warm: #F4FAF5;
+  --surface-2: #F4FAF5;
+  --line: #D1E0D3;
+  --line-soft: #E5EFE5;
+  --border: #B4C9B7;
+  --border-strong: #B4C9B7;
+  --ink: #1B221C;
+  --ink-2: #2B4E35;
+  --muted: #5C645C;
+  --brand: #1F3A27;
+  --brand-hover: #162B1C;
+  --brand-ink: #F3F8F4;
+  --matcha-vivid: #4A7C53;
+  --matcha-soft: #E5EFE5;
+  --accent: #409E4D;
+  --accent-soft: #E1F4E4;
+
+  /* Legacy component aliases */
+  --night: var(--brand);
+  --night-2: #2B4E35;
+  --night-3: var(--brand-hover);
+  --night-text: #F3F8F4;
+  --night-muted: #C6D1C5;
+  --matcha: var(--matcha-vivid);
+  --matcha-ink: var(--brand);
+  --matcha-soft: #E5EFE5;
+
+  /* Semantic status */
+  --status-info: #3F704D;
+  --status-info-bg: #EAF2E8;
+  --status-success: #14794A;
+  --status-success-bg: #E6F4EC;
+  --status-warning: #266D30;
+  --status-warning-bg: #E5F6E7;
+  --status-danger: #B42318;
+  --status-danger-bg: #FDECEA;
+
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --shadow-soft: 0 1px 2px rgba(27,34,28,.035), 0 8px 24px rgba(27,34,28,.045);
+  --font-ui: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}

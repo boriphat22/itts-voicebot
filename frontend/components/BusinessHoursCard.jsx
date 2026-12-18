@@ -143,7 +143,7 @@ export default function BusinessHoursCard({ onNotice }) {
 
         <div className="hours-save">
           <span className="hint" role="status">{dirty ? 'ยังไม่ได้บันทึก' : ''}</span>
-          <button type="button" className="btn btn-gold" disabled={!dirty || saving} onClick={save}>
+          <button type="button" className="btn btn-matcha" disabled={!dirty || saving} onClick={save}>
             {saving ? 'กำลังบันทึก…' : 'บันทึกเวลาทำการ'}
           </button>
         </div>

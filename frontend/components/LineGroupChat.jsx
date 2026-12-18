@@ -97,7 +97,7 @@ export default function LineGroupChat({ group, request }) {
           </label>
           <div className="block-head">
             <span className="hint">{text.length.toLocaleString()} / {LINE_TEXT_LIMIT.toLocaleString()} ตัวอักษร</span>
-            <button type="submit" className="btn btn-gold" disabled={!text.trim() || sending}>
+            <button type="submit" className="btn btn-matcha" disabled={!text.trim() || sending}>
               <SendIcon />{sending ? 'กำลังส่ง…' : 'ส่งเข้ากลุ่ม LINE'}
             </button>
           </div>

@@ -195,7 +195,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <main className="main">
+    <main className={`main${section === 'agent' ? ' settings-agent-main' : ''}`}>
       <header className="page-header">
         <div className="page-title">
           {section && (
@@ -328,7 +328,7 @@ export default function SettingsPage() {
           </label>
 
           <div className="actions">
-            <button type="button" className="btn btn-gold" onClick={save} disabled={!dirty || saving || (!demo && !lineStatus)}>
+            <button type="button" className="btn btn-matcha" onClick={save} disabled={!dirty || saving || (!demo && !lineStatus)}>
               {saving ? 'กำลังบันทึก…' : 'บันทึกรูปแบบสรุป'}
             </button>
           </div>

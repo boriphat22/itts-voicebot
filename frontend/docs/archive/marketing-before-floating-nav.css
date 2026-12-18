@@ -1,0 +1,954 @@
+.landing .itim-hero{position:relative;overflow:hidden;padding:clamp(64px,7.5vw,108px) clamp(22px,5vw,76px) clamp(76px,8vw,116px)}
+.landing .itim-hero-layout{position:relative;z-index:1;width:min(100%,1380px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(36px,5.2vw,78px)}
+.landing .itim-hero-copy{min-width:0;max-width:560px}
+.landing .itim-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid #D9E8D6;border-radius:999px;background:rgba(255,255,255,.78);color:#386744;font-size:11px;font-weight:750;letter-spacing:.13em;box-shadow:0 7px 22px rgba(45,91,54,.06)}
+.landing .itim-eyebrow-pulse{width:8px;height:8px;border-radius:50%;background:#69A56D;box-shadow:0 0 0 4px rgba(105,165,109,.15),0 0 14px rgba(105,165,109,.42)}
+.landing .itim-hero-slogan{margin:25px 0 20px;color:#1F3425;font-family:var(--display);font-size:clamp(42px,5.2vw,72px);font-weight:750;line-height:1.34;letter-spacing:-.035em;white-space:pre-line;text-wrap:balance;min-height:2.65em}
+.landing .itim-hero-slogan em{font-style:normal;background:linear-gradient(105deg,#8BB889,#4A7C53 48%,#1F3A27);-webkit-background-clip:text;background-clip:text;color:transparent}
+.landing .itim-hero-description{max-width:510px;color:#5C6B5E;font-size:clamp(15px,1.15vw,17px);line-height:1.95;margin:0 0 28px}
+.landing .itim-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.landing .itim-primary-action,.landing .itim-secondary-action{min-height:52px;padding:0 22px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:600 15px var(--font);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.landing .itim-primary-action{color:#fff;background:linear-gradient(115deg,#78A875,#477B50 54%,#25482E);border:1px solid rgba(31,58,39,.12);box-shadow:0 12px 26px rgba(55,105,66,.2)}
+.landing .itim-primary-action:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(55,105,66,.27)}
+.landing .itim-secondary-action{color:#31583A;background:rgba(255,255,255,.82);border:1px solid #C9DCC7}
+.landing .itim-secondary-action:hover{background:#fff;transform:translateY(-2px)}
+.landing .itim-hero-proof{display:flex;align-items:center;flex-wrap:wrap;gap:13px 17px;margin-top:34px;color:#69776B;font-size:12px;font-weight:500}
+.landing .itim-hero-proof span{display:inline-flex;align-items:center;gap:6px}
+.landing .itim-hero-proof b{color:#31583A;font-size:13px;font-weight:750}
+.landing .itim-hero-proof i{width:3px;height:3px;border-radius:50%;background:#A9BBA6}
+.landing .itim-voice-desk{min-width:0;padding:22px;border:1px solid #CCDEC8;border-radius:26px;color:#293A2D;background:linear-gradient(150deg,rgba(255,255,255,.98),rgba(246,250,244,.97));box-shadow:0 30px 76px rgba(39,78,46,.14),0 7px 18px rgba(39,78,46,.06),inset 0 1px #fff;backdrop-filter:blur(18px)}
+.landing .itim-desk-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1px 2px 18px;border-bottom:1px solid #E7EEE5}
+.landing .itim-desk-brand{display:flex;align-items:center;gap:10px}
+.landing .itim-desk-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#DBF2DE;border:1px solid #B9E7BF}
+.landing .itim-desk-brand>span:last-child{display:flex;flex-direction:column;gap:1px;line-height:1.15}
+.landing .itim-desk-brand b{color:#2E4E34;font-size:14px;letter-spacing:.12em}
+.landing .itim-desk-brand small{color:#849184;font-size:9px;letter-spacing:.16em}
+.landing .itim-preview-label{display:inline-flex;align-items:center;gap:7px;color:#829083;font-size:9px;font-weight:750;letter-spacing:.12em}
+.landing .itim-preview-label i{width:7px;height:7px;border-radius:50%;background:#70A978;box-shadow:0 0 0 4px #E8F2E6}
+.landing .itim-desk-session{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 2px 17px}
+.landing .itim-session-kicker{color:#78907A;font-size:9px;font-weight:750;letter-spacing:.12em}
+.landing .itim-desk-session h3{margin:5px 0 3px;color:#263B2B;font-size:18px;font-weight:700}
+.landing .itim-desk-session p{color:#89958A;font-size:11px}
+.landing .itim-session-wave{height:40px;display:flex;align-items:center;gap:3px;flex-shrink:0}
+.landing .itim-session-wave i{display:block;width:3px;max-height:36px;border-radius:5px;background:linear-gradient(180deg,#91BD8C,#477B50);opacity:.8}
+.landing .itim-demo-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 16px}
+.landing .itim-demo-switcher button{min-width:0;min-height:42px;padding:7px 9px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #E0EADF;border-radius:11px;background:#F8FAF7;color:#536656;font:600 11px var(--font);cursor:pointer;transition:all .18s}
+.landing .itim-demo-switcher button span{color:#8AA18A;font-size:9px;font-weight:800}
+.landing .itim-demo-switcher button[aria-pressed=true]{color:#fff;background:linear-gradient(115deg,#6F9D70,#315F3B);border-color:#4A7C53;box-shadow:0 5px 13px rgba(55,105,66,.16)}
+.landing .itim-demo-switcher button[aria-pressed=true] span{color:#DCEBDD}
+.landing .itim-conversation{display:grid;gap:11px;padding:15px;border:1px solid #E9EFE7;border-radius:17px;background:#F8FAF7}
+.landing .itim-message{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.landing .itim-message-avatar{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:10px;background:#D8F1DB;color:#2B7635;font-size:11px;font-weight:800}
+.landing .itim-message>div{min-width:0;flex:1}
+.landing .itim-message small{display:block;margin:1px 0 4px;color:#829082;font-size:9px;font-weight:750;letter-spacing:.04em}
+.landing .itim-message p{color:#3E4B40;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.landing .itim-message.is-customer{flex-direction:row-reverse}
+.landing .itim-message.is-customer>div{text-align:right}
+.landing .itim-message.is-customer .itim-message-avatar{background:#E3EEE1;color:#3F754C}
+.landing .itim-insight{display:flex;align-items:center;gap:10px;margin-top:13px;padding:13px 14px;border:1px solid #DCE9D9;border-radius:14px;background:linear-gradient(110deg,#F1F7EF,#FAFCF9)}
+.landing .itim-insight-icon{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:9px;background:#DDEDDD;color:#397348}
+.landing .itim-insight-copy{min-width:0;flex:1}
+.landing .itim-insight-copy small{display:block;color:#789078;font-size:8px;font-weight:800;letter-spacing:.1em;margin-bottom:3px}
+.landing .itim-insight-copy p{color:#536454;font-size:10px;line-height:1.65}
+.landing .itim-insight-tag{flex-shrink:0;padding:5px 8px;border-radius:999px;background:#E1EFE0;color:#397348;font-size:9px;font-weight:750}
+.landing .itim-desk-foot{display:flex;justify-content:space-between;gap:12px;margin-top:13px;color:#9AA69A;font-size:9px}
+.landing .itim-hero a:focus-visible,.landing .itim-hero button:focus-visible{outline:3px solid #6E9D70;outline-offset:3px}
+@media(max-width:1080px){.landing .itim-hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px}.landing .itim-voice-desk{padding:17px}.landing .itim-demo-switcher button{font-size:10px;padding:7px 5px}}
+@media(max-width:820px){.landing .itim-hero{padding:56px 22px 76px}.landing .itim-hero-layout{grid-template-columns:minmax(0,1fr);gap:34px;max-width:680px}.landing .itim-hero-copy{max-width:620px}.landing .itim-hero-slogan{font-size:clamp(42px,8vw,62px);min-height:2.3em}.landing .itim-voice-desk{width:100%}}
+@media(max-width:480px){.landing .itim-hero{padding:44px 16px 62px}.landing .itim-hero-slogan{margin:20px 0 14px;font-size:clamp(38px,10vw,48px)}.landing .itim-hero-description{font-size:14px}.landing .itim-hero-actions{align-items:stretch}.landing .itim-primary-action,.landing .itim-secondary-action{min-height:48px;padding:0 15px;font-size:13px}.landing .itim-hero-proof{gap:10px;margin-top:25px;font-size:10px}.landing .itim-voice-desk{padding:13px;border-radius:20px}.landing .itim-desk-session{gap:8px}.landing .itim-demo-switcher{gap:5px}.landing .itim-demo-switcher button{flex-direction:column;gap:2px;min-height:48px;font-size:9px}.landing .itim-conversation{padding:11px}.landing .itim-message p{font-size:11px}.landing .itim-insight{flex-wrap:wrap}.landing .itim-desk-foot{font-size:8px}}
+
+/* ITIM Hero — Frozzy reference adaptation */
+.landing .lp-dark.lp-hero.itim-hero{position:relative;isolation:isolate;overflow:hidden;background:#FBFDF9;color:#203A27;padding:clamp(54px,6.5vw,88px) clamp(22px,5vw,76px) clamp(66px,7vw,96px)}
+.landing .lp-dark.lp-hero.itim-hero::before{content:'';position:absolute;z-index:-1;width:min(58vw,780px);height:min(58vw,780px);right:-13%;top:-35%;border-radius:50%;background:radial-gradient(circle,rgba(210,239,104,.22),rgba(210,239,104,.10) 48%,transparent 72%);pointer-events:none}
+.landing .itim-hero-layout{max-width:1420px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(34px,4.6vw,68px)}
+.landing .itim-hero-copy{max-width:590px}
+.landing .itim-eyebrow{background:#F2F8DF;border-color:#DDEBAF;color:#46632A;box-shadow:none}
+.landing .itim-eyebrow-pulse{background:#8CB63F;box-shadow:0 0 0 4px rgba(140,182,63,.16)}
+.landing .itim-hero-slogan{font-size:clamp(46px,5.35vw,76px);line-height:1.22;letter-spacing:-.045em;color:#243C29;margin:24px 0 18px}
+.landing .itim-hero-slogan em{background:none;color:#668C2D;text-shadow:none}
+.landing .itim-hero-description{color:#5D6C5D;line-height:1.9;max-width:500px}
+.landing .itim-primary-action{background:#294A30;border-color:#294A30;box-shadow:none;border-radius:999px;padding-inline:25px}
+.landing .itim-primary-action:hover{background:#1F3B26;box-shadow:0 8px 18px rgba(41,74,48,.15)}
+.landing .itim-secondary-action{border-radius:999px;background:#fff;border-color:#DCE6D5;color:#35543A;box-shadow:none}
+.landing .itim-hero-proof{color:#71806E}
+.landing .itim-hero-proof b{color:#466A35}
+.landing .itim-voice-desk{position:relative;isolation:isolate;overflow:hidden;padding:22px;border:1px solid #B7D75D;border-radius:30px;color:#253B25;background:linear-gradient(138deg,#DDF477 0%,#D1ED65 52%,#C4E653 100%);box-shadow:0 18px 42px rgba(91,119,39,.13);backdrop-filter:none}
+.landing .itim-voice-desk::before{content:'ITIM';position:absolute;z-index:-1;right:-8px;top:38px;color:rgba(255,255,255,.32);font-family:var(--display);font-size:clamp(100px,15vw,210px);font-weight:900;letter-spacing:-.09em;line-height:.8;pointer-events:none}
+
+.landing .itim-desk-topbar{border-bottom-color:rgba(69,99,35,.16);padding-bottom:16px}
+.landing .itim-desk-mark{background:#fff;border-color:rgba(255,255,255,.8);border-radius:15px}
+.landing .itim-desk-brand b{color:#29452A}
+.landing .itim-desk-brand small{color:#61794A}
+.landing .itim-preview-label{color:#4E6637}
+.landing .itim-preview-label i{background:#4C7838;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.landing .itim-desk-session{padding:18px 2px 15px}
+.landing .itim-session-kicker{color:#536F37}
+.landing .itim-desk-session h3{color:#243B26;font-size:19px}
+.landing .itim-desk-session p{color:#5E744A}
+.landing .itim-session-wave i{background:#426B36;opacity:.72}
+.landing .itim-demo-switcher button{background:rgba(255,255,255,.72);border-color:rgba(67,99,41,.15);color:#526A3C;border-radius:999px}
+.landing .itim-demo-switcher button span{color:#7A9650}
+.landing .itim-demo-switcher button[aria-pressed=true]{background:#294A30;border-color:#294A30;color:#fff;box-shadow:none}
+.landing .itim-conversation{background:#fff;border-color:rgba(69,99,35,.12);border-radius:20px}
+.landing .itim-message-avatar{background:#D9F2DD;color:#2E6B36}
+.landing .itim-message.is-customer .itim-message-avatar{background:#EAF2D8;color:#45672E}
+.landing .itim-message p{color:#3B4C39}
+.landing .itim-insight{background:#F8FBEF;border-color:#E1EBC9;border-radius:16px}
+.landing .itim-insight-icon{background:#E5F0C8;color:#426B32}
+.landing .itim-insight-copy small{color:#68834A}
+.landing .itim-insight-copy p{color:#4B6040}
+.landing .itim-insight-tag{background:#EAF3D2;color:#456C31}
+.landing .itim-desk-foot{color:#597144}
+.landing .itim-hero a:focus-visible,.landing .itim-hero button:focus-visible{outline-color:#294A30}
+@media(max-width:820px){.landing .lp-dark.lp-hero.itim-hero{padding:48px 22px 68px}.landing .itim-hero-layout{gap:30px}.landing .itim-voice-desk::before{font-size:clamp(110px,25vw,180px)}}
+@media(max-width:480px){.landing .lp-dark.lp-hero.itim-hero{padding:38px 16px 56px}.landing .itim-hero-slogan{font-size:clamp(39px,10vw,50px)}.landing .itim-voice-desk{padding:13px;border-radius:23px}.landing .itim-voice-desk::before{top:54px;right:0;font-size:110px}}
+@media(prefers-reduced-motion:reduce){.landing .itim-primary-action,.landing .itim-secondary-action,.landing .itim-demo-switcher button{transition:none}}
+
+/* Override legacy hero theme rules for this section only */
+.landing .lp-dark.lp-hero.itim-hero{background:#FBFDF9!important}
+.landing .lp-dark.lp-hero.itim-hero::before{background:radial-gradient(circle,rgba(210,239,104,.22),rgba(210,239,104,.10) 48%,transparent 72%)!important}
+.landing .itim-voice-desk::before{z-index:0}
+.landing .itim-voice-desk>.itim-desk-topbar,.landing .itim-voice-desk>.itim-desk-session,.landing .itim-voice-desk>.itim-demo-switcher,.landing .itim-voice-desk>.itim-conversation,.landing .itim-voice-desk>.itim-insight,.landing .itim-voice-desk>.itim-desk-foot{position:relative;z-index:1}
+
+/* Product Preview / Live Demo refinement */
+.landing .itim-voice-desk{
+  padding:clamp(18px,2vw,26px);
+  border-color:rgba(107,143,48,.42);
+  box-shadow:0 26px 64px rgba(75,103,38,.16),0 8px 20px rgba(75,103,38,.08),inset 0 1px rgba(255,255,255,.9);
+}
+.landing .itim-voice-desk::after{
+  content:'';
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 38%,rgba(255,255,255,.12));
+  pointer-events:none;
+}
+.landing .itim-voice-desk>.itim-desk-topbar,
+.landing .itim-voice-desk>.itim-desk-session,
+.landing .itim-voice-desk>.itim-demo-switcher,
+.landing .itim-voice-desk>.itim-conversation,
+.landing .itim-voice-desk>.itim-insight,
+.landing .itim-voice-desk>.itim-desk-foot{z-index:1}
+.landing .itim-desk-topbar{padding:0 1px 17px;border-bottom-color:rgba(59,86,37,.18)}
+.landing .itim-desk-mark{
+  width:46px;height:46px;border-radius:15px;
+  box-shadow:0 5px 13px rgba(68,91,38,.09);
+}
+.landing .itim-desk-brand b{font-size:15px;letter-spacing:.15em}
+.landing .itim-desk-brand small{font-size:9px;letter-spacing:.19em}
+.landing .itim-preview-label{
+  padding:8px 11px;border:1px solid rgba(67,99,41,.16);
+  border-radius:999px;background:rgba(255,255,255,.55);
+  color:#496333;font-size:9px;letter-spacing:.1em;
+}
+.landing .itim-preview-label i{width:7px;height:7px;animation:itim-live-pulse 2s ease-out infinite}
+.landing .itim-desk-session{padding:20px 2px 17px}
+.landing .itim-session-kicker{font-size:9px;letter-spacing:.15em}
+.landing .itim-desk-session h3{font-size:20px;letter-spacing:-.025em;margin:6px 0 4px}
+.landing .itim-desk-session p{font-size:11px;color:#61774D}
+.landing .itim-session-wave{height:44px;gap:3px;padding:0 4px}
+.landing .itim-session-wave i{width:3px;border-radius:8px;opacity:.82;box-shadow:0 2px 4px rgba(46,83,39,.12)}
+.landing .itim-demo-switcher{gap:8px;margin:0 0 14px}
+.landing .itim-demo-switcher button{
+  position:relative;min-height:46px;padding:8px 10px;
+  border-radius:13px;background:rgba(255,255,255,.58);
+  border-color:rgba(67,99,41,.16);color:#4C623B;
+  font-size:11px;font-weight:700;
+}
+.landing .itim-demo-switcher button span{font-size:9px;letter-spacing:.08em}
+.landing .itim-demo-switcher button[aria-pressed=true]{
+  background:#294A30;border-color:#294A30;
+  box-shadow:0 6px 14px rgba(41,74,48,.18),inset 0 1px rgba(255,255,255,.12);
+}
+.landing .itim-conversation{
+  position:relative;gap:14px;padding:18px 16px 17px;
+  border:1px solid rgba(69,99,35,.13);border-radius:19px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 7px 20px rgba(54,78,37,.055),inset 0 1px #fff;
+}
+.landing .itim-conversation::before{
+  content:'CONVERSATION LOG';
+  display:block;margin:0 0 1px;
+  color:#8A9A7C;font-size:8px;font-weight:800;letter-spacing:.16em;
+}
+.landing .itim-message{gap:9px;align-items:flex-end}
+.landing .itim-message-avatar{
+  width:31px;height:31px;flex:0 0 31px;
+  border:1px solid rgba(83,104,55,.1);border-radius:11px;
+  box-shadow:0 2px 5px rgba(40,60,30,.05);
+}
+.landing .itim-message>div{
+  flex:0 1 auto;max-width:calc(100% - 42px);
+  padding:9px 12px 10px;border:1px solid #E8EEE2;
+  border-radius:4px 14px 14px 14px;background:#F6F8F2;
+}
+.landing .itim-message small{
+  margin:0 0 5px;color:#829176;font-size:8px;
+  font-weight:800;letter-spacing:.08em;
+}
+.landing .itim-message p{color:#354735;font-size:12px;line-height:1.72}
+.landing .itim-message.is-bot .itim-message-avatar{background:#D8F1DB;color:#2B7635}
+.landing .itim-message.is-customer{align-items:flex-end}
+.landing .itim-message.is-customer>div{
+  border-color:#DFEACB;border-radius:14px 4px 14px 14px;
+  background:#EDF4DF;text-align:left;
+}
+.landing .itim-message.is-customer small{color:#6B8550}
+.landing .itim-message.is-customer p{color:#3F5734}
+.landing .itim-message.is-customer .itim-message-avatar{background:#E2EFCF;color:#45672E}
+.landing .itim-insight{
+  position:relative;gap:12px;margin-top:14px;padding:14px 15px;
+  border-color:#D6E5C2;border-radius:16px;
+  background:linear-gradient(110deg,#F8FBEF,#FFFFFF 75%);
+  box-shadow:0 5px 15px rgba(54,78,37,.045);
+}
+.landing .itim-insight-icon{
+  width:34px;height:34px;flex:0 0 34px;border-radius:11px;
+  background:#E3EFCB;box-shadow:inset 0 1px rgba(255,255,255,.85);
+}
+.landing .itim-insight-copy small{font-size:8px;letter-spacing:.13em}
+.landing .itim-insight-copy p{font-size:10px;line-height:1.7;color:#465A3D}
+.landing .itim-insight-tag{
+  padding:6px 10px;border:1px solid #D6E6C1;
+  background:#EDF5E1;color:#426C32;font-size:9px;
+}
+.landing .itim-desk-foot{
+  align-items:center;margin-top:14px;padding:0 2px;
+  color:#61774D;font-size:9px;
+}
+.landing .itim-desk-foot span:first-child{font-weight:800;letter-spacing:.1em}
+@keyframes itim-live-pulse{
+  0%{box-shadow:0 0 0 0 rgba(76,120,56,.32)}
+  70%{box-shadow:0 0 0 6px rgba(76,120,56,0)}
+  100%{box-shadow:0 0 0 0 rgba(76,120,56,0)}
+}
+@media(max-width:820px){
+  .landing .itim-voice-desk{padding:18px}
+  .landing .itim-message>div{max-width:calc(100% - 40px)}
+}
+@media(max-width:480px){
+  .landing .itim-voice-desk{padding:13px}
+  .landing .itim-preview-label{padding:7px 8px;font-size:8px}
+  .landing .itim-desk-session h3{font-size:18px}
+  .landing .itim-demo-switcher button{min-height:50px;padding:7px 4px}
+  .landing .itim-conversation{padding:14px 11px;gap:12px}
+  .landing .itim-message>div{padding:8px 10px;max-width:calc(100% - 39px)}
+  .landing .itim-message p{font-size:11px}
+  .landing .itim-insight{gap:9px;padding:12px}
+  .landing .itim-insight-tag{font-size:8px}
+  .landing .itim-desk-foot{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .landing .itim-preview-label i{animation:none}
+}
+
+/* Product Preview V2 — call operations console */
+.landing .itim-preview-v2{
+  display:flex;flex-direction:column;gap:0;
+  padding:0!important;overflow:hidden;
+  border:1px solid #284C37!important;border-radius:25px!important;
+  color:#F5F7EF!important;
+  background:#173A2A!important;
+  box-shadow:0 28px 70px rgba(22,57,40,.24),0 8px 22px rgba(22,57,40,.12)!important;
+}
+.landing .itim-preview-v2::before{content:none!important;display:none!important}
+.landing .itim-preview-v2::after{content:none!important;display:none!important}
+.landing .itim-console-head{
+  min-height:76px;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border-bottom:1px solid rgba(255,255,255,.1);background:#173A2A;
+}
+.landing .itim-console-brand{display:flex;align-items:center;gap:11px}
+.landing .itim-console-mark{
+  width:41px;height:41px;display:grid;place-items:center;border-radius:13px;
+  color:#193B29;background:#D6F36B;box-shadow:0 5px 14px rgba(0,0,0,.12);
+}
+.landing .itim-console-brand>span:last-child{display:flex;flex-direction:column;gap:3px}
+.landing .itim-console-brand b{color:#F6F8EF;font-size:14px;letter-spacing:.16em}
+.landing .itim-console-brand small{color:#A9C0A9;font-size:8px;letter-spacing:.17em}
+.landing .itim-console-state{display:flex;align-items:center;gap:8px;color:#DCE9D9;font-size:10px}
+.landing .itim-console-state i{width:7px;height:7px;border-radius:50%;background:#B9E85B;box-shadow:0 0 0 4px rgba(185,232,91,.13)}
+.landing .itim-console-state b{margin-left:5px;padding:6px 9px;border:1px solid rgba(213,243,107,.25);border-radius:7px;color:#D6F36B;font-size:9px;letter-spacing:.06em}
+.landing .itim-console-body{display:grid;grid-template-columns:minmax(155px,.36fr) minmax(0,1fr);min-height:470px}
+.landing .itim-scenario-rail{
+  display:flex;flex-direction:column;gap:9px;padding:22px 14px;
+  border-right:1px solid rgba(255,255,255,.1);background:#1D4431;
+}
+.landing .itim-rail-heading{display:flex;flex-direction:column;gap:7px;padding:0 7px 10px}
+.landing .itim-rail-heading small{color:#A8C18E;font-size:8px;font-weight:800;letter-spacing:.13em}
+.landing .itim-rail-heading b{color:#F4F6EA;font-size:12px}
+.landing .itim-scenario-rail>button{
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:11px 9px;
+  border:1px solid transparent;border-radius:11px;background:transparent;text-align:left;
+  color:#DCE8D9;cursor:pointer;transition:background .18s,border-color .18s;
+}
+.landing .itim-scenario-rail>button:hover{background:rgba(255,255,255,.07)}
+.landing .itim-scenario-rail>button.is-selected{background:#D6F36B;border-color:#D6F36B;color:#203D2B;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.landing .itim-scenario-number{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.09);font-size:9px;font-weight:800}
+.landing .itim-scenario-rail>button.is-selected .itim-scenario-number{background:#B9D94E;color:#29442D}
+.landing .itim-scenario-name{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0;font-size:10px;font-weight:750}
+.landing .itim-scenario-name small{font-size:8px;font-weight:500;opacity:.7}
+.landing .itim-scenario-arrow{font-size:12px;opacity:.6}
+.landing .itim-rail-note{margin-top:auto;padding:13px 11px;border:1px solid rgba(214,243,107,.18);border-radius:12px;background:rgba(9,34,22,.22)}
+.landing .itim-rail-note span{color:#D6F36B;font-size:8px;font-weight:850;letter-spacing:.14em}
+.landing .itim-rail-note p{margin-top:7px;color:#BBD0B8;font-size:9px;line-height:1.65}
+.landing .itim-call-workspace{min-width:0;padding:21px;background:#F5F7F0;color:#233C2A}
+.landing .itim-call-overview{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 1px 16px}
+.landing .itim-call-overview>div:first-child{min-width:0}
+.landing .itim-call-overview small{color:#829477;font-size:8px;font-weight:850;letter-spacing:.13em}
+.landing .itim-call-overview h3{margin:6px 0 3px;color:#213C2A;font-size:19px;font-weight:800;letter-spacing:-.025em}
+.landing .itim-call-overview p{color:#7B8978;font-size:10px}
+.landing .itim-call-duration{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #DCE6D5;border-radius:9px;background:#fff;white-space:nowrap}
+.landing .itim-call-duration i{width:6px;height:6px;border-radius:50%;background:#8BB34D}
+.landing .itim-call-duration span{color:#8A9785;font-size:8px;font-weight:800;letter-spacing:.08em}
+.landing .itim-call-duration b{color:#4E6C3B;font-size:9px}
+.landing .itim-flow-track{display:flex;align-items:center;gap:8px;margin-bottom:15px;padding:11px 12px;border:1px solid #E3EBDD;border-radius:10px;background:#EDF2E8}
+.landing .itim-flow-track span{display:flex;align-items:center;gap:5px;color:#84917F;font-size:8px;font-weight:700;white-space:nowrap}
+.landing .itim-flow-track span i{width:19px;height:19px;display:grid;place-items:center;border-radius:6px;background:#DDE7D6;color:#62775B;font-size:8px;font-style:normal}
+.landing .itim-flow-track span.is-done{color:#4F7040}
+.landing .itim-flow-track span.is-done i{background:#D6E8C3;color:#416B35}
+.landing .itim-flow-track span.is-current{color:#2B4C31}
+.landing .itim-flow-track span.is-current i{background:#D6F36B;color:#28452E}
+.landing .itim-flow-track>b{height:1px;flex:1;min-width:10px;background:#D2DDCA}
+.landing .itim-transcript-panel{overflow:hidden;border:1px solid #E0E8DA;border-radius:13px;background:#fff;box-shadow:0 5px 16px rgba(35,60,42,.045)}
+.landing .itim-transcript-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #EDF1E9}
+.landing .itim-transcript-heading>b{color:#304A32;font-size:11px}
+.landing .itim-transcript-heading>span{display:flex;align-items:center;gap:6px;color:#8A9785;font-size:8px;font-weight:800;letter-spacing:.12em}
+.landing .itim-transcript-heading>span i{width:6px;height:6px;border-radius:50%;background:#91B45A}
+.landing .itim-transcript-list{display:grid;gap:0;padding:0 14px}
+.landing .itim-transcript-line{display:grid;grid-template-columns:42px minmax(0,1fr) 19px;gap:9px;align-items:start;padding:13px 0;border-bottom:1px solid #F0F3ED}
+.landing .itim-transcript-line:last-child{border-bottom:0}
+.landing .itim-speaker{display:inline-flex;justify-content:center;padding:5px 4px;border-radius:6px;background:#EEF2E9;color:#6E8064;font-size:8px;font-weight:800}
+.landing .itim-transcript-line.from-ai .itim-speaker{background:#E8F1D9;color:#4D7136}
+.landing .itim-transcript-line>div{min-width:0}
+.landing .itim-transcript-line small{display:block;margin:0 0 4px;color:#85917F;font-size:8px;font-weight:750}
+.landing .itim-transcript-line p{color:#3E4F3D;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.landing .itim-transcript-line time{padding-top:2px;color:#A4AE9E;font-size:8px;text-align:right}
+.landing .itim-call-result{display:grid;grid-template-columns:31px minmax(0,1fr) auto;gap:10px;align-items:start;margin-top:13px;padding:13px;border:1px solid #D8E5C7;border-radius:11px;background:#EEF5E5}
+.landing .itim-result-symbol{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#D6E9C2;color:#47743A}
+.landing .itim-call-result>div:nth-child(2){min-width:0}
+.landing .itim-call-result small{display:block;margin-bottom:3px;color:#809574;font-size:8px;font-weight:850;letter-spacing:.1em}
+.landing .itim-call-result b{display:block;color:#345A32;font-size:10px}
+.landing .itim-call-result p{margin-top:5px;color:#64765C;font-size:9px;line-height:1.6}
+.landing .itim-call-result>span{padding:5px 6px;border-radius:5px;background:#DDEBCF;color:#557744;font-size:7px;font-weight:850;letter-spacing:.08em}
+.landing .itim-console-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 21px;border-top:1px solid rgba(255,255,255,.1);background:#173A2A;color:#A9C0A9;font-size:8px}
+.landing .itim-console-foot span:first-child{font-weight:800;letter-spacing:.11em;color:#D6F36B}
+.landing .itim-console-foot i{padding:0 4px;color:#789578;font-style:normal}
+.landing .itim-preview-v2 button:focus-visible{outline:3px solid #D6F36B;outline-offset:3px}
+@media(max-width:900px){
+  .landing .itim-console-body{grid-template-columns:1fr;min-height:0}
+  .landing .itim-scenario-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:13px;border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .landing .itim-rail-heading{grid-column:1/-1;padding:0 3px 4px}
+  .landing .itim-scenario-rail>button{padding:9px 7px}
+  .landing .itim-scenario-name{font-size:9px}
+  .landing .itim-scenario-name small,.landing .itim-scenario-arrow,.landing .itim-rail-note{display:none}
+  .landing .itim-call-workspace{padding:17px}
+}
+@media(max-width:520px){
+  .landing .itim-preview-v2{border-radius:18px!important}
+  .landing .itim-console-head{min-height:64px;padding:12px 14px}
+  .landing .itim-console-state{gap:6px;font-size:8px}
+  .landing .itim-console-state b{padding:5px 6px;font-size:8px}
+  .landing .itim-scenario-rail{padding:10px;gap:5px}
+  .landing .itim-scenario-rail>button{flex-direction:column;align-items:flex-start;gap:5px;padding:8px 7px}
+  .landing .itim-scenario-number{width:23px;height:23px;flex-basis:23px}
+  .landing .itim-scenario-name{font-size:8px}
+  .landing .itim-call-workspace{padding:13px}
+  .landing .itim-call-overview h3{font-size:16px}
+  .landing .itim-call-duration{gap:4px;padding:7px}
+  .landing .itim-call-duration span{font-size:7px}
+  .landing .itim-flow-track{gap:5px;padding:9px 7px}
+  .landing .itim-flow-track span{gap:3px;font-size:7px}
+  .landing .itim-flow-track span i{width:17px;height:17px}
+  .landing .itim-transcript-list{padding:0 10px}
+  .landing .itim-transcript-line{grid-template-columns:35px minmax(0,1fr) 14px;gap:6px;padding:11px 0}
+  .landing .itim-transcript-line p{font-size:9px}
+  .landing .itim-call-result{grid-template-columns:27px minmax(0,1fr);gap:8px;padding:10px}
+  .landing .itim-result-symbol{width:26px;height:26px}
+  .landing .itim-call-result>span{grid-column:2;justify-self:start}
+  .landing .itim-console-foot{padding:10px 13px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .landing .itim-scenario-rail>button{transition:none}
+}
+
+/* Full-screen ITIM hero redesign — redesign the complete reference frame */
+.landing .lp-dark.lp-hero.itim-hero{
+  display:flex;
+  align-items:center;
+  min-height:100svh;
+  padding:clamp(14px,2.2vw,30px)!important;
+  overflow:hidden;
+  isolation:isolate;
+  color:#203B2B!important;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.95),transparent 34%),
+    radial-gradient(ellipse at 96% 92%,rgba(191,224,93,.2),transparent 36%),
+    #F2F5E9!important;
+}
+.landing .lp-dark.lp-hero.itim-hero::before{
+  content:'';position:absolute;z-index:-1;inset:0;width:auto;height:auto;
+  border-radius:0;background:
+    linear-gradient(115deg,transparent 0 48%,rgba(215,242,111,.12) 48% 100%);
+  pointer-events:none;
+}
+.landing .itim-hero-layout{
+  width:min(100%,1660px);max-width:1660px;
+  min-height:min(760px,calc(100svh - 60px));
+  margin:0 auto;padding:clamp(12px,1.4vw,20px);
+  display:grid;grid-template-columns:minmax(330px,.76fr) minmax(0,1.24fr);
+  align-items:stretch;gap:clamp(14px,1.7vw,24px);
+  border:1px solid rgba(116,150,62,.24);border-radius:36px;
+  background:linear-gradient(130deg,#DDF477 0%,#D4EF6B 54%,#C9E85B 100%);
+  box-shadow:0 28px 80px rgba(83,111,43,.13),inset 0 1px rgba(255,255,255,.78);
+}
+.landing .itim-hero-copy{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:100%;max-width:none;min-width:0;
+  padding:clamp(28px,3.5vw,58px);
+  border-radius:27px;
+  color:#F7F9F1;
+  background:linear-gradient(150deg,#234B35 0%,#183C2B 68%,#143323 100%);
+  box-shadow:0 16px 38px rgba(28,62,41,.17),inset 0 1px rgba(255,255,255,.1);
+}
+.landing .itim-hero-copy::before{
+  content:'ITIM';position:absolute;z-index:-1;right:-.12em;bottom:-.1em;
+  color:rgba(220,245,128,.075);font-size:clamp(110px,14vw,220px);
+  font-weight:900;letter-spacing:-.1em;line-height:.8;pointer-events:none;
+}
+.landing .itim-eyebrow{
+  padding:9px 13px;border-color:rgba(219,244,133,.25);
+  color:#DDF477;background:rgba(255,255,255,.075);
+  box-shadow:none;backdrop-filter:blur(10px);
+}
+.landing .itim-eyebrow-pulse{
+  background:#DDF477;box-shadow:0 0 0 4px rgba(221,244,119,.15),0 0 14px rgba(221,244,119,.42);
+}
+.landing .itim-hero-slogan{
+  margin:clamp(22px,2.5vw,34px) 0 18px;
+  min-height:2.45em;max-width:680px;
+  color:#F7F9F1;font-size:clamp(40px,4.4vw,72px);
+  line-height:1.22;letter-spacing:-.045em;
+}
+.landing .itim-hero-slogan em{
+  color:#DDF477;background:none;-webkit-text-fill-color:#DDF477;
+  text-shadow:0 8px 32px rgba(221,244,119,.12);
+}
+.landing .itim-hero-description{
+  max-width:490px;margin:0 0 28px;
+  color:rgba(242,248,232,.78);font-size:clamp(14px,1.05vw,16px);line-height:1.9;
+}
+.landing .itim-hero-actions{gap:10px}
+.landing .itim-primary-action,.landing .itim-secondary-action{
+  min-height:50px;padding:0 20px;border-radius:999px;font-size:13px;
+}
+.landing .itim-primary-action{
+  color:#1E3E2B;background:#DDF477;border-color:#DDF477;
+  box-shadow:0 9px 22px rgba(5,26,13,.2);
+}
+.landing .itim-primary-action:hover{
+  color:#183724;background:#E9FF9A;border-color:#E9FF9A;
+  box-shadow:0 13px 28px rgba(5,26,13,.24);
+}
+.landing .itim-secondary-action{
+  color:#F4F8EA;background:rgba(255,255,255,.07);
+  border-color:rgba(239,248,222,.3);
+}
+.landing .itim-secondary-action:hover{background:rgba(255,255,255,.14)}
+.landing .itim-hero-proof{
+  gap:10px 13px;margin-top:clamp(24px,3vw,38px);
+  color:rgba(239,247,226,.68);font-size:10px;
+}
+.landing .itim-hero-proof b{color:#DDF477;font-size:11px}
+.landing .itim-hero-proof i{background:rgba(221,244,119,.5)}
+.landing .itim-preview-v2{
+  align-self:stretch;width:100%;min-width:0;min-height:0;max-height:100%;
+  border:1px solid rgba(25,64,42,.5)!important;border-radius:27px!important;
+  box-shadow:0 20px 46px rgba(27,66,43,.2),0 5px 15px rgba(27,66,43,.1)!important;
+}
+.landing .itim-preview-v2 .itim-console-body{flex:1;min-height:0}
+.landing .itim-preview-v2 .itim-call-workspace{display:flex;flex-direction:column;justify-content:center;min-height:0}
+.landing .itim-preview-v2 .itim-transcript-panel{min-height:0}
+.landing .itim-preview-v2 .itim-transcript-line{padding:10px 0}
+.landing .itim-preview-v2 .itim-call-result{margin-top:10px}
+.landing .itim-preview-v2 .itim-console-head{min-height:65px}
+.landing .itim-preview-v2 .itim-console-foot{min-height:36px}
+.landing .itim-hero a:focus-visible,.landing .itim-hero button:focus-visible{
+  outline:3px solid #DDF477;outline-offset:4px;
+}
+.landing .itim-hero + .lp-drip{display:none}
+@media(max-width:1050px){
+  .landing .itim-hero-layout{grid-template-columns:minmax(290px,.72fr) minmax(0,1.28fr);gap:12px;padding:12px}
+  .landing .itim-hero-copy{padding:clamp(24px,3vw,38px)}
+  .landing .itim-hero-slogan{font-size:clamp(38px,4.7vw,56px)}
+  .landing .itim-call-workspace{padding:15px}
+}
+@media(max-width:900px){
+  .landing .lp-dark.lp-hero.itim-hero{min-height:0;padding:20px!important}
+  .landing .itim-hero-layout{
+    min-height:0;grid-template-columns:minmax(0,1fr);max-width:760px;
+    padding:12px;border-radius:30px;gap:12px;
+  }
+  .landing .itim-hero-copy{padding:34px 30px;border-radius:22px}
+  .landing .itim-hero-slogan{max-width:620px;font-size:clamp(42px,7vw,64px);min-height:2.1em}
+  .landing .itim-hero-description{max-width:620px}
+  .landing .itim-preview-v2{align-self:stretch;width:100%;max-height:none}
+  .landing .itim-preview-v2 .itim-console-body{min-height:420px}
+}
+@media(max-width:520px){
+  .landing .lp-dark.lp-hero.itim-hero{padding:10px!important}
+  .landing .itim-hero-layout{padding:8px;border-radius:23px;gap:8px}
+  .landing .itim-hero-copy{padding:29px 21px;border-radius:17px}
+  .landing .itim-hero-slogan{margin:20px 0 14px;font-size:clamp(37px,10vw,49px);min-height:2.15em}
+  .landing .itim-hero-description{font-size:13px;line-height:1.8;margin-bottom:20px}
+  .landing .itim-hero-actions{width:100%;align-items:stretch}
+  .landing .itim-primary-action,.landing .itim-secondary-action{min-height:46px;padding:0 13px;font-size:12px}
+  .landing .itim-hero-proof{margin-top:21px;gap:8px;font-size:9px}
+  .landing .itim-voice-desk{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .landing .itim-primary-action,.landing .itim-secondary-action{transition:none}
+}
+
+/* ITIM concept v3 — playful editorial voice identity, not a dashboard template */
+.landing{background:#ECEFE7!important;color:#183B29!important}
+.landing header.lp-nav{
+  width:min(1440px,calc(100% - clamp(20px,5vw,72px)));
+  margin:clamp(18px,3vw,38px) auto 0;padding:18px clamp(20px,3vw,42px);
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  border:0!important;border-radius:28px 28px 0 0;
+  background:#DDF477;color:#183B29;
+}
+.landing header.lp-nav .lp-nav-links{display:flex;align-items:center;gap:clamp(14px,2.1vw,30px)}
+.landing header.lp-nav .lp-nav-links a{color:#315638;font-size:12px;font-weight:700;text-decoration:none;transition:color .18s}
+.landing header.lp-nav .lp-nav-links a:hover{color:#102C1C}
+.landing header.lp-nav .lp-account .btn{
+  min-height:42px;padding:0 18px;border:1px solid #1F472E;border-radius:999px;
+  background:#1F472E;color:#F4F9E9;font-size:12px;box-shadow:none
+}
+.landing header.lp-nav .lp-account .btn:hover{background:#102F1D}
+.landing .lp-dark.lp-hero.itim-hero{
+  display:block;min-height:0;width:min(1440px,calc(100% - clamp(20px,5vw,72px)));
+  margin:0 auto clamp(28px,5vw,64px);padding:0 clamp(22px,4.4vw,64px) clamp(22px,2.6vw,36px)!important;
+  overflow:hidden;border-radius:0 0 28px 28px;isolation:isolate;
+  color:#183B29!important;background:#DDF477!important;
+}
+.landing .lp-dark.lp-hero.itim-hero::before{
+  content:'';position:absolute;z-index:-1;inset:0;width:auto;height:auto;border-radius:0;
+  background:radial-gradient(ellipse at 72% 42%,rgba(255,255,255,.46),transparent 35%),
+             linear-gradient(145deg,rgba(255,255,255,.16),transparent 52%);
+  pointer-events:none
+}
+.landing .itim-hero-layout{
+  display:flex;flex-direction:column;width:100%;max-width:none;min-height:0;
+  margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:0
+}
+.landing .itim-hero-topline{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:18px 0 15px;border-bottom:1px solid rgba(34,75,45,.2);
+  color:#315638;font-size:9px;font-weight:850;letter-spacing:.16em
+}
+.landing .itim-hero-topline i{padding:0 8px;color:#6B8B37;font-style:normal}
+.landing .itim-hero-index{color:#577348;font-size:8px}
+.landing .itim-hero-stage{
+  position:relative;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  align-items:center;min-height:clamp(480px,57vw,680px);gap:clamp(10px,2vw,30px);
+}
+.landing .itim-hero-copy{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;min-width:0;max-width:620px;padding:38px 0;
+  overflow:visible;border-radius:0;background:none;color:#183B29;box-shadow:none
+}
+.landing .itim-hero-copy::before{display:none}
+.landing .itim-eyebrow{
+  padding:8px 12px;border:1px solid rgba(35,78,46,.28);border-radius:999px;
+  background:rgba(255,255,255,.28);color:#315638;box-shadow:none;font-size:9px;letter-spacing:.12em
+}
+.landing .itim-eyebrow-pulse{background:#315F3C;box-shadow:0 0 0 4px rgba(49,95,60,.13)}
+.landing .itim-hero-slogan{
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;
+  max-width:700px;min-height:0;margin:26px 0 18px;
+  color:#173B28;font-size:clamp(48px,6.1vw,92px);font-weight:900;
+  line-height:1.04;letter-spacing:-.065em;white-space:pre-line;text-wrap:balance
+}
+.landing .itim-hero-slogan>span:first-child{font-size:.42em;line-height:1.35;letter-spacing:-.03em;color:#315638}
+.landing .itim-hero-slogan em{
+  display:block;font-style:normal;color:#173B28;background:none;
+  -webkit-text-fill-color:#173B28;text-shadow:none
+}
+.landing .itim-hero-description{
+  max-width:440px;margin:0 0 24px;color:#35583D;
+  font-size:clamp(13px,1.05vw,16px);line-height:1.9
+}
+.landing .itim-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.landing .itim-primary-action,.landing .itim-secondary-action{
+  min-height:48px;padding:0 20px;border-radius:999px;font-size:12px
+}
+.landing .itim-primary-action{
+  color:#F5F9EE;background:#1D472E;border:1px solid #1D472E;
+  box-shadow:0 8px 18px rgba(29,71,46,.16)
+}
+.landing .itim-primary-action:hover{background:#102F1D;transform:translateY(-2px)}
+.landing .itim-secondary-action{color:#244B31;background:transparent;border:1px solid rgba(36,75,49,.4)}
+.landing .itim-secondary-action:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+.landing .itim-secondary-action span{font-size:16px}
+.landing .itim-hero-art{
+  position:relative;isolation:isolate;min-width:0;min-height:500px;height:100%;
+  display:flex;align-items:center;justify-content:center;overflow:visible
+}
+.landing .itim-art-orbit{
+  position:absolute;left:50%;top:49%;border:1px solid rgba(47,91,49,.22);
+  border-radius:50%;transform:translate(-50%,-50%);pointer-events:none
+}
+.landing .itim-art-orbit-one{width:min(39vw,500px);aspect-ratio:1}
+.landing .itim-art-orbit-two{width:min(29vw,370px);aspect-ratio:1;border-style:dashed;border-color:rgba(47,91,49,.3);animation:itim-orbit-spin 48s linear infinite}
+.landing .itim-art-phone{
+  position:absolute;z-index:3;left:50%;top:45%;width:clamp(150px,18vw,250px);aspect-ratio:1;
+  display:grid;place-items:center;border-radius:43% 57% 56% 44% / 48% 42% 58% 52%;
+  color:#DDF477;background:radial-gradient(circle at 32% 24%,#5F9660,#28583B 62%,#183D2A);
+  box-shadow:inset 14px 14px 30px rgba(255,255,255,.14),inset -18px -22px 34px rgba(0,0,0,.2),0 28px 40px rgba(36,76,43,.25);
+  transform:translate(-50%,-50%) rotate(-13deg)
+}
+.landing .itim-art-phone svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.16));transform:rotate(0deg)}
+.landing .itim-art-word{
+  position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-8deg);
+  color:rgba(255,255,255,.65);font-size:clamp(88px,13vw,190px);font-weight:1000;
+  letter-spacing:-.1em;line-height:1;pointer-events:none
+}
+.landing .itim-art-wave{
+  position:absolute;z-index:4;left:50%;top:69%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:4px;width:min(70%,330px);height:54px
+}
+.landing .itim-art-wave i{
+  width:4px;height:var(--wave);max-height:46px;border-radius:99px;
+  background:#28583B;opacity:.78;transform-origin:center;animation:itim-wave 1.35s ease-in-out infinite alternate
+}
+.landing .itim-art-wave i:nth-child(3n){animation-delay:-.5s}
+.landing .itim-art-wave i:nth-child(4n){animation-delay:-.9s}
+.landing .itim-art-caption{
+  position:absolute;z-index:5;display:flex;align-items:center;gap:8px;
+  color:#42633A;font-size:8px;font-weight:850;letter-spacing:.13em
+}
+.landing .itim-art-caption-top{top:12%;left:12%}
+.landing .itim-art-caption-top i,.landing .itim-art-bubble-ai small i{
+  width:7px;height:7px;border-radius:50%;background:#4D8A4E;box-shadow:0 0 0 4px rgba(77,138,78,.14)
+}
+.landing .itim-art-caption-top b{padding:5px 8px;border:1px solid rgba(43,85,49,.25);border-radius:99px}
+.landing .itim-art-caption-bottom{right:4%;bottom:8%}
+.landing .itim-art-caption-bottom b{color:#1E472D}
+.landing .itim-art-spark{position:absolute;color:#fff;font-size:30px;text-shadow:0 3px 10px rgba(35,74,42,.15)}
+.landing .itim-art-spark-one{top:17%;right:17%;font-size:38px}
+.landing .itim-art-spark-two{bottom:19%;left:13%;font-size:22px;color:#477344}
+.landing .itim-art-bubble{
+  position:absolute;z-index:6;max-width:220px;padding:12px 14px;border:1px solid rgba(40,80,45,.12);
+  border-radius:15px;background:#F8FAF1;color:#23442C;
+  box-shadow:0 12px 28px rgba(41,77,39,.13)
+}
+.landing .itim-art-bubble small{display:block;margin-bottom:5px;color:#65805B;font-size:8px;font-weight:850;letter-spacing:.04em}
+.landing .itim-art-bubble p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:10px;line-height:1.55}
+.landing .itim-art-bubble-caller{top:22%;right:0;transform:rotate(3deg)}
+.landing .itim-art-bubble-ai{bottom:18%;left:0;transform:rotate(-3deg)}
+.landing .itim-art-bubble-ai small{display:flex;align-items:center;gap:7px}
+.landing .itim-hero-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding-top:16px;border-top:1px solid rgba(34,75,45,.2)
+}
+.landing .itim-demo-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.landing .itim-demo-picker-label{margin-right:8px;color:#486840;font-size:9px;font-weight:800}
+.landing .itim-demo-picker button{
+  display:flex;align-items:center;gap:8px;min-height:34px;padding:0 11px;
+  border:1px solid rgba(38,78,45,.24);border-radius:999px;background:transparent;
+  color:#315638;font:700 10px var(--font);cursor:pointer;transition:background .18s,color .18s,transform .18s
+}
+.landing .itim-demo-picker button b{font-size:8px;color:#68864B}
+.landing .itim-demo-picker button span{font-size:13px}
+.landing .itim-demo-picker button[aria-pressed=true]{background:#1F472E;color:#F2F8E8;border-color:#1F472E}
+.landing .itim-demo-picker button[aria-pressed=true] b{color:#DDF477}
+.landing .itim-demo-picker button:hover{transform:translateY(-2px)}
+.landing .itim-hero-footnote{display:flex;align-items:center;gap:12px;color:#56734B;font-size:9px}
+.landing .itim-hero-footnote b{color:#23492F;font-size:10px;letter-spacing:.08em}
+.landing .itim-hero a:focus-visible,.landing .itim-hero button:focus-visible,.landing header.lp-nav a:focus-visible,.landing header.lp-nav button:focus-visible{outline:3px solid #183D2A;outline-offset:4px}
+@keyframes itim-orbit-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes itim-wave{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@media(max-width:1050px){
+ .landing header.lp-nav{width:calc(100% - 32px);padding:16px 22px}
+ .landing .lp-dark.lp-hero.itim-hero{width:calc(100% - 32px)}
+ .landing .itim-hero-stage{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:520px}
+ .landing .itim-art-bubble{max-width:180px}
+ .landing .itim-art-bubble-caller{right:-8px}
+ .landing .itim-art-bubble-ai{left:-8px}
+}
+@media(max-width:760px){
+ .landing header.lp-nav{width:calc(100% - 24px);margin-top:12px;padding:14px 16px;border-radius:20px 20px 0 0;flex-wrap:wrap}
+ .landing header.lp-nav .lp-nav-links{order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto}
+ .landing header.lp-nav .lp-nav-links a{font-size:10px;white-space:nowrap}
+ .landing .lp-dark.lp-hero.itim-hero{width:calc(100% - 24px);padding:0 18px 18px!important;border-radius:0 0 20px 20px}
+ .landing .itim-hero-topline{font-size:8px}
+ .landing .itim-hero-stage{grid-template-columns:1fr;gap:0;min-height:0}
+ .landing .itim-hero-copy{padding:36px 0 8px}
+ .landing .itim-hero-slogan{font-size:clamp(48px,10vw,76px);margin:20px 0 14px}
+ .landing .itim-hero-description{max-width:540px}
+ .landing .itim-hero-art{min-height:440px}
+ .landing .itim-art-orbit-one{width:min(72vw,420px)}
+ .landing .itim-art-orbit-two{width:min(55vw,330px)}
+ .landing .itim-art-phone{width:clamp(150px,31vw,220px)}
+ .landing .itim-art-word{font-size:clamp(100px,22vw,160px)}
+ .landing .itim-art-bubble-caller{right:3%;top:15%}
+ .landing .itim-art-bubble-ai{left:3%;bottom:11%}
+ .landing .itim-hero-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .landing header.lp-nav{gap:10px}
+ .landing header.lp-nav .lp-account .btn{min-height:38px;padding:0 12px;font-size:10px}
+ .landing .itim-hero-topline{letter-spacing:.08em}
+ .landing .itim-hero-index{display:none}
+ .landing .itim-hero-copy{padding-top:28px}
+ .landing .itim-hero-slogan{font-size:clamp(43px,12vw,58px)}
+ .landing .itim-hero-actions{width:100%;gap:8px}
+ .landing .itim-primary-action,.landing .itim-secondary-action{flex:1;min-height:45px;padding:0 10px;font-size:10px}
+ .landing .itim-hero-art{min-height:370px}
+ .landing .itim-art-phone{width:142px}
+ .landing .itim-art-bubble{max-width:148px;padding:9px 10px}
+ .landing .itim-art-bubble p{font-size:9px}
+ .landing .itim-art-caption-top{left:2%;top:9%}
+ .landing .itim-art-caption-bottom{right:0;bottom:4%}
+ .landing .itim-demo-picker{gap:6px}
+ .landing .itim-demo-picker-label{width:100%;margin:0 0 2px}
+ .landing .itim-demo-picker button{min-height:32px;padding:0 9px;font-size:9px}
+}
+
+/* ITIM Campaign Layout — full-bleed typographic poster, replacing split hero */
+.landing .lp-dark.lp-hero.itim-campaign{
+  width:min(1440px,calc(100% - clamp(20px,5vw,72px)));
+  margin:0 auto clamp(28px,5vw,64px);
+  padding:0 clamp(24px,4.5vw,66px) 28px!important;
+  min-height:0;overflow:hidden;isolation:isolate;
+  border-radius:0 0 34px 34px;
+  color:#173B28!important;background:#DDF477!important;
+}
+.landing .itim-campaign::before{
+  content:'';position:absolute;z-index:-1;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.42),transparent 34%),
+    radial-gradient(ellipse at 4% 92%,rgba(255,255,255,.2),transparent 28%),
+    linear-gradient(125deg,rgba(255,255,255,.16),transparent 52%,rgba(110,146,48,.08));
+  pointer-events:none;
+}
+.landing .itim-campaign::after{display:none}
+.landing .itim-campaign-inner{width:100%;max-width:none;margin:0 auto;position:relative}
+.landing .itim-campaign-top{
+  min-height:62px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:12px;
+  border-bottom:1px solid rgba(28,69,40,.22);color:#315638;
+  font-size:9px;font-weight:850;letter-spacing:.15em
+}
+.landing .itim-campaign-brand{font-size:15px;font-weight:950;letter-spacing:-.04em;color:#1D472E}
+.landing .itim-campaign-brand i{font-style:normal;color:#6D913C;padding:0 5px}
+.landing .itim-campaign-kicker{text-align:center}
+.landing .itim-campaign-availability{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.landing .itim-campaign-availability i{width:7px;height:7px;border-radius:50%;background:#3E8247;box-shadow:0 0 0 4px rgba(62,130,71,.14)}
+.landing .itim-campaign-main{
+  position:relative;isolation:isolate;min-height:clamp(510px,57vw,720px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:55px 0 48px;
+}
+.landing .itim-campaign-pretitle{
+  position:relative;z-index:5;margin-bottom:12px;color:#496B37;
+  font-size:9px;font-weight:900;letter-spacing:.2em;text-align:center
+}
+.landing .itim-campaign-title{
+  position:relative;z-index:3;width:100%;margin:0;text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  color:#1C432C;font-family:var(--display);font-size:clamp(82px,13.5vw,190px);
+  font-weight:1000;letter-spacing:-.085em;line-height:.78;
+  text-wrap:balance;pointer-events:none
+}
+.landing .itim-campaign-title>span{display:block}
+.landing .itim-campaign-title-middle{color:#F8FBEF;position:relative;z-index:4;text-shadow:0 5px 0 rgba(36,78,42,.04)}
+.landing .itim-campaign-title-last{font-size:.77em;letter-spacing:-.075em;margin-top:.12em}
+.landing .itim-campaign-title em{font-style:normal;color:#1C432C}
+.landing .itim-campaign-title sup{display:inline-block;margin-left:.12em;color:#4D7D3C;font-size:.25em;vertical-align:top;letter-spacing:0}
+.landing .itim-campaign-object{
+  position:absolute;z-index:2;left:50%;top:52%;width:min(42vw,510px);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none
+}
+.landing .itim-campaign-halo{position:absolute;inset:8%;border:1px solid rgba(47,91,49,.2);border-radius:50%}
+.landing .itim-campaign-halo-a{transform:scale(1.16)}
+.landing .itim-campaign-halo-b{inset:19%;border-style:dashed;border-color:rgba(47,91,49,.3);animation:itim-campaign-spin 50s linear infinite}
+.landing .itim-campaign-orbit{
+  position:absolute;inset:27%;border:1px solid rgba(255,255,255,.65);border-radius:43% 57% 56% 44% / 48% 42% 58% 52%;
+  transform:rotate(34deg)
+}
+.landing .itim-campaign-orb{
+  position:absolute;left:50%;top:47%;width:34%;aspect-ratio:1;display:grid;place-items:center;
+  border-radius:42% 58% 52% 48% / 47% 42% 58% 53%;
+  color:#DDF477;background:radial-gradient(circle at 32% 22%,#6C9D5D,#2B5D3D 62%,#173D2A);
+  box-shadow:inset 13px 13px 26px rgba(255,255,255,.17),inset -16px -18px 28px rgba(0,0,0,.2),0 28px 48px rgba(31,73,39,.26);
+  transform:translate(-50%,-50%) rotate(-13deg)
+}
+.landing .itim-campaign-wave{
+  position:absolute;left:50%;top:72%;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:5px;width:64%;height:56px
+}
+.landing .itim-campaign-wave i{width:4px;height:var(--bar);max-height:48px;border-radius:99px;background:#28583B;opacity:.76}
+.landing .itim-campaign-star{position:absolute;color:#fff;font-size:36px;text-shadow:0 4px 12px rgba(35,74,42,.12)}
+.landing .itim-campaign-star-a{top:12%;right:12%}
+.landing .itim-campaign-star-b{bottom:15%;left:9%;font-size:23px;color:#4A773B}
+.landing .itim-campaign-sticker{
+  position:absolute;z-index:6;padding:13px 16px;background:#F8FAF0;color:#23442C;
+  border:1px solid rgba(40,80,45,.12);border-radius:3px 18px 18px 18px;
+  box-shadow:0 13px 30px rgba(41,77,39,.13);transform:rotate(-5deg)
+}
+.landing .itim-campaign-sticker small{display:block;margin-bottom:7px;color:#6B8550;font-size:8px;font-weight:900;letter-spacing:.12em}
+.landing .itim-campaign-sticker b{font-size:15px;line-height:1.35}
+.landing .itim-campaign-sticker-one{left:2%;top:30%}
+.landing .itim-campaign-sticker-two{right:2%;bottom:23%;transform:rotate(5deg);background:#244B32;color:#F7F9EF}
+.landing .itim-campaign-sticker-two small{color:#DDF477}
+.landing .itim-campaign-bottom{
+  display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(220px,.85fr);
+  align-items:center;gap:28px;padding:22px 0 4px;border-top:1px solid rgba(28,69,40,.22)
+}
+.landing .itim-campaign-intro{max-width:430px}
+.landing .itim-campaign-index{display:block;margin-bottom:8px;color:#547442;font-size:8px;font-weight:900;letter-spacing:.15em}
+.landing .itim-campaign-intro p{color:#35583D;font-size:13px;line-height:1.8}
+.landing .itim-campaign-actions{display:flex;align-items:center;gap:9px}
+.landing .itim-campaign-primary,.landing .itim-campaign-secondary{
+  min-height:46px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font:700 11px var(--font);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .18s,background .18s
+}
+.landing .itim-campaign-primary{color:#F5F9EE;background:#1D472E;border:1px solid #1D472E}
+.landing .itim-campaign-primary:hover{background:#102F1D;transform:translateY(-2px)}
+.landing .itim-campaign-secondary{color:#244B31;background:transparent;border:1px solid rgba(36,75,49,.4)}
+.landing .itim-campaign-secondary:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+.landing .itim-campaign-demo{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}
+.landing .itim-campaign-demo>span{width:100%;margin-bottom:2px;text-align:right;color:#547442;font-size:8px;font-weight:900;letter-spacing:.13em}
+.landing .itim-campaign-demo button{
+  min-height:30px;padding:0 9px;border:1px solid rgba(38,78,45,.24);border-radius:999px;
+  background:transparent;color:#315638;font:700 9px var(--font);cursor:pointer
+}
+.landing .itim-campaign-demo button b{margin-right:5px;color:#6D8B49;font-size:8px}
+.landing .itim-campaign-demo button[aria-pressed=true]{background:#1F472E;color:#F2F8E8;border-color:#1F472E}
+.landing .itim-campaign-demo button[aria-pressed=true] b{color:#DDF477}
+.landing .itim-campaign a:focus-visible,.landing .itim-campaign button:focus-visible{outline:3px solid #183D2A;outline-offset:4px}
+@keyframes itim-campaign-spin{to{transform:rotate(360deg)}}
+@media(max-width:1050px){
+ .landing .itim-campaign-main{min-height:570px}
+ .landing .itim-campaign-title{font-size:clamp(82px,14vw,150px)}
+ .landing .itim-campaign-object{width:min(52vw,460px)}
+ .landing .itim-campaign-sticker-one{left:0}
+ .landing .itim-campaign-sticker-two{right:0}
+ .landing .itim-campaign-bottom{grid-template-columns:1fr auto;gap:18px}
+ .landing .itim-campaign-demo{grid-column:1/-1;justify-content:flex-start;padding-top:14px;border-top:1px solid rgba(28,69,40,.14)}
+ .landing .itim-campaign-demo>span{width:auto;margin:0 8px 0 0;text-align:left}
+}
+@media(max-width:700px){
+ .landing .lp-dark.lp-hero.itim-campaign{width:calc(100% - 24px);padding:0 18px 20px!important;border-radius:0 0 22px 22px}
+ .landing .itim-campaign-top{min-height:54px;grid-template-columns:1fr 1fr}
+ .landing .itim-campaign-kicker{display:none}
+ .landing .itim-campaign-availability{font-size:8px}
+ .landing .itim-campaign-main{min-height:520px;padding:48px 0 35px}
+ .landing .itim-campaign-title{font-size:clamp(76px,17vw,125px)}
+ .landing .itim-campaign-object{width:min(76vw,390px);top:52%}
+ .landing .itim-campaign-sticker{padding:10px 12px}
+ .landing .itim-campaign-sticker b{font-size:12px}
+ .landing .itim-campaign-sticker-one{left:0;top:23%}
+ .landing .itim-campaign-sticker-two{right:0;bottom:17%}
+ .landing .itim-campaign-bottom{grid-template-columns:1fr;gap:16px;padding-top:17px}
+ .landing .itim-campaign-actions{flex-wrap:wrap}
+ .landing .itim-campaign-demo{grid-column:auto;justify-content:flex-start}
+}
+@media(max-width:420px){
+ .landing .itim-campaign-main{min-height:460px}
+ .landing .itim-campaign-title{font-size:clamp(65px,17vw,88px)}
+ .landing .itim-campaign-object{width:82vw}
+ .landing .itim-campaign-sticker-one{top:19%}
+ .landing .itim-campaign-sticker-two{bottom:13%}
+ .landing .itim-campaign-bottom{gap:13px}
+ .landing .itim-campaign-primary,.landing .itim-campaign-secondary{min-height:43px;padding:0 14px;font-size:10px}
+ .landing .itim-campaign-demo>span{width:100%;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.landing .itim-campaign-halo-b{animation:none}}
+
+/* Full-bleed campaign canvas + soft glass navigation */
+.landing .lp-dark.lp-hero.itim-campaign{
+  width:100%!important;max-width:none!important;
+  margin:0 0 clamp(28px,5vw,64px)!important;
+  box-sizing:border-box;
+  border-radius:0 0 34px 34px!important;
+  padding-left:clamp(22px,5vw,76px)!important;
+  padding-right:clamp(22px,5vw,76px)!important;
+}
+.landing .lp-nav{
+  position:sticky!important;top:12px!important;z-index:100!important;
+  width:calc(100% - clamp(24px,5vw,72px))!important;
+  max-width:1480px!important;margin:12px auto 0!important;
+  min-height:68px;padding:10px clamp(16px,2.2vw,30px)!important;
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.58)!important;
+  color:#203D2A!important;
+  box-shadow:0 10px 34px rgba(37,69,42,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+  backdrop-filter:blur(24px) saturate(165%)!important;
+  transition:background .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.landing .lp-nav .brand-dark{color:#24452E!important}
+.landing .lp-nav .brand-dark .brand-sub{color:#718071!important}
+.landing .lp-nav-links{align-items:center;gap:clamp(14px,2vw,28px)}
+.landing .lp-nav-links a{
+  color:#526657!important;font-size:12px;font-weight:650;
+  text-decoration:none;transition:color .18s ease
+}
+.landing .lp-nav-links a:hover{color:#244F31!important}
+.landing .lp-account{display:flex;align-items:center;gap:9px}
+.landing .lp-nav .btn,.landing .lp-account .btn{
+  min-height:42px;padding:0 18px!important;border-radius:999px!important;
+  color:#F8FBF4!important;background:rgba(35,76,47,.94)!important;
+  border:1px solid rgba(35,76,47,.12)!important;
+  box-shadow:0 5px 14px rgba(35,76,47,.13)!important;
+  font-size:12px;font-weight:750
+}
+.landing .lp-nav .btn:hover,.landing .lp-account .btn:hover{background:#173D27!important;transform:translateY(-1px)}
+.landing .lp-nav a:focus-visible,.landing .lp-nav button:focus-visible{outline:2px solid #47784B!important;outline-offset:4px}
+@media(max-width:820px){
+ .landing .lp-nav{width:calc(100% - 24px)!important;top:8px!important;margin-top:8px!important;min-height:60px;padding:8px 13px!important;border-radius:18px!important;gap:10px}
+ .landing .lp-nav-links{gap:12px}
+ .landing .lp-nav-links a{font-size:10px}
+ .landing .lp-nav .btn,.landing .lp-account .btn{min-height:38px;padding:0 13px!important;font-size:10px}
+ .landing .lp-dark.lp-hero.itim-campaign{border-radius:0 0 26px 26px!important}
+}
+@media(max-width:600px){
+ .landing .lp-nav{width:calc(100% - 16px)!important;display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:8px}
+ .landing .lp-nav-links{order:3;width:100%;justify-content:space-between;overflow-x:auto;padding:3px 1px 1px;gap:15px}
+ .landing .lp-nav-links a{white-space:nowrap;font-size:10px}
+ .landing .lp-account{margin-left:auto}
+ .landing .lp-nav .btn,.landing .lp-account .btn{min-height:34px;padding:0 12px!important}
+ .landing .lp-dark.lp-hero.itim-campaign{padding-left:16px!important;padding-right:16px!important}
+}
+@media(prefers-reduced-motion:reduce){.landing .lp-nav,.landing .lp-nav-links a,.landing .lp-nav .btn{transition:none}}
+
+
+/* Floating navigation component */
+.landing .lp-nav{
+  position:sticky!important;top:14px!important;z-index:100!important;
+  display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,32px);
+  width:max-content!important;max-width:calc(100% - 40px)!important;
+  min-height:64px;padding:9px 22px!important;margin:14px auto 0!important;
+  border:1px solid rgba(255,255,255,.78)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.72)!important;
+  box-shadow:0 12px 38px rgba(37,69,42,.11),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(170%)!important;
+  backdrop-filter:blur(26px) saturate(170%)!important;
+}
+@media(max-width:820px){
+ .landing .lp-nav{top:8px!important;min-height:58px;padding:8px 16px!important;gap:14px}
+}
+@media(max-width:600px){
+ .landing .lp-nav{width:calc(100% - 24px)!important;max-width:none!important;flex-wrap:wrap;justify-content:space-between;row-gap:8px;border-radius:22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .landing .itim-art-orbit-two,.landing .itim-art-wave i{animation:none!important}
+ .landing .itim-demo-picker button,.landing .itim-primary-action,.landing .itim-secondary-action{transition:none}
+}

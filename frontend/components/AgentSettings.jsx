@@ -107,6 +107,15 @@ export default function AgentSettings() {
     }));
   }
 
+  function cancelChanges() {
+    if (!savedForm || saving) return;
+    setForm({ ...savedForm, tones: [...(savedForm.tones || [])] });
+    setAnswers(toAnswers(savedForm.instructions));
+    setToneDraft(null);
+    setError('');
+    setSaved(false);
+  }
+
   async function save(event) {
     event.preventDefault();
     if (saving) return;
@@ -179,60 +188,36 @@ export default function AgentSettings() {
                 )}
               </div>
 
-              {toneDraft ? (
-                <div className="tone-editor">
-                  <label className="input-group">ชื่อน้ำเสียง
-                    <input autoFocus maxLength={40} value={toneDraft.name} placeholder="เช่น ช่างคุย เป็นกันเอง" onChange={(e) => setToneDraft({ ...toneDraft, name: e.target.value })} />
-                  </label>
-                  <label className="input-group">อยากให้น้องไอติมพูดแบบไหน
-                    <textarea rows={3} maxLength={1200} value={toneDraft.text} placeholder="เช่น พูดเหมือนพนักงาน Call Centerที่รู้เรื่องหินดี ใจเย็น อธิบายง่าย เรียกลูกค้าว่าพี่"
-                      onChange={(e) => setToneDraft({ ...toneDraft, text: e.target.value })} />
-                  </label>
-                  <div className="tone-editor-actions">
-                    <button type="button" className="btn btn-outline btn-sm" onClick={() => setToneDraft(null)}>ยกเลิก</button>
-                    <button type="button" className="btn btn-dark btn-sm" disabled={!toneDraft.name.trim() || !toneDraft.text.trim()} onClick={saveTone}>
-                      {toneDraft.id ? 'บันทึกการแก้ไข' : 'เพิ่มและใช้น้ำเสียงนี้'}
-                    </button>
-                  </div>
+              {toneDraft && (
+                <div className="tone-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setToneDraft(null); }}>
+                  <section className="tone-modal" role="dialog" aria-modal="true" aria-labelledby="tone-modal-title">
+                    <div className="tone-modal-head">
+                      <div>
+                        <span className="section-label">CUSTOM VOICE</span>
+                        <h3 id="tone-modal-title">{toneDraft.id ? 'แก้ไขน้ำเสียง' : 'สร้างน้ำเสียงใหม่'}</h3>
+                        <p>กำหนดบุคลิกและวิธีพูดของน้องไอติมสำหรับร้านของคุณ</p>
+                      </div>
+                      <button type="button" className="icon-btn" aria-label="ปิดหน้าต่าง" onClick={() => setToneDraft(null)}><XIcon /></button>
+                    </div>
+                    <label className="input-group">ชื่อน้ำเสียง
+                      <input autoFocus maxLength={40} value={toneDraft.name} placeholder="เช่น ช่างคุย เป็นกันเอง" onChange={(e) => setToneDraft({ ...toneDraft, name: e.target.value })} />
+                    </label>
+                    <label className="input-group">อยากให้น้องไอติมพูดแบบไหน
+                      <textarea rows={5} maxLength={1200} value={toneDraft.text} placeholder="เช่น พูดเหมือนพนักงาน Call Center ใจเย็น อธิบายง่าย เรียกลูกค้าว่าพี่"
+                        onChange={(e) => setToneDraft({ ...toneDraft, text: e.target.value })} />
+                    </label>
+                    <div className="tone-editor-actions">
+                      <button type="button" className="btn btn-outline btn-sm" onClick={() => setToneDraft(null)}>ยกเลิก</button>
+                      <button type="button" className="btn btn-dark btn-sm" disabled={!toneDraft.name.trim() || !toneDraft.text.trim()} onClick={saveTone}>
+                        {toneDraft.id ? 'บันทึกการแก้ไข' : 'เพิ่มและใช้น้ำเสียงนี้'}
+                      </button>
+                    </div>
+                  </section>
                 </div>
-              ) : form.persona.trim() && (
-                <p className="tone-current"><span>น้องไอติมจะพูดว่า:</span> {form.persona}</p>
               )}
             </section>
 
-            <section className="card agent-section" aria-labelledby="notes-title">
-              <div className="agent-section-head">
-                <h2 id="notes-title">คำตอบสำเร็จรูป</h2>
-                <p>ลูกค้ามักถามเรื่องไหน ให้น้องไอติมตอบอย่างไร ใส่ทีละเรื่อง</p>
-              </div>
-              {answers.length > 0 && (
-                <ul className="answer-list">
-                  {answers.map((row) => {
-                    const template = ANSWER_TEMPLATES.find((item) => item.topic === row.topic.trim());
-                    return (
-                      <li key={row.id} className="answer-row">
-                        <label className="answer-topic">
-                          <span>ลูกค้าถามเรื่อง</span>
-                          <input value={row.topic} maxLength={60} placeholder="เช่น เวลาเปิดร้าน" onChange={(e) => changeAnswer(row.id, { topic: e.target.value })} />
-                        </label>
-                        <label className="answer-text">
-                          <span>ให้ตอบว่า</span>
-                          <textarea rows={2} maxLength={500} value={row.answer} placeholder={template?.hint || 'เขียนคำตอบสั้น ๆ'} onChange={(e) => changeAnswer(row.id, { answer: e.target.value })} />
-                        </label>
-                        <button type="button" className="icon-btn answer-remove" aria-label={`ลบคำตอบ ${row.topic || ''}`} onClick={() => removeAnswer(row.id)}><XIcon /></button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-              <div className="quick-lines" role="group" aria-label="เพิ่มเรื่องที่ลูกค้าถามบ่อย">
-                {ANSWER_TEMPLATES.filter((item) => !usedTopics.has(item.topic)).map((item) => (
-                  <button key={item.topic} type="button" className="pill" onClick={() => addAnswer(item.topic)}>+ {item.topic}</button>
-                ))}
-                <button type="button" className="pill pill-dark" onClick={() => addAnswer()}>+ เรื่องอื่น</button>
-              </div>
-              {answers.length === 0 && <p className="hint">ยังไม่มีคำตอบสำเร็จรูป แตะหัวข้อด้านบนเพื่อเริ่ม</p>}
-            </section>
+
           </div>
 
           <aside className="agent-side" aria-label="ตัวอย่างตอนรับสาย">
@@ -251,7 +236,10 @@ export default function AgentSettings() {
                   </div>
                 </div>
               ))}
-              <p className="hint">น้ำเสียง: {activeTone ? activeTone.name : form.persona.trim() ? 'ตามที่เขียนเอง' : 'ค่าตั้งต้นของน้องไอติม'}</p>
+              <div className="agent-preview-tone">
+                <span>น้ำเสียง: {activeTone ? activeTone.name : form.persona.trim() ? 'กำหนดเอง' : 'ค่าตั้งต้นของน้องไอติม'}</span>
+                {(activeTone?.example || form.persona.trim()) && <p>{activeTone?.example || form.persona}</p>}
+              </div>
             </div>
             <div className="card agent-always">
               <h2>น้องไอติมทำเสมอ</h2>
@@ -260,11 +248,62 @@ export default function AgentSettings() {
             </div>
           </aside>
 
-          <div className="agent-savebar">
+            <section className="card agent-section" aria-labelledby="notes-title">
+              <div className="agent-section-head">
+                <h2 id="notes-title">คำตอบสำเร็จรูป</h2>
+                <p>ลูกค้ามักถามเรื่องไหน ให้น้องไอติมตอบอย่างไร ใส่ทีละเรื่อง</p>
+              </div>
+              {answers.length > 0 ? (
+                <ul className="answer-list" aria-label="รายการคำตอบสำเร็จรูป">
+                  {answers.map((row, index) => {
+                    const template = ANSWER_TEMPLATES.find((item) => item.topic === row.topic.trim());
+                    return (
+                      <li key={row.id} className="answer-row">
+                        <span className="answer-index">{String(index + 1).padStart(2, '0')}</span>
+                        <label className="answer-topic">
+                          <span>เมื่อลูกค้าถามเรื่อง</span>
+                          <input value={row.topic} maxLength={60} placeholder="เช่น เวลาเปิดร้าน" onChange={(e) => changeAnswer(row.id, { topic: e.target.value })} />
+                        </label>
+                        <label className="answer-text">
+                          <span>น้องไอติมจะตอบว่า</span>
+                          <textarea rows={2} maxLength={500} value={row.answer} placeholder={template?.hint || 'เขียนคำตอบที่ต้องการให้ไอติมพูด'} onChange={(e) => changeAnswer(row.id, { answer: e.target.value })} />
+                        </label>
+                        <button type="button" className="icon-btn answer-remove" aria-label={`ลบคำตอบ ${row.topic || ''}`} onClick={() => removeAnswer(row.id)}><XIcon /></button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="answer-empty">
+                  <strong>ยังไม่มีคำตอบสำเร็จรูป</strong>
+                  <span>เริ่มจากเลือกหัวข้อแนะนำด้านล่าง หรือเพิ่มเรื่องที่ลูกค้าถามบ่อยของร้านคุณ</span>
+                </div>
+              )}
+              <div className="answer-builder">
+                <div className="answer-builder-head">
+                  <div>
+                    <strong>เพิ่มหัวข้อคำถาม</strong>
+                    <span>เลือกหัวข้อเพื่อสร้างช่องคำตอบให้อัตโนมัติ</span>
+                  </div>
+                  <span className="answer-total">{answers.length} รายการ</span>
+                </div>
+                <div className="quick-lines" role="group" aria-label="เพิ่มเรื่องที่ลูกค้าถามบ่อย">
+                  {ANSWER_TEMPLATES.filter((item) => !usedTopics.has(item.topic)).map((item) => (
+                    <button key={item.topic} type="button" className="pill" onClick={() => addAnswer(item.topic)}><span aria-hidden="true">＋</span>{item.topic}</button>
+                  ))}
+                  <button type="button" className="pill pill-dark" onClick={() => addAnswer()}><span aria-hidden="true">＋</span>เพิ่มหัวข้อเอง</button>
+                </div>
+              </div>
+            </section>
+
+          <div className={`agent-savebar${dirty ? " is-visible" : ""}`} aria-hidden={!dirty}>
             <span className="hint" role="status">
               {saved ? 'บันทึกแล้ว' : dirty ? 'มีการแก้ไขที่ยังไม่บันทึก' : 'ช่องที่เว้นว่าง น้องไอติมใช้ค่าตั้งต้น'}
             </span>
-            <button type="submit" className="btn btn-dark" disabled={saving || !dirty}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</button>
+            <div className="agent-savebar-actions">
+              <button type="button" className="btn btn-light agent-cancel-btn" onClick={cancelChanges} disabled={saving || !dirty}>ยกเลิก</button>
+              <button type="submit" className="btn btn-dark" disabled={saving || !dirty}>{saving ? 'กำลังบันทึก…' : 'บันทึก'}</button>
+            </div>
           </div>
         </form>
       ) : !error && <p className="muted" role="status">กำลังโหลดการตั้งค่า…</p>}

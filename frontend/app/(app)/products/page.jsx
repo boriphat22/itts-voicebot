@@ -8,20 +8,17 @@ import { mockProducts } from '@/lib/mock.js';
 import { useData } from '@/lib/store.jsx';
 import { bangkokDay } from '@/lib/format.js';
 
-const PRODUCTS_KEY = 'nong-hinon-demo-products';
-const CATEGORIES_KEY = 'nong-hinon-demo-product-categories';
+const PRODUCTS_KEY = 'nong-hinon-demo-products-itts-v2';
+const CATEGORIES_KEY = 'nong-hinon-demo-product-categories-itts-v2';
 const DEFAULT_PRODUCT = { name: '', category: '', description: '', questionText: '' };
 const STATUS_FILTERS = [['', 'ทั้งหมด'], ['enabled', 'เปิดใช้'], ['disabled', 'ปิดใช้']];
 const normalize = (value) => value.trim().normalize('NFC').toLocaleLowerCase('th');
 const sortThai = (a, b) => a.localeCompare(b, 'th');
 const OVERVIEW = '__overview__';
-// ชนิดหินที่ลูกค้าพูด ("แกรนิตดำ ขัดเงา") เทียบกับชื่อสินค้า ("แกรนิตดำ Absolute Black") ด้วยคำแรกของชื่อ
-const firstWord = (value) => normalize(value || '').split(/\s+/)[0].replace(/^หิน(?=.)/, '');
-function mentions(stoneType, productName) {
-  const said = normalize(stoneType || '').replace(/^หิน(?=.)/, '');
-  const name = normalize(productName || '');
-  if (!said || !name) return false;
-  return said.includes(name) || name.includes(said) || said.includes(firstWord(name)) || firstWord(said) === firstWord(name);
+function mentions(text, knowledgeName) {
+  const source = normalize(text || '');
+  const name = normalize(knowledgeName || '');
+  return Boolean(source && name && source.includes(name));
 }
 
 export default function ProductsPage() {
@@ -66,14 +63,13 @@ export default function ProductsPage() {
     (!status || item.enabled === (status === 'enabled'))
     && normalize(`${item.name} ${item.description}`).includes(normalize(query)),
   );
-  // สายเดือนนี้ที่ลูกค้าถามถึงสินค้าแต่ละชิ้น
+  // จำนวนสายเดือนนี้ที่มีการกล่าวถึงบริการหรือข้อมูลในคลังความรู้
   const month = bangkokDay().slice(0, 7);
-  const monthStones = calls
-    .filter((call) => call.enquiry?.stone_type && call.started_at && bangkokDay(Date.parse(call.started_at)).startsWith(month))
-    .map((call) => call.enquiry.stone_type);
-  const askedFor = (item) => monthStones.filter((stone) => mentions(stone, item.name)).length;
-  const askedInCategory = (name) => monthStones.filter((stone) => inCategory(name).some((item) => mentions(stone, item.name))).length;
-  const askedTotal = monthStones.filter((stone) => (products ?? []).some((item) => mentions(stone, item.name))).length;
+  const monthCalls = calls.filter((call) => call.started_at && bangkokDay(Date.parse(call.started_at)).startsWith(month));
+  const callText = (call) => [call.topic, call.summary, ...(call.transcript ?? []).map((line) => line.text)].filter(Boolean).join(' ');
+  const askedFor = (item) => monthCalls.filter((call) => mentions(callText(call), item.name)).length;
+  const askedInCategory = (name) => monthCalls.filter((call) => inCategory(name).some((item) => mentions(callText(call), item.name))).length;
+  const askedTotal = monthCalls.filter((call) => (products ?? []).some((item) => mentions(callText(call), item.name))).length;
   const onSale = (products ?? []).filter((item) => item.enabled).length;
 
   function switchTab(next) {
@@ -127,7 +123,7 @@ export default function ProductsPage() {
     try {
       const next = isDemoMode ? { ...item, enabled } : await staffRequest(`/api/products/${item.id}`, { method: 'PATCH', body: { enabled } });
       replaceProduct(next);
-      setNotice(enabled ? `เปิดใช้ ${item.name} แล้ว บอทแนะนำได้` : `ปิดใช้ ${item.name} แล้ว บอทจะไม่แนะนำ`);
+      setNotice(enabled ? `เปิดใช้ ${item.name} แล้ว ไอติมนำไปใช้ตอบได้` : `ปิดใช้ ${item.name} แล้ว ไอติมจะไม่นำไปใช้ตอบ`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -191,7 +187,7 @@ export default function ProductsPage() {
     setError('');
     try {
       const name = (draft.name || '').trim();
-      if (!name) throw new Error(draft.kind === 'category' ? 'กรุณากรอกชื่อหมวดหมู่' : 'กรุณากรอกชื่อสินค้า');
+      if (!name) throw new Error(draft.kind === 'category' ? 'กรุณากรอกชื่อหมวดหมู่' : 'กรุณากรอกชื่อข้อมูล');
       if (draft.kind === 'category') await saveCategory(name);
       else await saveProduct(name);
       if (draft.back) setDraft({ kind: 'manage' });
@@ -205,23 +201,24 @@ export default function ProductsPage() {
 
   const modalTitle = draft?.kind === 'category'
     ? (draft.from ? 'เปลี่ยนชื่อหมวดหมู่' : 'เพิ่มหมวดหมู่')
-    : (draft?.id ? 'แก้ไขสินค้า' : 'เพิ่มสินค้า');
+    : (draft?.id ? 'แก้ไขข้อมูล' : 'เพิ่มข้อมูล');
   const questionCount = draft?.kind === 'product' ? draft.questionText.split(/\r?\n/).filter((line) => line.trim()).length : 0;
 
   return (
-    <main className="main">
+    <main className="main products-page">
       <header className="page-header">
         <div className="page-title">
-          <h1>ข้อมูลที่บอทตอบ</h1>
-          <p className="muted">ราคาน้ำมัน แต้มสะสม และเอกสารที่น้องไอติมใช้ตอบลูกค้า รายการที่ปิดไว้ บอทจะไม่ใช้ตอบ</p>
+          <span className="products-eyebrow">ITTS KNOWLEDGE HUB</span>
+          <h1>คลังความรู้ของน้องไอติม</h1>
+          <p className="muted">จัดการข้อมูลบริการ ITTS รายละเอียดโซลูชัน และคำถามที่น้องไอติมใช้ให้ข้อมูลลูกค้า รายการที่ปิดไว้จะไม่ถูกนำไปใช้ตอบ</p>
         </div>
         <div className="catalog-actions">
           <button className="btn btn-outline" type="button" disabled={!products || Boolean(pending)} onClick={() => { setNotice(''); setError(''); setDraft({ kind: 'manage' }); }}>จัดการหมวดหมู่</button>
-          <button className="btn btn-dark" type="button" disabled={!products || Boolean(pending)} onClick={() => open()}>+ เพิ่มรายการ</button>
+          <button className="btn btn-dark" type="button" disabled={!products || Boolean(pending)} onClick={() => open()}>+ เพิ่มข้อมูล</button>
         </div>
       </header>
 
-      <nav className="catalog-tabs" role="tablist" aria-label="หมวดหมู่สินค้า">
+      <nav className="catalog-tabs" role="tablist" aria-label="หมวดหมู่คลังความรู้">
         <button type="button" role="tab" aria-selected={inOverview} className={'catalog-tab' + (inOverview ? ' active' : '')} onClick={() => switchTab(OVERVIEW)}>ทั้งหมด<span className="catalog-tab-count">{products?.length ?? 0}</span></button>
         {categories.map((name) => {
           const active = normalize(tab) === normalize(name);
@@ -239,20 +236,20 @@ export default function ProductsPage() {
       {products && (
         <>
           <div className="catalog-stats">
-            <div className="card catalog-stat"><span>สินค้า</span><strong>{scope.length}</strong><small>{inOverview ? `ใน ${categories.length} หมวดหมู่` : 'ในหมวดนี้'}</small></div>
-            <div className="card catalog-stat"><span>เปิดใช้</span><strong>{statusCount('enabled')}</strong><small>{scope.length ? `${Math.round((statusCount('enabled') / scope.length) * 100)}% บอทแนะนำได้` : 'ยังไม่มีสินค้า'}</small></div>
+            <div className="card catalog-stat"><span>ข้อมูลทั้งหมด</span><strong>{scope.length}</strong><small>{inOverview ? `ใน ${categories.length} หมวดหมู่` : 'ในหมวดนี้'}</small></div>
+            <div className="card catalog-stat"><span>เปิดใช้</span><strong>{statusCount('enabled')}</strong><small>{scope.length ? `${Math.round((statusCount('enabled') / scope.length) * 100)}% บอทแนะนำได้` : 'ยังไม่มีข้อมูล'}</small></div>
             <div className="card catalog-stat"><span>ปิดใช้</span><strong>{statusCount('disabled')}</strong><small>บอทจะไม่แนะนำ</small></div>
-            <div className="card catalog-stat"><span>ลูกค้าถามถึง เดือนนี้</span><strong>{inOverview ? askedTotal : askedInCategory(activeCategory)}</strong><small>นับจากชนิดหินที่ลูกค้าแจ้งในสาย</small></div>
+            <div className="card catalog-stat"><span>ถูกกล่าวถึงในสายเดือนนี้</span><strong>{inOverview ? askedTotal : askedInCategory(activeCategory)}</strong><small>นับจากหัวข้อและบทสนทนาที่ตรงกับชื่อข้อมูล</small></div>
           </div>
         </>
       )}
 
       {products && (
-        <section className="card catalog-card" aria-label="รายการสินค้า">
+        <section className="card catalog-card" aria-label="คลังความรู้และบริการ ITTS">
           <div className="catalog-toolbar">
             <label className="search catalog-search">
               <SearchIcon />
-              <input type="search" aria-label="ค้นหาสินค้า" placeholder={inOverview ? 'ค้นหาสินค้าทุกหมวด' : `ค้นหาใน${activeCategory}`} value={query} onChange={(e) => setQuery(e.target.value)} />
+              <input type="search" aria-label="ค้นหาข้อมูล" placeholder={inOverview ? 'ค้นหาบริการหรือข้อมูลทุกหมวด' : `ค้นหาใน${activeCategory}`} value={query} onChange={(e) => setQuery(e.target.value)} />
             </label>
             <div className="pills" role="group" aria-label="กรองตามสถานะ">
               {STATUS_FILTERS.map(([key, label]) => (
@@ -278,7 +275,7 @@ export default function ProductsPage() {
                       {item.description && <p className="product-description">{item.description}</p>}
                       <span className="product-meta">
                         <span className={questions ? 'has' : ''}>{questions ? `บอทถามต่อ ${questions} ข้อ` : 'ยังไม่มีคำถามต่อ'}</span>
-                        <span>ลูกค้าถามถึง {asked} สายเดือนนี้</span>
+                        <span>กล่าวถึงใน {asked} สายเดือนนี้</span>
                       </span>
                     </button>
                     <label className="product-toggle">
@@ -295,10 +292,10 @@ export default function ProductsPage() {
             </ul>
           ) : (
             <div className="catalog-empty">
-              <p>{scope.length ? 'ไม่พบสินค้าตามตัวกรองนี้' : 'หมวดนี้ยังไม่มีสินค้า'}</p>
+              <p>{scope.length ? 'ไม่พบข้อมูลตามตัวกรองนี้' : 'หมวดนี้ยังไม่มีข้อมูล'}</p>
               {scope.length
                 ? <button type="button" className="link-btn" onClick={() => { setQuery(''); setStatus(''); }}>ล้างตัวกรอง</button>
-                : <button type="button" className="btn btn-dark btn-sm" onClick={() => open()}>+ เพิ่มรายการในหมวดนี้</button>}
+                : <button type="button" className="btn btn-dark btn-sm" onClick={() => open()}>+ เพิ่มข้อมูลในหมวดนี้</button>}
             </div>
           )}
         </section>
@@ -308,7 +305,7 @@ export default function ProductsPage() {
       {!products && !error && (
         <section className="card catalog-card" aria-busy="true">
           {[0, 1, 2, 3].map((i) => <div key={i} className="product-skeleton" />)}
-          <span className="sr-only" role="status">กำลังโหลดสินค้า…</span>
+          <span className="sr-only" role="status">กำลังโหลดคลังความรู้…</span>
         </section>
       )}
 
@@ -324,7 +321,7 @@ export default function ProductsPage() {
           {categories.length ? (
               <div className="scroll-x">
                 <table className="table category-table">
-                  <thead><tr><th scope="col">หมวดหมู่</th><th scope="col">สินค้า</th><th scope="col">เปิดใช้</th><th scope="col" className="col-rate">สัดส่วนเปิดใช้</th><th scope="col">ลูกค้าถามถึง</th><th scope="col"><span className="sr-only">จัดการ</span></th></tr></thead>
+                  <thead><tr><th scope="col">หมวดหมู่</th><th scope="col">ข้อมูล</th><th scope="col">เปิดใช้</th><th scope="col" className="col-rate">สัดส่วนเปิดใช้</th><th scope="col">กล่าวถึงในสาย</th><th scope="col"><span className="sr-only">จัดการ</span></th></tr></thead>
                   <tbody>{categories.map((name) => {
                     const items = inCategory(name);
                     const on = items.filter((item) => item.enabled).length;
@@ -339,7 +336,7 @@ export default function ProductsPage() {
                         <td className="category-actions">
                           <button type="button" className="btn btn-outline btn-sm" disabled={Boolean(pending)} onClick={() => openCategory(name)}>เปลี่ยนชื่อ</button>
                           <button type="button" className="btn btn-outline btn-sm btn-danger-soft" disabled={Boolean(pending) || items.length > 0}
-                            title={items.length ? 'ย้ายสินค้าออกจากหมวดนี้ก่อน จึงจะลบได้' : undefined} onClick={() => removeCategory(name)}>ลบ</button>
+                            title={items.length ? 'ย้ายข้อมูลออกจากหมวดนี้ก่อน จึงจะลบได้' : undefined} onClick={() => removeCategory(name)}>ลบ</button>
                         </td>
                       </tr>
                     );
@@ -352,7 +349,7 @@ export default function ProductsPage() {
                 <button type="button" className="btn btn-dark btn-sm" onClick={() => openCategory()}>+ เพิ่มหมวดหมู่แรก</button>
               </div>
             )}
-            <p className="hint">ลบได้เฉพาะหมวดที่ไม่มีสินค้า · เปลี่ยนชื่อแล้วสินค้าในหมวดย้ายตามให้อัตโนมัติ</p>
+            <p className="hint">ลบได้เฉพาะหมวดที่ไม่มีข้อมูล · เปลี่ยนชื่อแล้วข้อมูลในหมวดย้ายตามให้อัตโนมัติ</p>
             <div className="modal-actions">
               <button type="button" className="btn btn-outline" onClick={close}>ปิด</button>
               <button type="button" className="btn btn-dark" disabled={Boolean(pending)} onClick={() => openCategory()}>+ เพิ่มหมวดหมู่</button>
@@ -369,12 +366,12 @@ export default function ProductsPage() {
               <h2 id="product-form-title">{modalTitle}</h2>
               <button type="button" className="icon-btn" aria-label="ปิด" disabled={Boolean(pending)} onClick={close}><XIcon /></button>
             </div>
-            <label className="input-group">{draft.kind === 'category' ? 'ชื่อหมวดหมู่' : 'ชื่อสินค้า'}
+            <label className="input-group">{draft.kind === 'category' ? 'ชื่อหมวดหมู่' : 'ชื่อข้อมูล / บริการ'}
               <input required autoFocus maxLength={draft.kind === 'category' ? 80 : 120} value={draft.name}
-                placeholder={draft.kind === 'category' ? 'เช่น ราคาน้ำมันวันนี้' : 'เช่น แก๊สโซฮอล์ 95'} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+                placeholder={draft.kind === 'category' ? 'เช่น โซลูชัน ITTS' : 'เช่น Cloud Contact Center'} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             </label>
             {draft.kind === 'category' && draft.from && inCategory(draft.from).length > 0 && (
-              <p className="hint">สินค้า {inCategory(draft.from).length} ชิ้นในหมวดนี้จะย้ายไปชื่อใหม่ด้วย</p>
+              <p className="hint">ข้อมูล {inCategory(draft.from).length} รายการในหมวดนี้จะย้ายไปชื่อใหม่ด้วย</p>
             )}
             {draft.kind === 'product' && (
               <>
@@ -389,9 +386,9 @@ export default function ProductsPage() {
                     onChange={(e) => setDraft({ ...draft, description: e.target.value })} />
                 </label>
                 <label className="input-group">
-                  <span className="label-row">คำถามที่บอทถามต่อเมื่อลูกค้าสนใจสินค้านี้<span className="hint">{questionCount}/8 ข้อ</span></span>
+                  <span className="label-row">คำถามที่ไอติมใช้ถามต่อเมื่อลูกค้าสนใจบริการนี้<span className="hint">{questionCount}/8 ข้อ</span></span>
                   <textarea rows={4} maxLength={1607} value={draft.questionText} aria-describedby="product-questions-hint"
-                    placeholder={'หน้างานเตรียมพื้นที่ไว้แล้วหรือยังคะ\nต้องการรับสินค้าภายในวันไหนคะ'} onChange={(e) => setDraft({ ...draft, questionText: e.target.value })} />
+                    placeholder={'ต้องการใช้งานกับทีมงานกี่คนคะ\nมีระบบเดิมที่ต้องการเชื่อมต่อไหมคะ'} onChange={(e) => setDraft({ ...draft, questionText: e.target.value })} />
                   <span id="product-questions-hint" className="hint">บรรทัดละ 1 ข้อ บอทถามทีละข้อ และข้ามข้อที่ลูกค้าตอบไปแล้ว</span>
                 </label>
               </>

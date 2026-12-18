@@ -8,7 +8,7 @@ import { CustomerTag, StageBadge, StageTracker, StatCard, UsageRing } from '@/co
 import { BrandMark, Veins } from '@/components/Brand.jsx';
 import {
   AlertIcon, CheckIcon, ClockIcon, CopyIcon, DownloadIcon, KanbanIcon, PhoneIcon,
-  RefreshIcon, SearchIcon, UserCheckIcon, UserPlusIcon, XIcon,
+  RefreshIcon, SearchIcon, UserCheckIcon, UserPlusIcon, UsersIcon, XIcon,
 } from '@/components/Icons.jsx';
 import { formatPhone } from '@/lib/phone.js';
 import {
@@ -17,6 +17,7 @@ import {
   bangkokDay,
 } from '@/lib/format.js';
 import { useWorkspacePrefs } from '@/lib/workspace.js';
+import { isDemoMode } from '@/lib/supabase.js';
 
 const FILTERS = [
   ['all', 'ทั้งหมด'],
@@ -33,10 +34,10 @@ const STAGE_TEXT = {
 const toMin = (hhmm) => { const [h, m] = String(hhmm || '0:0').split(':').map(Number); return h * 60 + (m || 0); };
 
 const BUCKETS = [
-  { key: 'office', label: 'ในเวลาทำการ', color: '#D1C2BA' },
-  { key: 'lunch', label: 'พักเที่ยง (12:00–13:00)', color: '#E4BC67' },
-  { key: 'after', label: 'ก่อนเปิด / หลังเลิกงาน', color: '#BF9338' },
-  { key: 'holiday', label: 'วันหยุด', color: '#845D12' },
+  { key: 'office', label: 'ในเวลาทำการ', color: '#BAD1BD' },
+  { key: 'lunch', label: 'พักเที่ยง (12:00–13:00)', color: '#7BD086' },
+  { key: 'after', label: 'ก่อนเปิด / หลังเลิกงาน', color: '#40B750' },
+  { key: 'holiday', label: 'วันหยุด', color: '#276F31' },
 ];
 
 function bucketOf(iso, schedule) {
@@ -108,11 +109,12 @@ function greetingLine(name) {
 }
 
 export default function Dashboard() {
-  const { calls, customers, loading, error, retryPush } = useData();
+  const { calls, customers, loading, error, retryPush, reload } = useData();
   const { user } = useAuth();
   const [selectedId, setSelectedId] = useState(null);
   const [range, setRange] = useState('today');
   const [filter, setFilter] = useState('all');
+  const [hoursFilter, setHoursFilter] = useState('all');
   const [query, setQuery] = useState('');
   const prefs = useWorkspacePrefs();
   const schedule = prefs?.schedule ?? DEFAULT_SCHEDULE;
@@ -135,18 +137,23 @@ export default function Dashboard() {
     });
   }, [base, query, customerById]);
 
-  const counts = useMemo(() => ({
-    all: searched.length,
-    new: searched.filter((c) => c.customer_type === 'new').length,
-    existing: searched.filter((c) => c.customer_type === 'existing').length,
-    failed: searched.filter(needsFollowUp).length,
-  }), [searched]);
+  const hoursFiltered = useMemo(() => hoursFilter === 'all'
+    ? searched
+    : searched.filter((call) => bucketOf(call.started_at, schedule) === hoursFilter),
+  [searched, hoursFilter, schedule]);
 
-  const list = useMemo(() => searched.filter((c) => {
+  const counts = useMemo(() => ({
+    all: hoursFiltered.length,
+    new: hoursFiltered.filter((c) => c.customer_type === 'new').length,
+    existing: hoursFiltered.filter((c) => c.customer_type === 'existing').length,
+    failed: hoursFiltered.filter(needsFollowUp).length,
+  }), [hoursFiltered]);
+
+  const list = useMemo(() => hoursFiltered.filter((c) => {
     if (filter === 'failed') return needsFollowUp(c);
     if (filter === 'all') return true;
     return c.customer_type === filter;
-  }), [searched, filter]);
+  }), [hoursFiltered, filter]);
 
   const stats = useMemo(() => {
     const totalSec = todayCalls.reduce((s, c) => s + durationSec(c), 0);
@@ -189,14 +196,17 @@ export default function Dashboard() {
   const selected = calls.find((c) => c.id === selectedId) || null;
 
   return (
-    <main className="main">
+    <main className="main dashboard-main">
       <header className="page-header">
         <div className="page-title">
           <span className="eyebrow">{formatLongToday()}</span>
           <h1>{greetingLine(displayName(user))}</h1>
         </div>
-        <div className="actions">
-          <Link href="/pipeline" className="btn btn-outline"><KanbanIcon />ดูสถานะงาน</Link>
+        <div className="actions dashboard-header-actions">
+          <button type="button" className="btn btn-outline dashboard-refresh" onClick={() => reload()} disabled={loading || isDemoMode} title={isDemoMode ? "ข้อมูลตัวอย่างไม่ต้องรีเฟรชจากเซิร์ฟเวอร์" : "ดึงข้อมูลล่าสุดจากระบบ"}>
+            <RefreshIcon />{loading ? 'กำลังอัปเดต…' : isDemoMode ? 'ข้อมูลตัวอย่าง' : 'รีเฟรชข้อมูล'}
+          </button>
+          <Link href="/pipeline" className="btn btn-matcha"><KanbanIcon />ดูสถานะงาน</Link>
         </div>
       </header>
 
@@ -209,13 +219,13 @@ export default function Dashboard() {
         </div>
       )}
 
-      <section className="hero-banner" aria-label="สถานะน้องไอติม">
-        <Veins opacity={0.09} />
+      <section className="hero-banner itts-matcha-flow" aria-label="สถานะน้องไอติม">
         <div className="hero-left">
           <span className="hero-bot"><BrandMark size={56} /></span>
           <div className="hero-copy">
-            <span className="live">น้องไอติมพร้อมรับสาย</span>
-            <h2>วันนี้รับสายไปแล้ว {stats.total} สาย</h2>
+            <span className="live">น้องไอติม · AI Voice Assistant</span>
+            <h2>ผู้ช่วยสื่อสารธุรกิจของคุณ</h2>
+            <p className="dashboard-hero-caption">วันนี้น้องไอติมรับสายแล้ว <strong>{stats.total} สาย</strong> พร้อมสรุปผลและส่งข้อมูลให้ทีมแบบเรียลไทม์</p>
             <p>
               ส่งผลแล้ว <strong>{stats.sent} สาย</strong>
               {stats.working > 0 && <> · กำลังประมวลผล <strong>{stats.working} สาย</strong></>}
@@ -227,9 +237,13 @@ export default function Dashboard() {
           <UsageRing used={stats.monthMin} total={MONTHLY_MINUTES} />
           <div className="usage-text">
             <span className="label">นาทีคงเหลือเดือนนี้</span>
-            <span className="value">{stats.left} <small>นาที</small></span>
+            <span className="value">{stats.left.toLocaleString('th-TH')} <small>นาที</small></span>
             <span className="label">ใช้ไป {stats.monthMin.toLocaleString('th-TH')} จาก {MONTHLY_MINUTES.toLocaleString('th-TH')} นาที</span>
           </div>
+        </div>
+        <div className="dashboard-hero-links">
+          <Link href="/ai-agent">ตั้งค่าน้องไอติม <span aria-hidden="true">↗</span></Link>
+          <Link href="/customers">จัดการรายชื่อลูกค้า <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
@@ -238,22 +252,30 @@ export default function Dashboard() {
         <StatCard label="ลูกค้าใหม่" value={stats.newCount} tone="new" sub="เบอร์ที่ไม่อยู่ในรายชื่อ" icon={<UserPlusIcon />} />
         <StatCard label="ลูกค้าเก่า" value={stats.oldCount} tone="old" sub="จำได้จากเบอร์โทร" icon={<UserCheckIcon />} />
         <StatCard label="ส่งไม่สำเร็จ" value={stats.failed} tone="fail" sub="ดูสาเหตุได้ที่สถานะงาน" icon={<AlertIcon />} />
+        <StatCard label="ลูกค้าในระบบ" value={customers.length.toLocaleString('th-TH')} sub="รายชื่อในฐานข้อมูล CRM" icon={<UsersIcon />} />
       </section>
 
-      <HoursCard hours={hours} />
-
-      {!loading && <Insights calls={calls} />}
+      <section className="dashboard-analytics" aria-label="วิเคราะห์การรับสาย">
+        <div className="dashboard-analytics-intro">
+          <div><span className="section-label">CALL ANALYTICS</span><h2>ภาพรวมการให้บริการ</h2></div>
+          <p>ติดตามช่วงเวลาที่ลูกค้าโทรเข้าและแนวโน้มจำนวนสายย้อนหลัง</p>
+        </div>
+        <div className="dashboard-analytics-grid">
+          <HoursCard hours={hours} selected={hoursFilter} onSelect={setHoursFilter} />
+          {!loading && <Insights calls={calls} />}
+        </div>
+      </section>
 
       <div>
-        <section className="card call-list" aria-label="รายการสาย">
+        <section className="card call-list dashboard-call-list" aria-label="รายการสาย">
           <div className="card-head">
-            <h2>รายการสาย</h2>
+            <div><span className="section-label">CALL HISTORY</span><h2>ประวัติการติดต่อ</h2><p className="dashboard-section-sub">ค้นหา ตรวจสอบ และส่งออกข้อมูลการสนทนากับลูกค้า</p></div>
             <div className="pills" role="group" aria-label="ช่วงเวลา">
               <button type="button" className={'pill' + (range === 'today' ? ' active' : '')} aria-pressed={range === 'today'} onClick={() => setRange('today')}>วันนี้</button>
               <button type="button" className={'pill' + (range === 'month' ? ' active' : '')} aria-pressed={range === 'month'} onClick={() => setRange('month')}>ทั้งหมด</button>
             </div>
           </div>
-          <div className="toolbar">
+          <div className="toolbar call-search-toolbar">
             <label className="search" style={{ maxWidth: 'none' }}>
               <SearchIcon />
               <span className="sr-only">ค้นหาสาย</span>
@@ -268,7 +290,11 @@ export default function Dashboard() {
               <DownloadIcon />ดาวน์โหลดประวัติสาย (CSV)
             </button>
           </div>
-          <div className="toolbar">
+          <div className="toolbar call-filter-toolbar">
+            <div className="call-filter-heading">
+              <strong>กรองตามสถานะ</strong>
+              <span>เลือกหมวดหมู่เพื่อดูประวัติที่ต้องการ</span>
+            </div>
             <div className="pills" role="group" aria-label="ตัวกรอง">
               {FILTERS.map(([key, label]) => (
                 <button key={key} type="button" className={'pill' + (filter === key ? ' active' : '')} aria-pressed={filter === key} onClick={() => setFilter(key)}>
@@ -345,7 +371,7 @@ function Insights({ calls }) {
 
   return (
     <section className="insights" aria-label="ภาพรวมเดือนนี้">
-      <div className="card insight-card">
+      <div className="card insight-card dashboard-week-card">
         <div className="insight-head"><h3>สาย 7 วันล่าสุด</h3><span className="hint">{week} สาย</span></div>
         <div className="week-bars" role="img" aria-label={days.map((day) => `${day.label} ${day.count} สาย`).join(', ')}>
           {days.map((day) => (
@@ -362,27 +388,67 @@ function Insights({ calls }) {
   );
 }
 
-function HoursCard({ hours }) {
+function HoursCard({ hours, selected, onSelect }) {
   const pct = hours.total ? Math.round((hours.outside / hours.total) * 100) : 0;
+  const radius = 66;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+  const segments = BUCKETS.map((bucket) => {
+    const value = hours.total ? hours.count[bucket.key] / hours.total : 0;
+    const segment = { ...bucket, value, length: circumference * value, offset };
+    offset += segment.length;
+    return segment;
+  });
+  const selectedLabel = selected === 'all' ? 'ทุกช่วงเวลา' : BUCKETS.find((bucket) => bucket.key === selected)?.label;
+
   return (
-    <section className="card" aria-labelledby="hours-title" style={{ padding: '20px 22px', display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
-      <div style={{ flex: '1 1 260px', display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
-        <span className="section-label">ช่วงเวลาที่ลูกค้าโทรเข้า</span>
-        <h2 id="hours-title" style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.45 }}>
-          {hours.outside} จาก {hours.total} สาย ({pct}%) โทรเข้ามานอกเวลาทำการ
-        </h2>
-        <p className="hint">ช่วงที่พนักงานอาจไม่ได้อยู่ประจำโทรศัพท์ น้องไอติมรับแทนและบันทึกผลให้ทุกสาย · เวลาทำการตามหน้าตั้งค่า</p>
-      </div>
-      <div role="img" aria-label={BUCKETS.map((b) => `${b.label} ${hours.count[b.key]} สาย`).join(', ')} style={{ flex: '2 1 380px', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-        {BUCKETS.map((b) => (
-          <div key={b.key} style={{ display: 'grid', gridTemplateColumns: 'minmax(120px, 170px) minmax(0, 1fr) 48px', alignItems: 'center', gap: 12, fontSize: 13 }}>
-            <span style={{ color: 'var(--ink-2)' }}>{b.label}</span>
-            <span style={{ height: 14, borderRadius: 999, background: 'var(--surface-2)', overflow: 'hidden', border: '1px solid var(--line-soft)' }}>
-              <span style={{ display: 'block', height: '100%', width: `${(hours.count[b.key] / hours.max) * 100}%`, background: b.color, borderRadius: 999 }} />
-            </span>
-            <span style={{ fontWeight: 600, textAlign: 'right' }}>{hours.count[b.key]} สาย</span>
+    <section className="card dashboard-hours-card" aria-labelledby="hours-title">
+      <div className="hours-chart-layout">
+        <div className="hours-donut-wrap">
+          <svg className="hours-donut" viewBox="0 0 168 168" role="group" aria-label={BUCKETS.map((b) => `${b.label} ${hours.count[b.key]} สาย`).join(', ')}>
+            <circle cx="84" cy="84" r={radius} fill="none" stroke="#E8F0E5" strokeWidth="18" />
+            {segments.map((segment) => (
+              <circle
+                key={segment.key}
+                className={'hours-donut-segment' + (selected === segment.key ? ' selected' : '') + (selected !== 'all' && selected !== segment.key ? ' muted' : '')}
+                cx="84" cy="84" r={radius} fill="none" stroke={segment.color} strokeWidth={selected === segment.key ? 22 : 18}
+                strokeDasharray={`${segment.length} ${circumference - segment.length}`}
+                strokeDashoffset={-segment.offset}
+                transform="rotate(-90 84 84)"
+                tabIndex={0}
+                role="button"
+                aria-label={`กรอง ${segment.label} ${hours.count[segment.key]} สาย`}
+                aria-pressed={selected === segment.key}
+                onClick={() => onSelect(selected === segment.key ? 'all' : segment.key)}
+                onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(selected === segment.key ? 'all' : segment.key); } }}
+              />
+            ))}
+            <text x="84" y="76" textAnchor="middle" dominantBaseline="middle" className="hours-donut-value">{hours.total}</text>
+            <text x="84" y="96" textAnchor="middle" dominantBaseline="middle" className="hours-donut-caption">สายทั้งหมด</text>
+          </svg>
+          <div className="hours-donut-center-note">{selectedLabel}</div>
+        </div>
+        <div className="hours-chart-details">
+          <div className="hours-card-heading">
+            <span className="section-label">CALL TIME ANALYSIS</span>
+            <h2 id="hours-title">ช่วงเวลาที่ลูกค้าโทรเข้า</h2>
+            <p>เลือกส่วนของกราฟเพื่อกรองประวัติการโทรด้านล่าง</p>
           </div>
-        ))}
+          <div className="hours-outside-summary">
+            <span>นอกเวลาทำการ</span>
+            <strong>{hours.outside} จาก {hours.total} สาย <em>({pct}%)</em></strong>
+          </div>
+          <div className="hours-chart-legend" role="group" aria-label="กรองตามช่วงเวลาที่โทรเข้า">
+            <button type="button" className={'hours-legend-item' + (selected === 'all' ? ' active' : '')} aria-pressed={selected === 'all'} onClick={() => onSelect('all')}>
+              <span className="hours-legend-dot all" /><span>ทุกช่วงเวลา</span><strong>{hours.total}</strong>
+            </button>
+            {segments.map((segment) => (
+              <button key={segment.key} type="button" className={'hours-legend-item' + (selected === segment.key ? ' active' : '')} aria-pressed={selected === segment.key} onClick={() => onSelect(selected === segment.key ? 'all' : segment.key)}>
+                <span className="hours-legend-dot" style={{ background: segment.color }} /><span>{segment.label}</span><strong>{hours.count[segment.key]}</strong>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -426,7 +492,7 @@ function CallDetail({ call, customer, onRetry, onClose }) {
     <div className={'modal-backdrop' + (closing ? ' closing' : '')} onClick={close}>
     <section className="modal card detail detail-modal" role="dialog" aria-modal="true" aria-labelledby="call-detail-title" onClick={(e) => e.stopPropagation()}>
       <header className="detail-hero">
-        <Veins color="#A68A7A" opacity={0.35} />
+        <Veins color="#7AA680" opacity={0.35} />
         <div className="detail-title">
           <div className="detail-title-row">
             <h2 id="call-detail-title">{callerName(call, customer)}</h2>
@@ -529,13 +595,13 @@ function CallDetail({ call, customer, onRetry, onClose }) {
   );
 }
 
-// ป้ายสีทอง: บอทไม่แจ้งราคาในสาย ส่งต่อให้ฝ่ายขายทำใบเสนอราคา
+// ป้ายแจ้งเตือน: บอทไม่แจ้งราคาในสาย ส่งต่อให้ฝ่ายขายทำใบเสนอราคา
 function PriceGuardBadge() {
   return (
     <span
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 2, padding: '3px 10px', borderRadius: 999,
-        background: 'var(--gold-soft)', color: 'var(--gold-ink)', border: '1px solid #EAD3A2', fontSize: 12, fontWeight: 600,
+        background: 'var(--matcha-soft)', color: 'var(--matcha-ink)', border: '1px solid #ABE1B2', fontSize: 12, fontWeight: 600,
       }}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

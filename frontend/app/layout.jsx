@@ -1,4 +1,4 @@
-import './globals.css';
+import '../styles/app.css';
 import Providers from './providers.jsx';
 
 export const metadata = {

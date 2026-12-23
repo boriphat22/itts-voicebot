@@ -24,6 +24,16 @@ export const MCP_TOOLS = [
     inputSchema: { type: 'object', properties: { member_id: { type: 'string' } }, required: ['member_id'] },
   },
   {
+    name: 'get_fuel_price',
+    annotations: { readOnlyHint: true },
+    description: 'ดึงราคาน้ำมันวันนี้ของชนิดที่ลูกค้าถาม 1 ชนิดต่อครั้ง เรียกทุกครั้งที่ลูกค้าถามราคา แล้วพูดราคาตาม price ที่ได้เท่านั้น ห้ามใช้ราคาจากความจำ ถ้าลูกค้าถามหลายชนิด ให้เรียกทีละชนิด',
+    inputSchema: {
+      type: 'object',
+      properties: { fuel: { type: 'string', description: 'ชนิดน้ำมันตามที่ลูกค้าพูด เช่น 95, แก๊สโซฮอล์ 91, E20, ดีเซล B7, ดีเซลพรีเมียม' } },
+      required: ['fuel'],
+    },
+  },
+  {
     name: 'request_email',
     description: 'บันทึกคำขอให้ส่งข้อมูลเพิ่มเติมทางอีเมล เรียกหลังทวนอีเมลทีละตัวและลูกค้ายืนยันแล้วเท่านั้น topic คือเรื่องที่ลูกค้าขอ เช่น โปรโมชันสมาชิก',
     inputSchema: {
@@ -53,11 +63,55 @@ async function startCall(repo, rawPhone) {
     profile: botProfile(profile),
     member: memberView(caller?.customer),
     last_call: last ? { started_at: last.started_at, topic: last.topic ?? null, summary: brief(last.summary, 300) } : null,
-    info: items.filter(({ enabled }) => enabled).slice(0, 80).map(({ name, category, description }) => ({
+    info: items.filter(({ enabled, category }) => enabled && category !== FUEL_CATEGORY).slice(0, 80).map(({ name, category, description }) => ({
       name, category, detail: brief(description, 200),
     })),
-    note: 'ตอบแต้มจาก member.note และราคา/ข้อมูลจาก info เท่านั้น ถ้าไม่มีข้อมูลให้บอกว่าจะส่งต่อเจ้าหน้าที่ ห้ามเดาตัวเลข',
+    note: 'ตอบแต้มจาก member.note และราคา/ข้อมูลจาก info เท่านั้น ถ้าไม่มีข้อมูลให้บอกว่าจะส่งต่อเจ้าหน้าที่ ห้ามเดาตัวเลข ราคาน้ำมันไม่อยู่ใน info ให้เรียก get_fuel_price ทุกครั้งที่ลูกค้าถามราคา',
   };
+}
+
+// ---------- ราคาน้ำมันทีละชนิด (กันบอทจำราคาสลับกัน) ----------
+const FUEL_CATEGORY = 'ราคาน้ำมันวันนี้';
+const THAI_DIGITS = { 'ศูนย์': '0', 'หนึ่ง': '1', 'สอง': '2', 'สาม': '3', 'สี่': '4', 'ห้า': '5', 'หก': '6', 'เจ็ด': '7', 'แปด': '8', 'เก้า': '9' };
+function fuelKey(text) {
+  let s = String(text || '').toLowerCase();
+  s = s.replace(/ยี่สิบ/g, '20').replace(/สิบ/g, '10');
+  for (const [word, digit] of Object.entries(THAI_DIGITS)) s = s.split(word).join(digit);
+  s = s.replace(/อี\s*(?=\d)/g, 'e').replace(/บี\s*(?=\d)/g, 'b').replace(/อีก\s*(?=20)/g, 'e');
+  s = s.replace(/แก๊ส|แกส|โซฮอล์|โซฮอล|ซูฮอล|สุหงส์|น้ำมัน|ราคา|ลิตร|ดีเซล|diesel|gasohol|ชนิด|\s+/g, (m) => (/ดีเซล|diesel/.test(m) ? 'diesel' : ''));
+  if (/diesel/.test(s) && /พรีเมียม|premium/.test(s)) return 'dieselpremium';
+  if (/b7|b\s*7/.test(s)) return 'dieselb7';
+  return s;
+}
+function priceNumber(detail) {
+  const m = /(\d+(?:\.\d+)?)/.exec(String(detail || '').replace(/,/g, ''));
+  return m ? Number(m[1]) : null;
+}
+function bahtWords(value) {
+  if (value == null) return null;
+  const [baht, satang = '00'] = value.toFixed(2).split('.');
+  return Number(satang) ? `${Number(baht)} บาท ${Number(satang)} สตางค์ต่อลิตร` : `${Number(baht)} บาทต่อลิตร`;
+}
+export async function getFuelPrice(repo, fuel) {
+  const items = (await listProducts(repo)).filter(({ enabled, category }) => enabled && category === FUEL_CATEGORY);
+  const want = fuelKey(fuel);
+  const scored = items.map((item) => {
+    const key = fuelKey(item.name);
+    let score = 0;
+    if (key === want) score = 3;
+    else if (want && (key.includes(want) || want.includes(key))) score = 2;
+    // "ดีเซล" เฉย ๆ หมายถึง B7 ไม่ใช่พรีเมียม
+    if (want === 'diesel' && key === 'dieselb7') score = Math.max(score, 2.5);
+    if ((key === 'dieselpremium') !== (want === 'dieselpremium') && want !== 'diesel' && score < 3) score = Math.min(score, 1);
+    return { item, score };
+  }).filter(({ score }) => score >= 2).sort((a, b) => b.score - a.score);
+  const available = items.map(({ name }) => name);
+  if (!scored.length || (scored[1] && scored[1].score === scored[0].score)) {
+    return { found: false, asked: fuel, available, say: 'ถามลูกค้าว่าต้องการชนิดไหน โดยบอกชนิดที่มีใน available' };
+  }
+  const { item } = scored[0];
+  const price = priceNumber(item.description);
+  return { found: true, name: item.name, price, detail: item.description, say: `${item.name} ลิตรละ ${bahtWords(price) ?? item.description}` };
 }
 
 async function findMember(repo, memberId) {
@@ -99,6 +153,7 @@ async function requestEmail(repo, args, { config, fetchImpl }) {
 async function executeTool(name, args = {}, ctx) {
   if (name === 'start_call') return startCall(ctx.repo, args.phone);
   if (name === 'find_member') return findMember(ctx.repo, args.member_id);
+  if (name === 'get_fuel_price') return getFuelPrice(ctx.repo, args.fuel);
   if (name === 'request_email') return requestEmail(ctx.repo, args, ctx);
   throw new Error(`ไม่พบ tool: ${name}`);
 }

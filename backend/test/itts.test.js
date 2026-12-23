@@ -13,6 +13,9 @@ async function start(config = {}) {
     settings: {
       'sales-product:p1': { id: 'p1', name: 'แก๊สโซฮอล์ 95', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 35.05 บาท', enabled: true },
       'sales-product:p2': { id: 'p2', name: 'ปิดไว้', category: 'ราคาน้ำมันวันนี้', description: 'ไม่ควรเห็น', enabled: false },
+      'sales-product:p3': { id: 'p3', name: 'ดีเซล B7', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 31.94 บาท', enabled: true },
+      'sales-product:p4': { id: 'p4', name: 'E20', category: 'ราคาน้ำมันวันนี้', description: 'ลิตรละ 32.94 บาท', enabled: true },
+      'sales-product:p5': { id: 'p5', name: 'แลกแต้มเป็นส่วนลด', category: 'แต้มสะสม', description: 'ทุก 100 แต้ม แลกส่วนลดได้ 10 บาท', enabled: true },
     },
   });
   const app = createApp({ config: { ...loadConfig({}), voicebotApiKey: 'vb', ...config }, repo, line: noLine });
@@ -29,14 +32,14 @@ async function start(config = {}) {
   return { server, repo, call, base };
 }
 
-test('MCP มี 3 เครื่องมือของ ITTS', async () => {
+test('MCP มี 4 เครื่องมือของ ITTS', async () => {
   const { server, base } = await start();
   const res = await fetch(`${base}/api/mcp`, {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': 'vb' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
   });
   const names = (await res.json()).result.tools.map((t) => t.name);
-  assert.deepEqual(names, ['start_call', 'find_member', 'request_email']);
+  assert.deepEqual(names, ['start_call', 'find_member', 'get_fuel_price', 'request_email']);
   server.close();
 });
 
@@ -45,7 +48,7 @@ test('start_call รู้จักสมาชิกจากเบอร์ �
   const data = await call('start_call', { phone: '099-999-9901' });
   assert.equal(data.member.name, 'คุณสมชาย ใจดี');
   assert.match(data.member.note, /1,250/);
-  assert.deepEqual(data.info.map((i) => i.name), ['แก๊สโซฮอล์ 95']);
+  assert.deepEqual(data.info.map((i) => i.name), ['แลกแต้มเป็นส่วนลด']);
   const unknown = await call('start_call', { phone: '0811112222' });
   assert.equal(unknown.member, null);
   server.close();
@@ -76,4 +79,18 @@ test('ไม่ได้ตั้ง LINE: สรุปเสร็จถือ�
   const done = await pushToLine(repo, noLine, c.id);
   assert.equal(done.stage, 'sent');
   assert.equal(done.line_error, null);
+});
+
+test('get_fuel_price ตอบราคาทีละชนิดจากข้อมูลในเว็บ', async () => {
+  const { server, call } = await start();
+  const b7 = await call('get_fuel_price', { fuel: 'บีเจ็ด' });
+  assert.equal(b7.found, true);
+  assert.equal(b7.name, 'ดีเซล B7');
+  assert.equal(b7.price, 31.94);
+  assert.equal((await call('get_fuel_price', { fuel: 'อีกยี่สิบ' })).price, 32.94);
+  assert.equal((await call('get_fuel_price', { fuel: 'เก้าห้า' })).price, 35.05);
+  const off = await call('get_fuel_price', { fuel: 'ปิดไว้' });
+  assert.equal(off.found, false);
+  assert.ok(!off.available.includes('ปิดไว้'));
+  server.close();
 });

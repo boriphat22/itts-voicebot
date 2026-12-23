@@ -63,10 +63,12 @@ async function startCall(repo, rawPhone) {
     profile: botProfile(profile),
     member: memberView(caller?.customer),
     last_call: last ? { started_at: last.started_at, topic: last.topic ?? null, summary: brief(last.summary, 300) } : null,
+    fuel_prices: items.filter(({ enabled, category }) => enabled && category === FUEL_CATEGORY)
+      .map(({ name, description }) => `${name} ลิตรละ ${bahtWords(priceNumber(description)) ?? description}`),
     info: items.filter(({ enabled }) => enabled).slice(0, 80).map(({ name, category, description }) => ({
       name, category, detail: brief(description, 200),
     })),
-    note: 'ตอบแต้มจาก member.note และราคา/ข้อมูลจาก info เท่านั้น ถ้าไม่มีข้อมูลให้บอกว่าจะส่งต่อเจ้าหน้าที่ ห้ามเดาตัวเลข ถ้ามีเครื่องมือ get_fuel_price ให้เรียกทุกครั้งที่ลูกค้าถามราคาน้ำมัน',
+    note: 'ตอบแต้มจาก member.note และราคา/ข้อมูลจาก info เท่านั้น ถ้าไม่มีข้อมูลให้บอกว่าจะส่งต่อเจ้าหน้าที่ ห้ามเดาตัวเลข ราคาน้ำมันให้พูดตามประโยคใน fuel_prices ทีละชนิดแบบคำต่อคำ ห้ามเปลี่ยนตัวเลข (ถ้ามีเครื่องมือ get_fuel_price ให้เรียกทุกครั้งที่ลูกค้าถามราคา)',
   };
 }
 

@@ -34,6 +34,7 @@ function samplePreview({ lang, includePhone, includeDetails }) {
 }
 const SECTIONS = [
   { id: 'agent', title: 'น้องไอติม', detail: 'ประโยคทักทาย น้ำเสียง และเรื่องที่บอทต้องรู้ตอนรับสาย', Icon: MicIcon },
+  { id: 'line', title: 'LINE Official Account', detail: 'ส่งสรุปหลังวางสายเข้ากลุ่มทีม Call Center', Icon: ChatIcon },
   { id: 'summary', title: 'รูปแบบสรุปการโทร', detail: 'เลือกภาษาและข้อมูลที่แสดงในข้อความสรุป', Icon: GlobeIcon },
   { id: 'hours', title: 'เวลาทำการและการแจ้งเตือน', detail: 'กำหนดเวลารายวันและระดับนาทีคงเหลือที่ให้เตือน', Icon: ClockIcon },
 ];

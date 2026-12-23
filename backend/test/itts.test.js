@@ -48,7 +48,7 @@ test('start_call รู้จักสมาชิกจากเบอร์ �
   const data = await call('start_call', { phone: '099-999-9901' });
   assert.equal(data.member.name, 'คุณสมชาย ใจดี');
   assert.match(data.member.note, /1,250/);
-  assert.deepEqual(data.info.map((i) => i.name), ['แลกแต้มเป็นส่วนลด']);
+  assert.deepEqual(data.info.map((i) => i.name).sort(), ['E20', 'ดีเซล B7', 'แก๊สโซฮอล์ 95', 'แลกแต้มเป็นส่วนลด'].sort());
   const unknown = await call('start_call', { phone: '0811112222' });
   assert.equal(unknown.member, null);
   server.close();
